@@ -1,0 +1,37 @@
+---
+title: "From ad-hoc prompting to a skill platform: the full journey"
+date: 2026-11-26
+author: Francois Marechal
+categories: [platform, synthesis]
+---
+
+# From ad-hoc prompting to a skill platform: the full journey
+
+## The problem
+
+Months of conversations with an AI assistant produced excellent, reusable reasoning: methods to structure CO2 emission factors, workflows to publish technical reports, templates for letters and thesis evaluations. None of it was durable. The patterns evaporated in past chats, nothing was versioned, nothing was shared, and there was no way for a colleague to discover or trust a procedure. In short: **capability without a memory**.
+
+## Why it matters
+
+A research and advisory practice lives on reusable methods. If every method has to be re-explained, the assistant never compounds knowledge; if every colleague has to reinvent their prompts, the team never compounds practice. The question was how to turn recurring reasoning into a durable, transparent, shareable asset, without losing the private dimension of personal subjects.
+
+## The main conclusions
+
+1. **Skills can compose.** A skill can reference another skill by name and description; activation is declarative. This legitimized a layered architecture instead of one giant prompt.
+2. **A three-tier architecture works.** A master assistant (routing + meta-evolution), subject masters carrying each domain's language, and focused leaf skills. One job per skill, one domain language per subject.
+3. **The journal is the missing half of the loop.** Skills without a reasoning anchor drift. Anchoring every skill to a journal topic closes the chain: conversation, journal entry, stabilized pattern, skill, registry, wiki, blog.
+4. **Transparency is an architecture problem, not an afterthought.** Git-versioned skills, declared contributors, an auto-regenerated wiki, an announcement blog post per creation, and a clear shared/private boundary per subject make the platform safe to open to colleagues.
+5. **Privacy needs a design decision, not a filter.** Reviewing each subject one by one produced an explicit map: six shared subjects (domain, workflows, institutional), six private ones, with promotion paths instead of blanket hiding.
+
+## The reasoning steps that got us there
+
+1. **Understand the substrate.** How Vibe skills actually work: progressive disclosure, description-as-trigger, the Agent Skills standard, and that the legacy "Agents" menu is being replaced by Skills.
+2. **Validate composition.** Confirm that skill-to-skill references work and when (the target must be enabled), which unlocks orchestration patterns like a router delegating to specialized skills.
+3. **Design the platform.** Three tiers, a central registry as single source of truth, wiki links between skills, a completion chain from journal to wiki.
+4. **Pilot.** Implement the master assistant and one subject master (AI & LLM) first, prove the pattern end to end.
+5. **Build the mirror.** A publisher skill regenerating a Quarto wiki from the registry, with a blog for announcements, deployed automatically by GitHub Actions.
+6. **Migrate.** Version all existing skills (with annexes) in the repository so every page exposes its git history and contributors.
+7. **Scale by scope review.** Walk through every journal subject one by one, decide shared vs personal, then create all twelve subject masters in two lots.
+8. **Record.** Every architectural decision lands back in the reasoning journal, so the platform itself follows the loop it implements.
+
+The result is what you are browsing: [the homepage](../index.qmd) explains the system, each skill has a page with its history, and this blog will announce every future evolution.

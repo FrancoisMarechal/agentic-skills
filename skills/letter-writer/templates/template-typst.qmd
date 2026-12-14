@@ -1,0 +1,21 @@
+---
+title: "Template letter for IPESE EPFL (Typst)"
+address:
+  - Mr xxx
+  - address line 1
+  - address line 2
+  - address line 3
+# remove # if you want to set the date explicitly, otherwise it will be today
+# date: 24 November 2026
+subject: "This is the subject of your letter"
+opening: "Dear Mister, Madam"
+closing: "Yours Sincerely,"
+lang: en
+epfl-letter-dir: /Users/marech/MyTemplates/Letter/
+format:
+  typst:
+    template: /Users/marech/MyTemplates/Letter/IpeseEPFLletterTemplate.typ
+    highlight-style: none
+---
+
+Type here the content of your letter, you can use the rmarkdown syntax if you wish

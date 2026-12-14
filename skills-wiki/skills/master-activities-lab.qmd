@@ -1,0 +1,45 @@
+---
+title: "master-activities-lab"
+---
+
+# master-activities-lab
+
+| | |
+|---|---|
+| Tier | 2 (topic master, shared) |
+| Journal topic | 14 Activities (lab side) |
+| Status | active |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-activities-lab) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Tier 2 of the skill platform, shared on the lab part: lab management and operations, scientific committee duties, evaluations and correspondence. The CFC (journal topic 12) is covered by master-cfc.
+
+## Domain language of the subject
+
+- **Letter types**: support, recommendation, administrative, invitation, committee letters; EPFL/IPESE corporate letterhead; recipient's language.
+- **Committee cycle**: session -> notes (questions, decisions, actions) -> session report -> registered TODO deadlines (Org agenda).
+- **Thesis evaluation committee**: referee and jury work (report conventions of the phd-thesis-evaluation skill).
+- **Lab operations**: recurring TODOs and deadlines registered in the agenda; collaboration and staffing correspondence.
+- **Journal**: topics `14 Activities` (A1-A4) and the lab-side entries are the reasoning anchor.
+
+## Typical requests and routing
+
+| Request | Leaf skill |
+|---|---|
+| Draft a professional letter (support, recommendation, invitation) | letter-writer |
+| Referee report for a PhD thesis | phd-thesis-evaluation (with master-research-practice) |
+| Committee note-taking and session report template | domain conventions via this master; record TODOs in the journal |
+| CFC memo or commission-facing document | master-cfc |
+
+## Related skills
+
+- [personal-assistant](personal-assistant.qmd) — tier 1 router and meta-evolution
+- [letter-writer](letter-writer.qmd)
+- [phd-thesis-evaluation](phd-thesis-evaluation.qmd)
+- [master-research-practice](master-research-practice.qmd)
+- [master-cfc](master-cfc.qmd)
+

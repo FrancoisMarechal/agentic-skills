@@ -1,0 +1,22 @@
+---
+title: "The private tier: personal subjects join the platform without joining the wiki"
+date: 2026-11-26
+author: Francois Marechal
+categories: [platform, announcement]
+---
+
+# The private tier: personal subjects join the platform without joining the wiki
+
+## Why
+
+The subject-by-subject scope review separated shareable subjects (domain science, workflows, institutional work) from personal ones. Personal subjects still benefit from the platform structure (master routing, journal recording, meta-evolution), so they receive master skills too, but these stay private: not published to the shared workspace and not documented on this wiki.
+
+## What is being announced
+
+Six private subject masters now exist (health and medicine; wine, food and gastronomy; design and creative; politics, society and Switzerland; language and translation; open questions and curiosity). Their names and subjects are recorded in the platform registry, nothing more.
+
+## How it works
+
+The same tier-2 template (domain language, routing table, related skills) with an explicit privacy rule in each definition and registry status `private`. Two of them carry promotion paths: shared creative needs route to the publishing chain, and translation conventions can be promoted to shared leaf skills when colleagues need them. An idea maturing in the open-questions incubator is transferred to its domain subject through the meta-evolution loop, only after explicit validation.
+
+With this lot, all twelve journal subjects have their master: the platform architecture is complete (1 master assistant, 12 subject masters, 13 leaf skills).

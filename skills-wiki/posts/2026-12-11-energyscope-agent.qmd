@@ -1,0 +1,8 @@
+---
+title: "New skill: energyscope-agent"
+date: 2026-12-11
+author: Francois Marechal
+categories: [skill-announcement, import-ipeseai]
+---
+
+Imported from ipeseai: the EnergyScope agent manual for whole-energy-system modeling (national/regional planning, design + hourly operation optimization, scenario analysis). Its connectors.md declares the ES-core AMPL engine and the energyscope Python library - the platform's new skill-connector convention in action. Page: [energyscope-agent](../skills/energyscope-agent.qmd).

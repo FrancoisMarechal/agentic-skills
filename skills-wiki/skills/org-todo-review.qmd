@@ -1,0 +1,64 @@
+---
+title: "org-todo-review"
+---
+
+# org-todo-review
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 04 AI & LLM (journal across topics) |
+| Status | proposed |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/org-todo-review) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Reviews the open TODOs of the Org reasoning journal (`org/reasoning-v1.org`), reminds the user of them, recommends concrete next actions, and marks them done on explicit confirmation. Desktop (Mac) sessions only: the review never runs from the cloud copy.
+
+## When to load
+
+- The user asks "what are my TODOs", "remind me of my TODOs", "review my open TODOs", "what should I work on next".
+- A recurring TODO-reminder scheduled task (scheduled_tasks connector) triggers this skill.
+
+## Desktop-only rule
+
+Read the journal from the Mac only: `~/Desktop/org/reasoning-v1.org`, falling back to the repo clone `~/GitWorkspace/workspace/org/reasoning-v1.org`. If neither is reachable (mobile/cloud session), stop and tell the user the review is deferred until they are back at the desktop app, where the work will be done.
+
+## Review procedure
+
+1. **Collect**: scan the journal for open TODO items:
+   - headings carrying the TODO keyword at any level (`*** TODO ...`, `**** TODO ...`), with their `SCHEDULED:` / `DEADLINE:` lines and a few lines of entry context;
+   - unchecked checkboxes (`- [ ] ...`) inside TODO entries, when present.
+   Never modify the file during collection.
+2. **Group and sort**: group by the enclosing level-1 topic heading (`* NN ...`); sort within each topic by urgency: overdue DEADLINE first, then overdue/lapsed SCHEDULED, then scheduled in the coming 7 days, then unscheduled.
+3. **Present**: a compact list per topic, `topic > [date] title (SCHEDULED/DEADLINE if any)`. When the user will tick items off, present it as the inline Checklist component (load the `rich-ui` skill). Keep it to the point: one line per TODO, no entry dumps.
+4. **Recommend**: for each TODO, one concrete next action (a first executable step, not a restatement). Delegate to the owning skill when one exists:
+   - OSMOSE ET / xymap development items -> `org-coding`;
+   - reports / feasibility studies -> `technical-report-publisher` (via `org-quarto`);
+   - letters and contracts -> `letter-writer`, `lab-collaboration-offer`;
+   - emission factor collection -> `co-2-emission-factors`;
+   - website / blog / journal items -> `master-publishing-digital` and its leaf skills;
+   - offers -> `pinchsmall-offer-writer`.
+   Cite the entry date/topic so the user can find the item in the agenda.
+5. **Ask to mark done**: after presenting recommendations, ask which TODOs are done (or should become PAUSED). Only mark items the user explicitly confirms; never bulk-close. For checkbox items inside an entry, follow the per-item validation rule of `org-journal` (suggest a draft answer, confirm, then `- [X]`).
+
+## Marking done
+
+- Show the exact planned change first (old line -> new line) and apply only targeted edits: switch the TODO keyword to `DONE` (or `PAUSED` on request); optionally add a one-line completion note with the date.
+- Apply the identical edit to BOTH the desktop copy `~/Desktop/org/reasoning-v1.org` and the repo clone `~/GitWorkspace/workspace/org/reasoning-v1.org`, so they stay in sync.
+- Then commit and push from the clone (or hand the user the commands): `git -C ~/GitWorkspace/workspace add org/reasoning-v1.org && git -C ~/GitWorkspace/workspace commit -m "journal: todo done <short title>" && ~/bin/sync-workspace.sh`
+- Never mark done an item whose work was done outside the desktop session.
+
+## Recurring reminder
+
+- The regular reminder is a scheduled task in Vibe (scheduled_tasks connector: `scheduled_tasks.create`), e.g. weekly, whose prompt triggers this skill.
+- Never create, change or delete the schedule without the user confirming frequency and time. When reminded in a non-desktop session, defer as per the desktop-only rule.
+
+## Related skills
+
+- [org-journal](../org-journal/SKILL.md)
+- [org-explorer](../org-explorer/SKILL.md)
+- [personal-assistant](../personal-assistant/SKILL.md)

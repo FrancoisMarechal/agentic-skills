@@ -1,0 +1,23 @@
+---
+title: "Visibility levels, project masters and execution traces - the 2026-12 consolidation"
+date: 2026-12-11
+author: Francois Marechal
+categories: [platform, consolidation]
+---
+
+The platform gained an explicit sharing model, a project-anchored shared tier, and a new leaf skill that documents how answers are produced.
+
+## Why
+
+Skills had only an informal shared/private status, and reports cited their data references but not the reasoning that produced them. Two needs: make sharing levels explicit and reversible (personal -> attached to a deliverable -> fully shared), and give reports a provenance of the execution, not only of the data.
+
+## What changed
+
+- **Three visibility levels** in the registry: `private` (stays on the owner's computer), `project` (published with the deliverable it produced), `shared` (versioned here, documented on this wiki).
+- **Two-axis shared master structure**: project masters (proposed: master-pinchsmall, master-energyscope, master-eco for energy communities on the [REHO platform](https://rehoe.readthedocs.io)) and capability submasters (generate-report, collect-information, generate-values; to be refined). Topic masters keep the private and institutional perimeters.
+- **Seven-section skill pages**: each page now explains what the skill does, why it exists, its domain-specific language, its tasks and executions, its execution planning and data exchange, its data sources, and its place in the storyline.
+- **New skill [execution-trace-publisher](../skills/execution-trace-publisher.qmd)**: per-conversation execution-trace mini-websites (actions, data exchange, skill links, reasoning summary), published under `traces/` and cited by reporting tools as supplementary information next to the data references.
+
+## Where to read
+
+Registry and homepage updated; new skill page [execution-trace-publisher](../skills/execution-trace-publisher.qmd). First trace pending: the consolidation conversation itself is the pilot candidate.

@@ -1,0 +1,30 @@
+---
+title: "Launch of the skill platform"
+date: 2026-11-26
+author: Francois Marechal
+categories: [platform, announcement]
+---
+
+# Launch of the skill platform
+
+## Why this platform?
+
+Working with an AI assistant quickly produces reusable reasoning: a method to structure CO2 emission factors, a workflow to turn journal entries into technical reports, a template for evaluation letters. Without a system, these patterns evaporate in past conversations. The skill platform gives them a durable life cycle: **conversation -> journal entry -> skill -> registry -> wiki**.
+
+## What is being announced
+
+Three skills, the founding set of the platform:
+
+1. **[personal-assistant](../skills/personal-assistant.qmd)** (tier 1): the master skill. It routes each request to the right subject using the Org reasoning journal as the source of truth, and watches conversations to propose new or updated skills (the meta-evolution loop). Every proposal is validated before being applied.
+2. **[master-ai-llm](../skills/master-ai-llm.qmd)** (tier 2, pilot): the topic master for subject 04 AI & LLM. It defines the domain language of the subject (skills, openagent formalism, AGIR pipeline, connectors) and delegates to the leaf skills of its perimeter.
+3. **[skill-wiki-publisher](../skills/skill-wiki-publisher.qmd)** (tier 3): the skill that generates this very site from the platform registry, so the wiki stays a faithful mirror of the skills and is republished automatically on GitHub Pages.
+
+## How it is implemented
+
+Each skill is a folder with a `SKILL.md` file (open Agent Skills standard): a description that triggers automatic activation, instructions, and a *Related skills* section whose links form the platform graph. The central registry (`skills-registry.md`) records every skill with its tier, journal topic, status, contributors and links. Skills are versioned in the `skills/` folder of this repository: each skill page links to its git history, where contributors and diffs of every version are visible. This announcement is itself the first post of a blog that will document every future skill creation or significant update.
+
+## What is next
+
+- Creation of the topic masters for the other journal subjects (01 Energy, 03 Publishing, 05 Research, 14 Activities).
+- Migration of the remaining leaf skills into the repository (marked *migration pending* in the registry).
+- The [homepage](../index.qmd) explains how to use and contribute to the platform.

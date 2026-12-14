@@ -1,0 +1,45 @@
+---
+title: "master-cfc"
+---
+
+# master-cfc
+
+| | |
+|---|---|
+| Tier | 2 (topic master, institutional) |
+| Journal topic | 12 CFC (public docs only) |
+| Status | active |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-cfc) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Tier 2 of the skill platform, **institutional**: shared scope limited to public documents of the commission (published memos, position notes, opinions, consumer-impact analyses of ordinances and motions).
+
+SCOPE RULE: confidential drafts and internal deliberations are NOT handled under this master; they stay in the personal perimeter (no workspace sharing, no wiki detail beyond existence).
+
+## Domain language of the subject
+
+- **CFC**: Commission federale de la consommation, Swiss federal consumer commission; member work: memos, position notes, reports with deadlines.
+- **Consumer-impact analysis**: summary and critical analysis of an ordinance/motion in the perspective of consumers and the final consumer.
+- **Position note / memo**: commission-facing document types: summary, critical analysis, recommendations to the commission.
+- **Transparency**: only documents destined for publication are shared under this master.
+
+## Typical requests and routing
+
+| Request | Leaf skill / anchor |
+|---|---|
+| Memo or position note template with the commission conventions | technical-report conventions (via org-quarto); job topic A3 of the journal |
+| Analyse an ordinance in the consumer perspective | domain reasoning anchored in journal topic 12 |
+| Draft a public letter/opinion of the commission | letter-writer |
+| Publish a commissioned analysis | org-quarto -> technical-report-publisher |
+
+## Related skills
+
+- [personal-assistant](personal-assistant.qmd) — tier 1 router and meta-evolution
+- [letter-writer](letter-writer.qmd)
+- [org-quarto](org-quarto.qmd)
+- [master-activities-lab](master-activities-lab.qmd) — neighbour subject (committees and deadlines)
+

@@ -1,0 +1,33 @@
+---
+title: "Six subject master skills complete the shared tier"
+date: 2026-11-26
+author: Francois Marechal
+categories: [platform, announcement]
+---
+
+# Six subject master skills complete the shared tier
+
+## Why
+
+The platform pilot (topic 04 AI & LLM) proved the pattern: a topic master skill carries the domain language of a subject and routes requests to focused leaf skills. Extending it to the other subjects was conditioned on a scope review, subject by subject, separating the shareable subjects (domain, workflows, institutional work) from the personal ones (kept private, out of the shared tier).
+
+## What is being announced
+
+Six new topic masters, all shareable with colleagues:
+
+- [master-energy-climate](../skills/master-energy-climate.qmd) (01): energy transition, CO2 emission factors, heat demands, energy communities.
+- [master-process-engineering](../skills/master-process-engineering.qmd) (02): process systems, the OSMOSE ET platform (DSL, calculation modules), xymap.
+- [master-publishing-digital](../skills/master-publishing-digital.qmd) (03): the Quarto publishing chain (org-quarto, technical reports, blog, and this wiki itself).
+- [master-research-practice](../skills/master-research-practice.qmd) (05): state-of-the-art updates and PhD thesis evaluation.
+- [master-cfc](../skills/master-cfc.qmd) (12): institutional scope of the federal consumer commission, public documents only.
+- [master-activities-lab](../skills/master-activities-lab.qmd) (14): lab management, committees, professional correspondence.
+
+Portfolio projects are not duplicated: each project keeps its domain subject (13 has no master).
+
+## How it is implemented
+
+Each master follows the master-ai-llm pilot template: frontmatter with contributors, a domain language section, a routing table of typical requests to leaf skills, and Related skills links forming the wiki graph. All are versioned under `skills/` in this repository (see each page's git history link) and registered in the platform registry.
+
+## Next
+
+The private tier (personal subjects: health, wine & food, design, politics, language, curiosity) is planned as lot 2, not published to the shared workspace.

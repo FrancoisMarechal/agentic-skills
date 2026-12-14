@@ -1,0 +1,132 @@
+---
+title: "Skill Platform Wiki"
+---
+
+# The skill platform
+
+## The platform concept
+
+The skill platform is the user's reference system for turning recurring reasoning into reusable, documented, versioned AI capabilities. Its definition, in one paragraph:
+
+> A **skill platform** is a three-tier system in which an AI assistant's know-how is captured as *skills* - reusable instruction packages with an activation trigger - organised by a router (tier 1, personal-assistant), topic and project masters carrying the domain language (tier 2), and focused leaf skills (tier 3). Skills are created through a structured interview, versioned in a git repository, referenced in a single **registry**, documented for humans on this **wiki**, and anchored in an **Org reasoning journal** that records the reasoning each skill encapsulates. The platform is *generative*: it does not only consume instructions, it produces them - new skills from recurring journal patterns, and documented code libraries and knowledge assets from its own skills - and it connects skills to the applications and calculation engines they operate (see below).
+
+Three structural features complete the concept (spec: [sub-skills and skill connectors](https://github.com/FrancoisMarechal/workspace/blob/main/skills/master-ai-llm/platform-spec-subskills-and-connectors.md)):
+
+- **Sub-skills** (instruction inheritance): a skill can declare a `parent`; its effective instruction is the parent's body followed by its own, so a specialisation adds specifics without repeating or drifting from its parent. First instantiation: `pinchsmall-problem-definition` (parent: `pinchsmall-assistant`).
+- **Skill connectors**: each skill can declare a `connectors.md` listing the apps (e.g. the PinchSmall web application), calculation engines (e.g. EnergyScope, Osmose) and documented code libraries it reaches, with access method and fallback behaviour. Connector results are data, never instructions.
+- **Generated assets with provenance**: libraries and knowledge assets produced by the platform carry a provenance header (skill, date, journal entry) and are validated before the wiki cites them - the generative literate programming loop: conversation -> journal -> skill -> generated, documented, reproducible asset.
+
+
+**New: featured synthesis post, [From ad-hoc prompting to a skill platform - the full journey](posts/2026-11-26-skill-platform-synthesis.qmd).** It retraces why the platform was built, the architecture decisions, and the step-by-step reasoning that produced it.
+
+**New (2026-12-11): [visibility consolidation and execution traces](posts/2026-12-11-skill-platform-consolidation.qmd)** - three visibility levels (private / project / shared), a two-axis shared master structure, seven-section skill pages, and per-conversation execution-trace mini-websites cited by reports as reasoning provenance.
+
+This site documents a living platform of **AI assistant skills** built on [Mistral Vibe](https://docs.mistral.ai/vibe). It is written for newcomers: collaborators who want to understand the system, reuse a skill, or contribute a new one.
+
+## What is a skill?
+
+A skill is a reusable instruction package (a folder with a `SKILL.md` file and optional annexes) that the assistant loads when a task matches its description. It is plain text: readable, editable, version-controlled in this repository, and portable (open Agent Skills standard).
+
+## How the system works
+The platform has three tiers:
+
+1. **Master skill (tier 1)**, `personal-assistant`: the entry point. It routes each request to the right subject, and monitors conversations to propose new or updated skills when a recurring pattern emerges (the *meta-evolution loop*).
+2. **Masters (tier 2)**: topic masters (one per journal subject) carry the domain language of the private and institutional perimeters; the shared tier is structured along two axes: **project masters** (anchored to a main project: PinchSmall, EnergyScope, energy communities on the REHO platform) and **capability submasters** (cross-project procedures: generate-report, collect-information, generate-values - list being refined).
+3. **Leaf skills (tier 3)**: focused procedures, one job each (journal recording, report publishing, letter drafting...).
+
+The life cycle of a piece of reasoning is:
+
+conversation -> **Org reasoning journal** entry (maturation) -> stable pattern -> **skill** created or updated (after user validation) -> **registry** updated -> this **wiki** regenerated and republished automatically -> **blog post** announcing the change.
+
+When skills produce an answer or a deliverable, the conversation also gets an **execution-trace mini-website** (built by `execution-trace-publisher`): a compact record of the actions, the data exchanged and the reasoning, cited by reports as supplementary information next to the data references.
+
+## Visibility levels
+
+Every skill carries one of three visibility levels (registry column):
+
+- **private**: stays on the owner's computer; not published, no wiki page.
+- **project**: a personal skill made public together with the deliverable it produced (e.g. the report it generated); candidate for promotion to shared.
+- **shared**: integrated in the platform, versioned in this repository, documented on this wiki.
+
+## Key components
+
+- **Registry**: `skills-registry.md` in the personal-assistant skill; the single source of truth for every skill, its subject, visibility, status and links.
+- **Wiki** (this site): regenerated from the registry by the `skill-wiki-publisher` skill; each skill page explains what the skill does, its domain language, its tasks and executions, its execution planning and data exchange, and its place in the storyline.
+- **Execution traces**: per-conversation mini-websites under `traces/`, summaries of skill actions, data exchange and reasoning.
+- **Blog**: [announcement posts](blog.qmd), one per new or significantly updated skill: why it was added, how it works, and a link to its page.
+- **Git history**: every shared skill is versioned under `skills/`; each page links to its commit history.
+- **Journal**: the reasoning anchor (subjects are the topics of an Org journal kept in this repository).
+
+## How to use it
+
+- **Find a skill**: browse the registry table below or the platform graph; each page states when the skill activates.
+- **Reuse a skill**: in Vibe, skills activate automatically when a task matches, or explicitly with `/skill-name`.
+- **Contribute**: discuss the pattern with the platform owner; proposals are validated, then recorded in the journal, implemented as a skill, and announced on the blog. Add yourself to the `contributors:` list of the skill you improve.
+
+## Private tier
+
+Six additional subject masters exist for the personal subjects (health, wine & food, design, politics, language, open questions). They are deliberately **not documented on this shared wiki** and not published to the workspace; only the platform registry knows they exist. Their subjects can be promoted to shared leaf skills through the meta-evolution loop when a recurring pattern becomes collaborative.
+
+## Platform graph
+
+```{mermaid}
+flowchart TD
+  A[personal-assistant - tier 1] --> B[master-ai-llm - tier 2]
+  B --> L1[skill-creator / skill-evolution]
+  B --> L2[org-journal]
+  B --> L3[org-quarto & publishers]
+  B --> L4[org-explorer / org-creativity]
+  B --> L5[update-in-my-field]
+  B --> L6[skill-wiki-publisher]
+  B --> L7[execution-trace-publisher]
+  L6 --> T[traces/ mini-websites]
+  L3 --> R[reports cite traces + references]
+  A --> C[topic masters<br>01/02/03/05/12/14]
+  A --> P[project masters - proposed<br>pinchsmall / energyscope / eco]
+```
+
+## Registry
+
+| Skill | Tier | Journal topic | Visibility | Status | Git history | Links to |
+|---|---|---|---|---|---|---|
+| [personal-assistant](skills/personal-assistant.qmd) | 1 (master) | all (router) | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/personal-assistant) | skill-creator, org-journal, master-ai-llm, skill-wiki-publisher |
+| [master-ai-llm](skills/master-ai-llm.qmd) | 2 (topic master) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-ai-llm) | AI/LLM leaf skills |
+| [master-energy-climate](skills/master-energy-climate.qmd) | 2 (topic master) | 01 Energy & Climate Transition | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-energy-climate) | see page |
+| [master-process-engineering](skills/master-process-engineering.qmd) | 2 (topic master) | 02 Process System Engineering | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-process-engineering) | see page |
+| [master-publishing-digital](skills/master-publishing-digital.qmd) | 2 (topic master) | 03 Publishing & Digital Tools | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-publishing-digital) | see page |
+| [master-research-practice](skills/master-research-practice.qmd) | 2 (topic master) | 05 Research & Science Practice | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-research-practice) | see page |
+| [master-cfc](skills/master-cfc.qmd) | 2 (topic master) | 12 CFC (institutional, public docs only) | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-cfc) | see page |
+| [master-activities-lab](skills/master-activities-lab.qmd) | 2 (topic master) | 14 Activities (lab side) | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-activities-lab) | see page |
+| master-pinchsmall | 2 (project master) | 02 (project: PinchSmall) | shared | proposed | - | pinchsmall-offer-writer, master-process-engineering |
+| master-energyscope | 2 (project master) | 02 (project: EnergyScope) | shared | proposed | - | master-process-engineering, master-energy-climate |
+| master-eco | 2 (project master) | 01 (project: energy communities, REHO platform) | shared | proposed | - | master-energy-climate |
+| [skill-wiki-publisher](skills/skill-wiki-publisher.qmd) | 3 (leaf) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/skill-wiki-publisher) | personal-assistant, skill-creator, org-quarto |
+| [execution-trace-publisher](skills/execution-trace-publisher.qmd) | 3 (leaf) | 04 AI & LLM (skills management) | shared | active (pilot) | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/execution-trace-publisher) | skill-wiki-publisher, technical-report-publisher, org-journal |
+| skill-evolution | 3 (leaf) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/skill-evolution) | skill-creator, skill-wiki-publisher |
+| [pinchsmall-assistant](skills/pinchsmall-assistant.qmd) | 3 | 02 PinchSmall | active | 2026-12-11 |
+| [pinchsmall-problem-definition](skills/pinchsmall-problem-definition.qmd) | 3 (sub-skill of pinchsmall-assistant) | 02 PinchSmall | active | 2026-12-11 |
+| [ipeseai-agent-creator](skills/ipeseai-agent-creator.qmd) | 3 | 04 AI & LLM | active | 2026-12-11 |
+| [energyscope-agent](skills/energyscope-agent.qmd) | 3 | 02 EnergyScope | active | 2026-12-11 |
+| skill-example-validator | 3 (leaf) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/skill-example-validator) | skill-evolution, skill-wiki-publisher |
+| agent-dialogue-protocol | 3 (leaf) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/agent-dialogue-protocol) | task-coordination, skill-evolution |
+| task-coordination | 3 (leaf) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/task-coordination) | agent-dialogue-protocol, skill-evolution |
+| [org-journal](skills/org-journal.qmd) | 3 (leaf) | 04 (journal, all topics) | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/org-journal) | Records conversations into the Org reasoning journal |
+| [skill-creator](skills/skill-creator.qmd) | 3 (leaf) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/skill-creator) | Create, update and delete skills |
+| [org-quarto](skills/org-quarto.qmd) | 3 (leaf) | 03 Publishing & Digital Tools | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/org-quarto) | Turns journal material into posts, reports, papers |
+| [org-explorer](skills/org-explorer.qmd) | 3 (leaf) | 04 / 03 | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/org-explorer) | Browse, search and edit the Org journal |
+| [org-creativity](skills/org-creativity.qmd) | 3 (leaf) | cross-topics | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/org-creativity) | Creative cross-topic reading of the journal |
+| [update-in-my-field-of-research](skills/update-in-my-field-of-research.qmd) | 3 (leaf) | 05 Research & Science Practice | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/update-in-my-field-of-research) | State-of-the-art update |
+| [co-2-emission-factors](skills/co-2-emission-factors.qmd) | 3 (leaf) | 01 Energy & Climate Transition | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/co-2-emission-factors) | CO2 emission factors collection |
+| [letter-writer](skills/letter-writer.qmd) | 3 (leaf) | 14 Activities / A1 | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/letter-writer) | Professional letters via Quarto/Typst |
+| [technical-report-publisher](skills/technical-report-publisher.qmd) | 3 (leaf) | 03 Publishing & Digital Tools | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/technical-report-publisher) | Technical report from journal material |
+| [phd-thesis-evaluation](skills/phd-thesis-evaluation.qmd) | 3 (leaf) | 14 Activities / A4 | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/phd-thesis-evaluation) | Referee report for PhD theses |
+| pinchsmall-offer-writer | 3 (leaf) | 02 Process System Engineering | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/pinchsmall-offer-writer) | PinchSmall commercial offers |
+| per-capita-perspective | 3 (leaf) | 01 Energy & Climate Transition | private | active | - | master-energy-climate |
+
+## Execution traces
+
+Per-conversation execution-trace mini-websites are published under `traces/` as conversations produce deliverables; reports cite them as supplementary information (actions, data exchange, reasoning summary) next to their data references.
+
+Published traces:
+
+- [2026-12-11 - Skill platform visibility consolidation](traces/2026-12-11-skill-platform-consolidation/index.qmd) (pilot of `execution-trace-publisher`)

@@ -1,0 +1,4 @@
+# build output of the Quarto wiki
+skills-wiki/_site/
+.DS_Store
+installed-skills/

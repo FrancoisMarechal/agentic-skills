@@ -1,0 +1,78 @@
+---
+title: "skill-evolution-loop"
+---
+
+# skill-evolution-loop
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 04 AI & LLM |
+| Status | proposed |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/skill-evolution-loop) |
+
+## What it does
+
+It runs a daily background loop that progresses the open TODOs of the Org reasoning journal instead of the user: it triages each TODO, has the owning skill draft the executable ones, packages the decisions that genuinely need the user, and reports everything in a one-screen morning digest. Nothing is ever closed without the user's validation.
+
+## Why it exists
+
+The journal accumulates open TODOs across all topics while the user's professional to-do list competes with creative ideas for the same attention. Two recurring patterns motivated this skill: (1) many TODOs only need an agent executing an existing skill to move forward, but each one required the user to initiate the interaction; (2) ideas arrived faster than they could be triaged, creating conflict between the professional list and the journal. The loop makes the intake cheap (one journal line) and the arbitration unique (once a day, at the digest).
+
+## How it works
+
+1. Scan the journal's open TODOs (same collection procedure as org-todo-review), grouped by topic, urgency-sorted.
+2. Triage each TODO: A agent-executable (owning skill exists, inputs available, skill on the auto-promotion whitelist); B needs the user's reasoning (prepare a decision package with one recommended action); C blocked (name the missing dependency, never drop it silently).
+3. Execute A-bin items: run the owning skill, produce a draft work product plus a validation example (status proposed).
+4. Auto-promote whitelisted examples to proposed; the user's validation promotes them to expert-validated (skill-example-validator).
+5. Present the morning digest: drafted overnight, needs your reasoning, blocked, skill evolution events.
+6. Apply progress only on per-item user validation; record decisions in the journal (org-journal); feed rejection reasons back into the skills (skill-evolution).
+
+## In the storyline
+
+[personal-assistant](../personal-assistant.qmd) routes any "progress my TODOs" request or the daily scheduled task to this skill; it builds directly on [org-todo-review](../org-todo-review.qmd), whose scan procedure it reuses for collection. During execution it calls the owning leaf skills and [skill-example-validator](../skill-example-validator.qmd) for example promotion, and closes its cycle by feeding [skill-evolution](../skill-evolution.qmd) with detected skill gaps and [org-journal](../org-journal.qmd) with the user's decisions, after which [skill-wiki-publisher](../skill-wiki-publisher.qmd) regenerates the site. It is the operational pilot of the evolutive multi-agent architecture of the 2026-12-01 journal entry (shared artifacts as memory, guardian-validator, growth by declared dependencies, user as evolutionary selector).
+
+Previous: [org-todo-review](../org-todo-review.qmd) - Next: [skill-example-validator](../skill-example-validator.qmd)
+
+## Examples
+
+None yet. The first run (topic 04 pilot, 2026-12-09) will produce the first proposed example.
+
+## Related skills
+
+- [personal-assistant](../personal-assistant.qmd) - routes requests and the scheduled trigger to this skill
+- [master-ai-llm](../master-ai-llm.qmd) - topic master defining the domain language
+- [org-todo-review](../org-todo-review.qmd) - whose scan procedure this loop reuses
+- [skill-evolution](../skill-evolution.qmd) - receives the skill gaps detected during runs
+- [skill-example-validator](../skill-example-validator.qmd) - validates the examples the loop produces
+- [org-journal](../org-journal.qmd) - records the validated decisions
+- [skill-wiki-publisher](../skill-wiki-publisher.qmd) - publishes the loop's skill pages and examples
+
+## Full definition
+
+::: {.callout-note collapse="true"}
+
+# Full definition (SKILL.md)
+
+Daily background progression loop over the Org journal TODOs: triage, agent execution of pre-approved items, example production for validation, and a morning digest. The user reasons and validates; the loop prepares. Leaf skill of topic 04 AI & LLM (master-ai-llm). Desktop (Mac) sessions only.
+
+**When to load**
+
+- The daily morning digest scheduled task (scheduled_tasks connector) triggers.
+- The user asks to "run the progression loop", "progress my TODOs", "prepare the digest".
+
+**Architecture principles (journal entry 2026-12-01)**
+
+- Shared artifacts (journal, skills-registry.md, examples/) are the primary memory; the loop is only coordination.
+- The guardian-validator controls every permanent write; drafts are never final states.
+- Perimeter grows only through declared dependencies, never by free initiative.
+- The user is the evolutionary selector: nothing is DONE without their validation.
+
+**Intake rule**: every idea enters the journal as a one-line ANALYSE entry; only items reaching GENERATE after triage enter the professional to-do list; the user arbitrates once per day at the digest review.
+
+**Wiki portability rules**: SKILL.md self-contained (Vibe-specific parts in a separate annex); each shared skill gets a qmd agent export (Title / Purpose / Instruction / Examples / Data sources + bib); shared-ready = at least one expert-validated example; one loop run per shared skill tests it in another LLM context and records the result on the wiki page.
+
+**Pilot scope**: topic 04 AI & LLM TODOs first (the loop debugs the platform on itself), then extend by declared dependency to other topics.
+
+:::

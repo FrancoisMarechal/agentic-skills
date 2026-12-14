@@ -1,0 +1,60 @@
+---
+title: "Report title"
+subtitle: "Technical report"
+author: "Francois Marechal"
+date: "YYYY-MM-DD"
+abstract: "One-paragraph executive summary."
+keywords: [technical, report]
+status: draft
+bibliography: references.bib
+format:
+  typst:
+    papersize: a4
+    columns: 1
+    fontsize: 11pt
+    margin:
+      x: 1in
+      y: 1in
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    highlight-style: github
+    linestretch: 1.5
+    font: "New P C"
+---
+
+# Executive summary
+
+Purpose, method, key results, recommendation (one page max).
+
+# Context and problem statement
+
+Background, why this report exists (source: Org journal entries), scope, data provenance.
+
+# Method
+
+See @sec-method.
+
+## Method {#sec-method}
+
+```{python}
+#| file: scripts/compute_case.py
+#| echo: true
+#| output: false
+```
+
+```{python}
+#| eval: true
+#| echo: false
+#| label: fig-result
+#| fig-cap: "Result"
+```
+
+# Results
+
+Tables and figures with captions, interpretation, limitations.
+
+# References
+
+# Appendix
+

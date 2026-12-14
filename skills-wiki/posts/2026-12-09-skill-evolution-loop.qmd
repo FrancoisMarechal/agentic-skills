@@ -1,0 +1,18 @@
+---
+title: "skill-evolution-loop: a daily background loop that progresses your TODOs"
+date: 2026-12-09
+author: Francois Marechal
+categories:
+  - skill announcement
+---
+
+The skill platform gains its first operational loop: [skill-evolution-loop](../skills/skill-evolution-loop.qmd), a leaf skill of topic 04 AI & LLM that runs daily on the desktop and progresses the open TODOs of the Org reasoning journal without the user initiating each step.
+
+**Why.** The journal accumulates open TODOs across topics while the professional to-do list competes with creative ideas for the same attention. Many TODOs only need an agent executing an existing skill to move forward; the missing piece was the loop that runs the skills, drafts the work, packages the decisions, and reports once a day.
+
+**How.** Each morning the loop scans the journal (reusing org-todo-review), triages every open TODO into agent-executable / needs-your-reasoning / blocked, drafts the executable ones via their owning skills, produces validation examples, and delivers a one-screen digest. Nothing is closed without the user's validation; rejection reasons are fed back into the skills as improvements. The autonomy level is controlled by an auto-promotion whitelist: only pre-approved skills have their examples promoted automatically.
+
+The skill is also the pilot of the evolutive multi-agent architecture of the 2026-12-01 journal entry: shared artifacts (journal, registry, examples) as primary memory, a guardian-validator on every permanent write, growth only by declared dependencies, and the user as the evolutionary selector. First run: the topic 04 TODOs, so the loop debugs the skill platform on itself.
+
+- Skill page: [skill-evolution-loop](../skills/skill-evolution-loop.qmd)
+- Git history: [commits/main/skills/skill-evolution-loop](https://github.com/FrancoisMarechal/workspace/commits/main/skills/skill-evolution-loop)

@@ -1,0 +1,18 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Skill Platform Wiki"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: blog.qmd
+        text: Blog
+    page-navigation: true
+
+format:
+  html:
+    theme: cosmo
+    toc: true

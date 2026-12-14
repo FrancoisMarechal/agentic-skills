@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CO2 emission factor dataset (OSMOSE ET compatible)",
+  "type": "object",
+  "required": ["sector", "reference_years", "emission_factors", "thermal_interfaces"],
+  "properties": {
+    "sector": { "type": "string" },
+    "boundary": { "type": "string" },
+    "reference_years": { "type": "array", "items": { "type": "integer" } },
+    "emission_factors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "product_or_flow", "value", "unit", "scope", "source_type", "source_ref", "quality_score"],
+        "properties": {
+          "id": { "type": "string" },
+          "product_or_flow": { "type": "string", "description": "Product or intermediary mass/energy flow" },
+          "process": { "type": "string" },
+          "value": { "type": "number" },
+          "unit": { "type": "string", "examples": ["kg CO2e/t product", "kg CO2e/MWh", "kg CO2e/GJ", "kg CO2e/t input", "kg CO2e/Nm3"] },
+          "uncertainty": { "type": ["string", "null"], "description": "e.g. +/- 10% or min-max range" },
+          "scope": { "type": "string", "enum": ["scope1", "scope2", "scope1+2", "cradle-to-gate", "cradle-to-grave"] },
+          "gas_coverage": { "type": "string", "description": "e.g. CO2 only, or all GHG as CO2e" },
+          "reference_year": { "type": "integer" },
+          "geography": { "type": "string" },
+          "source_type": { "type": "string", "enum": ["official", "lca_peer_reviewed", "lca_database", "industry", "grey_literature"] },
+          "source_ref": { "type": "string", "description": "BibTeX key in references.bib and/or URL" },
+          "quality_score": { "type": "string", "enum": ["A", "B", "C"], "description": "See quality-rating.md; also encoded as an extended variable attribute" },
+          "recommended_default": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "thermal_interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["process", "interface_id", "demand_type", "temperature_level", "source_ref", "quality_score"],
+        "properties": {
+          "process": { "type": "string" },
+          "unit_model": { "type": "string", "description": "OSMOSE ET unit the interface belongs to, if defined" },
+          "interface_id": { "type": "string" },
+          "stream_name": { "type": "string" },
+          "exchange_role": { "type": "string", "enum": ["hot_stream", "cold_stream"], "description": "Hot = heat source, cold = heat demand" },
+          "demand_type": { "type": "string", "enum": ["heating", "cooling"] },
+          "temperature_level": {
+            "type": "object",
+            "required": ["min", "max", "unit"],
+            "properties": {
+              "min": { "type": "number" },
+              "max": { "type": "number" },
+              "unit": { "type": "string", "examples": ["C"] }
+            }
+          },
+          "duty": { "type": ["number", "null"], "description": "kW or MW, per unit of product if given" },
+          "duty_unit": { "type": ["string", "null"], "examples": ["kW", "MW", "kW/t product"] },
+          "medium": { "type": "string", "description": "e.g. flue gas, steam 40 bar, ambient water, chilled water" },
+          "cooling_type": { "type": "string", "enum": ["ambient_water", "chilled_water", "air", "other", null] },
+          "source_ref": { "type": "string" },
+          "quality_score": { "type": "string", "enum": ["A", "B", "C"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "cross_links": {
+      "type": "array",
+      "description": "Links each thermal demand to supply options and their emission factors",
+      "items": {
+        "type": "object",
+        "required": ["interface_id", "supply_option", "emission_factor_id"],
+        "properties": {
+          "interface_id": { "type": "string" },
+          "supply_option": { "type": "string", "description": "e.g. natural gas boiler, coal, heat pump (COP vs temperature lift), electric resistance, waste heat" },
+          "emission_factor_id": { "type": "string", "description": "id of an entry in emission_factors" },
+          "performance_parameter": { "type": "string", "description": "e.g. COP = f(T_supply, T_sink), efficiency" },
+          "evaluated_alternatives": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "data_gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

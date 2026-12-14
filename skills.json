@@ -1,0 +1,337 @@
+{
+  "name": "agentic-skills",
+  "version": "0.1.0",
+  "format": "SKILL.md (YAML frontmatter + Markdown body, progressive disclosure)",
+  "license": "MIT",
+  "skills": [
+    {
+      "name": "agent-dialogue-protocol",
+      "description": "Load when two or more skills/agents must engage a structured dialogue, exchange inputs and outputs, debate or review each other's contributions, or when a task requires the shared dialogue DSL (roles, turns, message format, termination).",
+      "contributors": "",
+      "path": "skills/agent-dialogue-protocol/SKILL.md",
+      "files": [
+        "skills/agent-dialogue-protocol/SKILL.md",
+        "skills/agent-dialogue-protocol/dsl-spec.md"
+      ]
+    },
+    {
+      "name": "co-2-emission-factors",
+      "description": "Load when the user wants to identify, collect, validate and structure CO2 emission factors for an industrial sector (official/administrative factors and LCA-based studies), with quality rating, heat transfer interface data (heating/cooling demands with temperature levels), OSMOSE ET-compatible JSON output, and a final qmd technical report on the state of the art of emissions per unit of product.",
+      "contributors": "",
+      "path": "skills/co-2-emission-factors/SKILL.md",
+      "files": [
+        "skills/co-2-emission-factors/SKILL.md",
+        "skills/co-2-emission-factors/quality-rating.md",
+        "skills/co-2-emission-factors/schema.json"
+      ]
+    },
+    {
+      "name": "energyscope-agent",
+      "description": "Load when the user works with EnergyScope - whole-energy system modeling and optimization for national or regional energy planning (design and hourly operation of multi-sector energy systems, cost-optimal scenarios, what-if and policy analyses), including running the model via the energyscope Python library or AMPL.",
+      "contributors": "",
+      "path": "skills/energyscope-agent/SKILL.md",
+      "files": [
+        "skills/energyscope-agent/SKILL.md",
+        "skills/energyscope-agent/connectors.md",
+        "skills/energyscope-agent/examples/2026-12-11-swiss-net-zero-scenario.md",
+        "skills/energyscope-agent/instruction-manual.md"
+      ]
+    },
+    {
+      "name": "epfl-podcast-studio",
+      "description": "Load this skill when the user works on the EPFL course heritage podcast project: turning course videos (Mediaspace), slides and lecture notes into original interview-style videocasts (audio + slides), building the slide-to-editable-elements method, or running the pilot feasibility study on one course.",
+      "contributors": "",
+      "path": "skills/epfl-podcast-studio/SKILL.md",
+      "files": [
+        "skills/epfl-podcast-studio/SKILL.md"
+      ]
+    },
+    {
+      "name": "execution-trace-publisher",
+      "description": "Leaf skill of topic 04 AI & LLM (skills management perimeter) - load when skills have been applied to generate an answer or deliverable and the associated chat needs its execution-trace mini-website, i.e. a compact wiki-like summary of the actions performed by the skills, the data transferred, the links between skills and the reasoning used, to be cited by reporting tools as supplementary information alongside the data references.",
+      "contributors": "",
+      "path": "skills/execution-trace-publisher/SKILL.md",
+      "files": [
+        "skills/execution-trace-publisher/SKILL.md"
+      ]
+    },
+    {
+      "name": "ipeseai-agent-creator",
+      "description": "Load when the user wants to scaffold a new agent (or update an existing one) in the ipeseai bot-studio guidebook (GitLab ipese/ipese-ai/ipeseai), by leading a specification conversation and synthesizing the instruction.qmd system prompt with Role, Methodology, Scope, Data inputs, Outputs and Consistency checks.",
+      "contributors": "",
+      "path": "skills/ipeseai-agent-creator/SKILL.md",
+      "files": [
+        "skills/ipeseai-agent-creator/SKILL.md",
+        "skills/ipeseai-agent-creator/examples/2026-12-11-boiler-sizing-agent.md"
+      ]
+    },
+    {
+      "name": "lab-collaboration-offer",
+      "description": "Load when the user wants to prepare a collaboration offer/contract between the IPESE lab (EPFL) and an industrial partner, based on the EPFL TTO templates - Industrial Grant Agreement (preferred, 20% overheads) or Research Agreement (40% overheads). Builds the preamble and technical annex via a canvas, computes the budget from the 2026Budget.gsheet Projet sheet, creates the project folder 2026-ProjetName in the IPESEProjet Drive folder, and saves the contract and technical annex as docx plus a copy of the budget gsheet.",
+      "contributors": "",
+      "path": "skills/lab-collaboration-offer/SKILL.md",
+      "files": [
+        "skills/lab-collaboration-offer/SKILL.md",
+        "skills/lab-collaboration-offer/contract-templates.md"
+      ]
+    },
+    {
+      "name": "letter-writer",
+      "description": "Load when the user wants to draft or write a letter via Quarto/Typst for lab management or professional correspondence: support, recommendation, administrative, invitation or committee letters, EPFL corporate letterhead (IPESE), in the recipient's language. Produces the qmd + PDF; never sends.",
+      "contributors": "",
+      "path": "skills/letter-writer/SKILL.md",
+      "files": [
+        "skills/letter-writer/SKILL.md",
+        "skills/letter-writer/templates/IpeseEPFLletterTemplate.md",
+        "skills/letter-writer/templates/IpeseEPFLletterTemplate.typ",
+        "skills/letter-writer/templates/template-typst.qmd"
+      ]
+    },
+    {
+      "name": "mail-inbox-processor",
+      "description": "Load when the user asks to \"process the mail inbox\" or to turn .eml files saved from Mail.app (by the mail-to-org AppleScript in ~/GitWorkspace/workspace/org/mail-inbox/) into Org journal TODO entries with permanent message links, or to review or classify captured emails in the org system.",
+      "contributors": "",
+      "path": "skills/mail-inbox-processor/SKILL.md",
+      "files": [
+        "skills/mail-inbox-processor/SKILL.md"
+      ]
+    },
+    {
+      "name": "master-activities-lab",
+      "description": "Topic master skill for the Org journal topic 14 Activities (lab management, committees, evaluations) - load when the user works on lab operations and management, scientific committee duties, thesis evaluation committees or professional correspondence (support, recommendation, administrative, invitation letters). Shareable master covering the lab-side activities; the federal consumer commission (CFC/12) has its own institutional master.",
+      "contributors": "",
+      "path": "skills/master-activities-lab/SKILL.md",
+      "files": [
+        "skills/master-activities-lab/SKILL.md"
+      ]
+    },
+    {
+      "name": "master-ai-llm",
+      "description": "Topic master skill for AI and LLM (Org journal topic 04 AI & LLM) - load when the user works on LLM agents, Vibe/Mistral skills, skill platform engineering, prompting, RAG, MCP connectors or agentic workflows. Defines the domain language of the subject and delegates to its leaf skills. Pilot of the three-tier skill platform.",
+      "contributors": "Francois Marechal",
+      "path": "skills/master-ai-llm/SKILL.md",
+      "files": [
+        "skills/master-ai-llm/SKILL.md"
+      ]
+    },
+    {
+      "name": "master-cfc",
+      "description": "Topic master skill for the Org journal topic 12 CFC (Commission federale de la consommation) - load when the user works on documents of the Swiss federal consumer commission: public memos, position notes, published opinions, analyses of ordinances for consumers. Institutional master restricted to the public documents of the commission; pre-publication drafts and internal deliberations stay personal (not under this master).",
+      "contributors": "",
+      "path": "skills/master-cfc/SKILL.md",
+      "files": [
+        "skills/master-cfc/SKILL.md"
+      ]
+    },
+    {
+      "name": "master-energy-climate",
+      "description": "Topic master skill for the Org journal topic 01 Energy & Climate Transition - load when the user works on energy transition, industrial decarbonisation, CO2 emissions, heating/cooling demands, energy technologies (ET) or local energy communities. Shareable master defining the domain language of the subject, coordinating its leaf skills (co-2-emission-factors) and anchoring the energy projects.",
+      "contributors": "",
+      "path": "skills/master-energy-climate/SKILL.md",
+      "files": [
+        "skills/master-energy-climate/SKILL.md"
+      ]
+    },
+    {
+      "name": "master-process-engineering",
+      "description": "Topic master skill for the Org journal topic 02 Process System Engineering - load when the user works on process systems, flowsheet modeling, OSMOSE ET platform development (unit/ET calculation modules, DSL, JSON execution), xymap plotting, energy/process integration calculations, or PinchSmall commercial offers. Shareable master coordinating the org-coding and pinchsmall-offer-writer leaf skills and anchoring the OSMOSE ET, xymap and PinchSmall projects.",
+      "contributors": "",
+      "path": "skills/master-process-engineering/SKILL.md",
+      "files": [
+        "skills/master-process-engineering/SKILL.md"
+      ]
+    },
+    {
+      "name": "master-publishing-digital",
+      "description": "Topic master skill for the Org journal topic 03 Publishing & Digital Tools - load when the user works on Quarto documents, websites, blogs, technical reports, letters, translations or the my-website infrastructure. Shareable master defining the domain language of the publishing chain (qmd, Typst, EPFL conventions) and coordinating the publishing leaf skills (org-quarto, technical-report-publisher, blog-publisher).",
+      "contributors": "",
+      "path": "skills/master-publishing-digital/SKILL.md",
+      "files": [
+        "skills/master-publishing-digital/SKILL.md"
+      ]
+    },
+    {
+      "name": "master-research-practice",
+      "description": "Topic master skill for the Org journal topic 05 Research & Science Practice - load when the user works on state-of-the-art updates, scientific literature monitoring, research methodology or thesis evaluations. Shareable master defining the domain language of research practice and coordinating its leaf skills (update-in-my-field-of-research, phd-thesis-evaluation).",
+      "contributors": "",
+      "path": "skills/master-research-practice/SKILL.md",
+      "files": [
+        "skills/master-research-practice/SKILL.md"
+      ]
+    },
+    {
+      "name": "org-coding",
+      "description": "Load when the user wants to set up or develop the code of a programming project from the Org journal Projects section (e.g. OSMOSE ET, xymap): define the domain specific language, choose the programming language favoring computing efficiency, plan development steps (coding, documentation, validation, usage examples). Coding starts in the Org file specification and is developed in the GitHub workspace repo.",
+      "contributors": "",
+      "path": "skills/org-coding/SKILL.md",
+      "files": [
+        "skills/org-coding/SKILL.md"
+      ]
+    },
+    {
+      "name": "org-creativity",
+      "description": "Load when the user wants creative cross-topic reading of their Org reasoning journal (org/reasoning-v1.org in FrancoisMarechal/workspace, local Mac copy ~/Desktop/org/reasoning-v1.org): identify recurring reasoning patterns across topics (energy, process systems, publishing, AI, research...) and suggest applying proven patterns to new or stalled subjects. Also for periodic pattern reviews of the reasoning history.",
+      "contributors": "",
+      "path": "skills/org-creativity/SKILL.md",
+      "files": [
+        "skills/org-creativity/SKILL.md"
+      ]
+    },
+    {
+      "name": "org-explorer",
+      "description": "Load when the user wants to browse, search, read or edit their Org reasoning journal from Vibe: show topics, months or entries (org/reasoning-v1.org in FrancoisMarechal/workspace; local Mac copy ~/Desktop/org/reasoning-v1.org), reclassify, rename, annotate entries, add TODOs with schedule, or change AGIR statuses (ANALYSE/GENERATE/INTERPRET/REPORT).",
+      "contributors": "",
+      "path": "skills/org-explorer/SKILL.md",
+      "files": [
+        "skills/org-explorer/SKILL.md"
+      ]
+    },
+    {
+      "name": "org-journal",
+      "description": "Load when the user asks to record a conversation/chat into their Org reasoning journal (org/reasoning-v1.org in the workspace GitHub repo, local Mac copy ~/Desktop/org/reasoning-v1.org), classify it into AGIR topics, decide if it is pertinent, or update the journal with entries, notes or TODOs following the staged _conversation concept (curiosity, construction, maturation, validation, polishing, dissemination).",
+      "contributors": "",
+      "path": "skills/org-journal/SKILL.md",
+      "files": [
+        "skills/org-journal/SKILL.md"
+      ]
+    },
+    {
+      "name": "org-quarto",
+      "description": "Load when the user wants to generate or update a Quarto document from Org reasoning journal items: a blog post (delegates to blog-publisher), a technical report (technical-report-publisher) or a scientific paper (scientific-paper-publisher). Identifies journal entries, checks AGIR/_conversation maturity, builds the content package, routes to the right publisher skill, and updates the journal references afterwards.",
+      "contributors": "",
+      "path": "skills/org-quarto/SKILL.md",
+      "files": [
+        "skills/org-quarto/SKILL.md"
+      ]
+    },
+    {
+      "name": "personal-assistant",
+      "description": "Master personal assistant skill - load when the user starts a cross-topic task, when a request should be routed to a subject master skill, or when the conversation reveals a recurring reasoning worth turning into a new or updated skill (skill platform meta-evolution). Entry point of the three-tier skill platform.",
+      "contributors": "Francois Marechal",
+      "path": "skills/personal-assistant/SKILL.md",
+      "files": [
+        "skills/personal-assistant/SKILL.md",
+        "skills/personal-assistant/skills-registry.md"
+      ]
+    },
+    {
+      "name": "phd-thesis-evaluation",
+      "description": "Load this skill when asked to write or draft an evaluation report (referee report) for a PhD thesis, typically for EPFL or similar academic juries. It guides the collection of the thesis PDF and the reviewer's first impressions, then produces a structured Quarto report evaluating originality, quality, presentation, and results.",
+      "contributors": "",
+      "path": "skills/phd-thesis-evaluation/SKILL.md",
+      "files": [
+        "skills/phd-thesis-evaluation/SKILL.md"
+      ]
+    },
+    {
+      "name": "pinchsmall-assistant",
+      "description": "Load when the user works with the PinchSmall web application (pinchsmall.epfl.ch) - defining, running or interpreting energy-integration (pinch) optimization problems, reproducing a study from an energy audit report, or maintaining the PinchSmall agent of the ipeseai bot-studio platform.",
+      "contributors": "",
+      "path": "skills/pinchsmall-assistant/SKILL.md",
+      "files": [
+        "skills/pinchsmall-assistant/SKILL.md",
+        "skills/pinchsmall-assistant/connectors.md",
+        "skills/pinchsmall-assistant/examples/2026-12-11-dairy-factory-first-project.md"
+      ]
+    },
+    {
+      "name": "pinchsmall-offer-writer",
+      "description": "Load when the user asks to write, draft or price a commercial offer for PinchSmall services (industrial decarbonisation, pinch analysis) - software usage, on-site training, project coaching, student project coaching, EPFL MAS diploma, report validation, or project realisation. Qualifies the need, collects project scale figures before quoting scale-dependent work, computes the offer from the official price list, and renders it as a PDF in the EPFL technical report style (Quarto/Typst) with PinchSmall branding.",
+      "contributors": "",
+      "path": "skills/pinchsmall-offer-writer/SKILL.md",
+      "files": [
+        "skills/pinchsmall-offer-writer/SKILL.md",
+        "skills/pinchsmall-offer-writer/price-list.md"
+      ]
+    },
+    {
+      "name": "pinchsmall-problem-definition",
+      "description": "Load when the user wants to define a PinchSmall optimization problem from scratch, step by step, using the PinchSmall web application GUI - the problem-definition knowledge base with theory, data model, GUI field names, worked examples and evidence labels.",
+      "contributors": "",
+      "path": "skills/pinchsmall-problem-definition/SKILL.md",
+      "files": [
+        "skills/pinchsmall-problem-definition/SKILL.md",
+        "skills/pinchsmall-problem-definition/examples/2026-12-11-cooling-tower-et.md",
+        "skills/pinchsmall-problem-definition/problem-definition-knowledge-base.md"
+      ]
+    },
+    {
+      "name": "\"skill-creator\"",
+      "description": "\"Load this skill before creating, updating, or deleting Skills, or whenever you plan to modify your own Skill files under skills/. It explains Skill frontmatter, editable files, and validation proposals.\"",
+      "contributors": "",
+      "path": "skills/skill-creator/SKILL.md",
+      "files": [
+        "skills/skill-creator/SKILL.md"
+      ]
+    },
+    {
+      "name": "skill-evolution",
+      "description": "Load when a skill should be created, updated, merged or deprecated following the continuous improvement loop of the skill platform, when a dialogue/task reveals a missing or recurring capability, or to run a periodic platform quality review. Coordinates with skill-creator (editing) and skill-wiki-publisher (wiki).",
+      "contributors": "",
+      "path": "skills/skill-evolution/SKILL.md",
+      "files": [
+        "skills/skill-evolution/SKILL.md",
+        "skills/skill-evolution/support/community-spec.md",
+        "skills/skill-evolution/support/skill-contract-v2.md",
+        "skills/skill-evolution/support/skill-runner.md"
+      ]
+    },
+    {
+      "name": "skill-example-validator",
+      "description": "Leaf skill of topic 04 AI & LLM - load when a skill example (in skills/<name>/examples/) has been created and needs validation, when the user asks to review or validate examples, or before skill-wiki-publisher counts an example as demonstrated capability. Validates examples against trigger realism, reproducibility and outcome quality, and promotes them from proposed to expert-validated.",
+      "contributors": "",
+      "path": "skills/skill-example-validator/SKILL.md",
+      "files": [
+        "skills/skill-example-validator/SKILL.md"
+      ]
+    },
+    {
+      "name": "skill-wiki-publisher",
+      "description": "Leaf skill of topic 04 AI & LLM - load when the user asks to generate, regenerate or update the skills wiki (the Quarto navigation website of the skill platform), after any skill creation, update or deletion recorded in the skills registry.",
+      "contributors": "Francois Marechal",
+      "path": "skills/skill-wiki-publisher/SKILL.md",
+      "files": [
+        "skills/skill-wiki-publisher/SKILL.md"
+      ]
+    },
+    {
+      "name": "slide-deck-to-editable-images",
+      "description": "Load when the user wants to transform a slide deck (Keynote .key or PowerPoint .pptx) into a library of individually editable slide images without the slide background and title, browse/edit them through a mosaic website, and reassemble new decks with reveal.js or markdown-based slide presentation software (e.g. Quarto). Covers the Keynote/PPTX round-trip, background/title stripping, index.qmd of slide titles, mosaic generation and deck reassembly.",
+      "contributors": "",
+      "path": "skills/slide-deck-to-editable-images/SKILL.md",
+      "files": [
+        "skills/slide-deck-to-editable-images/SKILL.md"
+      ]
+    },
+    {
+      "name": "task-coordination",
+      "description": "Load when several agents/skills must organise a joint task around a shared work state (database, document, report), when the work perimeter must grow from a base problem, or when coordination, validation and reporting of a multi-skill task is needed.",
+      "contributors": "",
+      "path": "skills/task-coordination/SKILL.md",
+      "files": [
+        "skills/task-coordination/SKILL.md"
+      ]
+    },
+    {
+      "name": "technical-report-publisher",
+      "description": "Load when the user wants to create or update a technical report from journal/reasoning material (typically via org-quarto): Quarto document with structure executive summary, context and problem statement, method (code chunks from separate docstring-documented script files), results, references (BibTeX), appendix; rendered to PDF with Typst following the EPFL-styled conventions of the my-website PDF format.",
+      "contributors": "",
+      "path": "skills/technical-report-publisher/SKILL.md",
+      "files": [
+        "skills/technical-report-publisher/SKILL.md",
+        "skills/technical-report-publisher/templates/references.bib",
+        "skills/technical-report-publisher/templates/report-template.qmd",
+        "skills/technical-report-publisher/templates/scripts/compute_case.py"
+      ]
+    },
+    {
+      "name": "update-in-my-field-of-research",
+      "description": "update the state of the art, what are the novel scientific papers, what are the technology innovation, what is the expected impact in my field",
+      "contributors": "",
+      "path": "skills/update-in-my-field-of-research/SKILL.md",
+      "files": [
+        "skills/update-in-my-field-of-research/SKILL.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+---
+title: "New skill: pinchsmall-problem-definition (the platform's first sub-skill)"
+date: 2026-12-11
+author: Francois Marechal
+categories: [skill-announcement, import-ipeseai]
+---
+
+Imported from ipeseai: the 99 KB PinchSmall problem-definition knowledge base, with evidence labels ([DOC], [GUI], [PARSER], [EXAMPLE], [DERIVED], [CAVEAT]) and the guided procedure Steps 0-8. It declares `parent: pinchsmall-assistant`, the first use of the platform's new sub-skill mechanism (instruction inheritance; see the [platform spec](https://github.com/FrancoisMarechal/workspace/blob/main/skills/master-ai-llm/platform-spec-subskills-and-connectors.md)). Page: [pinchsmall-problem-definition](../skills/pinchsmall-problem-definition.qmd).

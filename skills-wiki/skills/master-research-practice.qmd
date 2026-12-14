@@ -1,0 +1,45 @@
+---
+title: "master-research-practice"
+---
+
+# master-research-practice
+
+| | |
+|---|---|
+| Tier | 2 (topic master, shared) |
+| Journal topic | 05 Research & Science Practice |
+| Status | active |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/master-research-practice) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Tier 2 of the skill platform, shared with colleagues (workspace skill). It carries the domain language of research practice and coordinates its leaf skills.
+
+## Domain language of the subject
+
+- **State-of-the-art update**: novel scientific papers, technology innovation and expected impact in the field, source-backed.
+- **Referee report (thesis evaluation)**: structured evaluation of a PhD thesis: originality, quality, presentation, results; Quarto report, EPFL and similar juries.
+- **AGIR pipeline**: the journal maturity states (ANALYSE, GENERATE, INTERPRET, REPORT) structure how reasoning matures into validated outputs.
+- **Sources discipline**: every factual claim in the field is traceable to a listed source (journal convention, bib files for agents/reports).
+- **Journal**: topic `05 Research & Science Practice` is the reasoning anchor.
+
+## Typical requests and routing
+
+| Request | Leaf skill |
+|---|---|
+| Update me on my field of research (papers, innovation, impact) | update-in-my-field-of-research |
+| Evaluate/referee a PhD thesis | phd-thesis-evaluation |
+| Research methodology, maturation of a reasoning subject | org-journal + org-creativity (topic 04 leaves, invoked here) |
+| Publish evaluation or research results | org-quarto / technical-report-publisher |
+
+## Related skills
+
+- [personal-assistant](personal-assistant.qmd) — tier 1 router and meta-evolution
+- [update-in-my-field-of-research](update-in-my-field-of-research.qmd)
+- [phd-thesis-evaluation](phd-thesis-evaluation.qmd)
+- [org-creativity](org-creativity.qmd)
+- [org-quarto](org-quarto.qmd)
+

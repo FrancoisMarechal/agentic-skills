@@ -1,0 +1,1 @@
+Reference copy of the Typst letter template and the Quarto example. Canonical files: ~/MyTemplates/Letter/IpeseEPFLletterTemplate.typ and ~/MyTemplates/Letter/template-typst.qmd. See SKILL.md; full sources are in the .typ and .qmd assets shipped alongside this file.

@@ -1,0 +1,8 @@
+---
+title: "New skill: ipeseai-agent-creator"
+date: 2026-12-11
+author: Francois Marechal
+categories: [skill-announcement, import-ipeseai]
+---
+
+Imported from ipeseai: the bot-studio Creator agent, scaffolding guidebook agents through a specification interview with verbatim preservation of expert specifics and the name-collision protocol. Those three tool-independent rules were back-ported into skill-creator, so the Vibe and ipeseai platforms stay aligned. Page: [ipeseai-agent-creator](../skills/ipeseai-agent-creator.qmd).

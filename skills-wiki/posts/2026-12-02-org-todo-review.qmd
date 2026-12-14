@@ -1,0 +1,29 @@
+---
+title: "org-todo-review: a desktop-only TODO reviewer for the reasoning journal"
+date: 2026-12-02
+author: Francois Marechal
+categories: [platform, announcement]
+---
+
+# org-todo-review: a desktop-only TODO reviewer for the reasoning journal
+
+## Why
+
+The Org reasoning journal accumulates open TODOs across all topics (project steps, reports, letters, journal launch actions). They are recorded with SCHEDULED/DEADLINE timestamps but nothing walks the user through them: no periodic reminder, no recommended next action, no confirmation loop to mark them done. The review should only happen on the Mac (desktop app), where the work is actually done.
+
+## What is being announced
+
+A new tier-3 leaf skill, [org-todo-review](../skills/org-todo-review.qmd) (topic 04, status proposed), that:
+
+- scans the desktop journal copy for open TODO headings and unchecked checkboxes;
+- groups them by journal topic and sorts by urgency (overdue deadlines first);
+- recommends one concrete next action per TODO, delegating to the owning skill (org-coding, technical-report-publisher, letter-writer, co-2-emission-factors, master-publishing-digital, pinchsmall-offer-writer);
+- asks the user to confirm each item before switching TODO to DONE or PAUSED, applied identically to the desktop copy and the repo clone.
+
+## How it is implemented
+
+Desktop-only rule: the skill reads `~/Desktop/org/reasoning-v1.org` (fallback: the repo clone) and defers to a desktop session when neither is reachable, so TODOs are never closed from a mobile session. The regular reminder is a scheduled task in Vibe (scheduled_tasks connector) that triggers the skill, created only on the user's confirmation of frequency and time. The skill is versioned under `skills/` in this repository (see the page's git history link) and registered in the platform registry with status proposed (first run pending).
+
+## Next
+
+Create the recurring scheduled task after the user confirms frequency and time, then promote the skill to active after a first successful review.

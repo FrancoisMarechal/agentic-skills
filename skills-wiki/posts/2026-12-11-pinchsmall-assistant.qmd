@@ -1,0 +1,8 @@
+---
+title: "New skill: pinchsmall-assistant"
+date: 2026-12-11
+author: Francois Marechal
+categories: [skill-announcement, import-ipeseai]
+---
+
+Imported from the ipeseai bot-studio guidebook (import_ipeseai workstream): the PinchSmall assistant, guiding users of pinchsmall.epfl.ch through energy-integration problems step by step, or reproducing a study from an audit report. It connects to the PinchSmall application (app connector, with documentation fallback) and holds a sub-skill, [pinchsmall-problem-definition](../skills/pinchsmall-problem-definition.qmd). Page: [pinchsmall-assistant](../skills/pinchsmall-assistant.qmd).

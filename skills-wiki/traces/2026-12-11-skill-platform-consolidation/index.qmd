@@ -1,0 +1,81 @@
+---
+title: "Execution trace - skill platform visibility consolidation"
+date: 2026-12-11
+author: Francois Marechal
+---
+
+# Execution trace: skill platform visibility consolidation
+
+| | |
+|---|---|
+| Date | 2026-12-11 |
+| Main request | Consolidate the skill system around sharing: private skills, project-attached skills, and shared skills with a master/submaster structure; make the wiki pages human-readable and give reports a reasoning provenance. |
+| Deliverables | Visibility levels + two-axis master structure (registry and personal-assistant); seven-section wiki page spec; new skill execution-trace-publisher; regenerated wiki; journal entry (topic 04). |
+| Skills applied | personal-assistant, master-ai-llm, skill-evolution, skill-creator, skill-wiki-publisher, org-journal, execution-trace-publisher (created during the conversation) |
+
+## Skills involved
+
+- **personal-assistant** (tier 1, from the start): routed the request to the skills-management perimeter, owns the registry that was rewritten.
+- **master-ai-llm** (tier 2, from the start): domain language of the platform; extended with the visibility terms.
+- **skill-evolution** (tier 3): its create/update triggers and quality gates framed the changes.
+- **skill-creator** (tier 3): applied the edits to SKILL.md files and created the new skill folder.
+- **skill-wiki-publisher** (tier 3): page spec extended to seven sections; site regenerated from the updated sources.
+- **org-journal** (tier 3): recorded the conversation as a pending journal entry (topic 04, 2026-12).
+- **execution-trace-publisher** (tier 3, created): this page is its first realization (pilot).
+
+## Action sequence
+
+1. personal-assistant + master-ai-llm loaded; registry and platform conventions read -> sharing model of the platform inventoried (informal shared/private statuses).
+2. Clarifying questions on the master structure -> user decisions: evolution not rebuild, no master-mole, master-eco (energy communities, REHO platform) instead of master-reo, first shared master = skills management associated with the skill wiki.
+3. personal-assistant SKILL.md: visibility levels (private/project/shared) + two-axis shared master structure written into the conventions.
+4. Registry rewritten: Visibility column for all skills, proposed rows (master-pinchsmall, master-energyscope, master-eco), consolidation notes.
+5. master-ai-llm domain language extended (visibility levels, two-axis structure, first shared master).
+6. Wiki page spec extended to seven fixed human-readable sections (skill-wiki-publisher SKILL.md).
+7. execution-trace-publisher created (SKILL.md): per-conversation trace mini-websites cited by reporting tools.
+8. Registry updated with the new skill row and the two consolidation notes.
+9. Journal: pending entry created in org/journal-pending/ (GitHub), to be merged by the Mac sync.
+10. The five skill files committed to the workspace repo (GitHub connector, blob-SHA protected updates).
+11. Wiki regenerated: three pages rewritten in the new format, execution-trace-publisher page created, homepage (visibility levels, graph, registry table, traces section), announcement post.
+12. This trace written as the pilot of execution-trace-publisher.
+
+```{mermaid}
+flowchart LR
+  A[personal-assistant<br>router + registry] --> B[master-ai-llm<br>domain language]
+  B --> C[skill-evolution<br>create/update triggers]
+  C --> D[skill-creator<br>edits applied]
+  D --> E[skill-wiki-publisher<br>spec + regeneration]
+  D --> F[execution-trace-publisher<br>created]
+  A --> G[org-journal<br>pending entry]
+  E --> H[GitHub Pages<br>automatic deploy]
+  F --> T[this trace]
+```
+
+## Data exchange
+
+| Data | Direction | Role |
+|---|---|---|
+| skills-registry.md (old) | read | Platform inventory before the consolidation (tiers, statuses, links) |
+| personal-assistant / master-ai-llm / skill-wiki-publisher SKILL.md (old) | read | Conventions and page spec to extend |
+| User decisions (3 clarifications) | received | No master-mole; master-eco = REHO energy communities; first shared master = skills management |
+| skills-registry.md (new, Visibility column) | written -> read by skill-wiki-publisher | Single source of truth of the new sharing model |
+| 5 SKILL.md files (new) | written -> workspace repo | Platform sources committed (blob-SHA updates) |
+| skills-wiki pages (index + 4 pages + post) | written -> GitHub Pages | Regenerated site in the seven-section format |
+| Journal pending entry | written -> org/journal-pending/ | Merged into org/reasoning-v1.org by the Mac sync script |
+| This trace + traces.bib | written -> skills-wiki/traces/ | Reasoning provenance citable by reports |
+
+## Reasoning summary
+
+**Question.** How to consolidate the skill system around sharing, so that personal skills stay private, some can be published attached to a realized task, and the truly shared ones follow a master/submaster structure anchored to projects; and how to make both the wiki and the reports carry human-readable explanations of what the skills did.
+
+**Key decisions.** (1) Keep the three-tier platform and add explicit visibility levels rather than a new taxonomy: private / project / shared, with the project level as the bridge (a personal skill published together with its deliverable, promotable to shared). (2) Structure the shared tier along two axes: project masters (PinchSmall, EnergyScope, energy communities on REHO) and capability submasters (generate-report, collect-information, generate-values, to be refined), while topic masters keep the private and institutional perimeters. (3) Make the wiki pages the human layer: seven fixed sections including domain-specific language and execution planning/data exchange, with the raw SKILL.md demoted to a collapsed appendix. (4) Add execution-trace-publisher so reports cite not only data references but also a summary of the reasoning that generated them.
+
+**Alternatives rejected.** Rebuilding the platform around project masters only (rejected: the topic masters already carry the private perimeters and the journal anchoring); a master-mole (rejected by the user: no such project); master-reo (replaced by master-eco, the energy communities perimeter using the REHO platform).
+
+**Conclusion.** The platform now has an explicit, reversible sharing model, a project-anchored shared master axis with three proposed masters, a human-readable wiki, and a new leaf skill whose first realization is this trace. The capability submaster list remains to be refined; the project masters are proposed, not yet created.
+
+## Links
+
+- Deliverables: [skills/execution-trace-publisher](https://github.com/FrancoisMarechal/workspace/tree/main/skills/execution-trace-publisher), [registry](https://github.com/FrancoisMarechal/workspace/blob/main/skills/personal-assistant/skills-registry.md), [announcement post](../../posts/2026-12-11-skill-platform-consolidation.qmd)
+- Skills: [personal-assistant](../../skills/personal-assistant.qmd), [master-ai-llm](../../skills/master-ai-llm.qmd), [skill-wiki-publisher](../../skills/skill-wiki-publisher.qmd), [execution-trace-publisher](../../skills/execution-trace-publisher.qmd)
+- Skill definitions: [skill-evolution](https://github.com/FrancoisMarechal/workspace/blob/main/skills/skill-evolution/SKILL.md), [skill-creator](https://github.com/FrancoisMarechal/workspace/blob/main/skills/skill-creator/SKILL.md), [org-journal](https://github.com/FrancoisMarechal/workspace/blob/main/skills/org-journal/SKILL.md)
+- Data sources in BibTeX: [traces.bib](traces.bib)

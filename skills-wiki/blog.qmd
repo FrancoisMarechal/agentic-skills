@@ -1,0 +1,10 @@
+---
+title: "Skill Platform Blog"
+listing:
+  contents: posts
+  type: grid
+  categories: true
+  sort: "date descending"
+---
+
+Announcement posts: every new or significantly updated skill, why it was added and how it works.
