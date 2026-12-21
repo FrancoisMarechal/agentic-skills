@@ -8,6 +8,9 @@
 #
 # Targets:
 #   claude   -> copy skill folders to ~/.claude/skills (personal) or .claude/skills (project)
+#   vibe     -> copy skill folders to --dest (the skills folder of a Vibe/Mistral setup
+#               that loads skills from a directory); without --dest, print the SKILL.md
+#               files to import by hand via Context > Skills > New skill
 #   codex    -> ensure AGENTS.md (already at repo root) is present in --dest (default: .)
 #   copilot  -> generate .github/copilot-instructions.md from the registry
 #   cursor   -> generate .cursor/rules/agentic-skills.mdc
@@ -78,6 +81,17 @@ case "$TARGET" in
     if [[ "$SCOPE" == "project" ]]; then DEST="${DEST:-$PWD}/.claude/skills"; else DEST="${DEST:-$HOME}/.claude/skills"; fi
     copy_skills "$DEST"
     echo "Claude Code: skills installed to $DEST (restart the session to pick them up)."
+    ;;
+  vibe|mistral)
+    if [[ -n "$DEST" ]]; then
+      copy_skills "$DEST"
+      echo "Vibe: skills copied to $DEST. If your Vibe does not load a skills folder, import each skill via Context > Skills > New skill (paste the SKILL.md body)."
+    else
+      echo "Vibe (Mistral AI) has no fixed filesystem skills directory."
+      echo "Option 1 (folder-based setups): ./scripts/install.sh --target vibe --dest /path/to/your/skills/folder"
+      echo "Option 2 (any Vibe): for each skill below, open Context > Skills > New skill, use the name, and paste skills/<name>/SKILL.md:"
+      for d in "${SKILL_DIRS[@]}"; do echo "  - $(basename "$d") ($d/SKILL.md)"; done
+    fi
     ;;
   codex)
     DEST="${DEST:-$PWD}"

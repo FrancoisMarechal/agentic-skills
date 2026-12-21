@@ -54,11 +54,14 @@ cd agentic-skills
 
 ### Vibe (Mistral AI)
 
-1. Open Vibe, go to **Context > Skills > New skill**.
-2. Give the skill the name from the `SKILL.md` frontmatter and paste the file content (frontmatter removed, body kept).
-3. Repeat for each skill you want; invoke with `/` or `@` followed by the skill name.
-4. Tip: you can also just ask Vibe "create a skill from this file" and attach the `SKILL.md`.
-5. In self-hosted or workspace setups that load skills from a folder, clone the repository into your skills directory directly.
+Vibe has no fixed filesystem skills directory, so there are two routes:
+
+- **Any Vibe**: open **Context > Skills > New skill**, give the skill the name from the `SKILL.md` frontmatter and paste the file body. Invoke with `/` or `@`. You can also just ask Vibe "create a skill from this file" and attach the `SKILL.md`.
+- **Setups that load skills from a folder** (self-hosted or workspace):
+
+```bash
+./scripts/install.sh --target vibe --dest /path/to/your/skills/folder
+```
 
 ### Claude Code (Anthropic)
 

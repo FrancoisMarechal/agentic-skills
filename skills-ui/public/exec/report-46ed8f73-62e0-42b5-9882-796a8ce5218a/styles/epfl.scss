@@ -1,0 +1,470 @@
+/*-- scss:defaults --*/
+
+/*  DualEnergy — EPFL Master Thesis
+    Inter · Slate + EPFL Red · Academic Engineering  */
+
+/* ── Colour Palette — Slate + EPFL Red ─────────────────────────── */
+$ink:        #0f172a;   /* slate-900 — deep navy, main text */
+$secondary:  #334155;   /* slate-700 — secondary text */
+$muted:      #64748b;   /* slate-500 — captions, meta */
+$subtle:     #94a3b8;   /* slate-400 — very muted elements */
+$rule:       #e2e8f0;   /* slate-200 — borders, dividers */
+$bg-alt:     #f8fafc;   /* slate-50  — code blocks, alt rows */
+$white:      #ffffff;
+$accent:     #ff0000;   /* EPFL red — official brand colour */
+$accent-dk:  #c80000;   /* darker red — hover states */
+$accent-lt:  #fff1f1;   /* very light red — inline code bg, callouts */
+$accent-mid: #ff3333;   /* lighter red — Mermaid strokes */
+
+$body-color:           $ink;
+$body-bg:              $white;
+$link-color:           $accent;
+$link-hover-color:     $accent-dk;
+
+$font-family-sans-serif: "Inter", -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace:  "JetBrains Mono", "Fira Code", "Consolas", monospace;
+$headings-font-family:   "Inter", -apple-system, sans-serif;
+
+$font-size-root:    15px;
+$h1-font-size:      1.55rem;
+$h2-font-size:      1.3rem;
+$h3-font-size:      1.1rem;
+$h4-font-size:      0.95rem;
+
+$headings-font-weight: 600;
+$line-height-base:     1.72;
+
+$toc-color:     $accent;
+$toc-font-size: 0.8rem;
+
+/*-- scss:rules --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+  font-feature-settings: "cv01", "cv02", "cv03", "cv04";  /* Inter stylistic alternates */
+}
+
+.page-columns .content { max-width: 46rem; }
+
+/* ── Navbar ─────────────────────────────────────────────────────────────── */
+
+.navbar {
+  background: $white !important;
+  border-bottom: 1px solid $rule;
+  box-shadow: none;
+  padding: 0.4rem 1rem;
+
+  .navbar-brand {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: $ink !important;
+    letter-spacing: -0.01em;
+  }
+  .nav-link {
+    color: $muted !important;
+    font-size: 0.8rem;
+    font-weight: 500;
+    &:hover { color: $accent !important; }
+  }
+}
+
+/* Breadcrumb bar */
+#quarto-header .quarto-title-breadcrumbs {
+  font-size: 0.75rem;
+  color: $muted;
+  a { color: $muted; font-weight: 400; }
+  a:hover { color: $accent; }
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────── */
+
+#quarto-sidebar {
+  background: $bg-alt;
+  border-right: 1px solid $rule;
+
+  .sidebar-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $secondary;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    padding: 0.5rem 0.75rem 0.5rem;
+    border-bottom: 1px solid $rule;
+    line-height: 1.35;
+  }
+
+  .sidebar-item-container .sidebar-item-text {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: $secondary;
+    line-height: 1.45;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    border: none !important;
+    padding: 0.2rem 0;
+  }
+
+  .sidebar-item.active > .sidebar-item-text,
+  .sidebar-navigation .sidebar-item.active .sidebar-item-text {
+    color: $accent;
+    font-weight: 600;
+    border-left: 2px solid $accent !important;
+    padding-left: 0.45rem;
+    text-transform: none !important;
+  }
+
+  /* Part dividers */
+  .sidebar-section > .sidebar-item-container > .sidebar-item-text,
+  .sidebar-item-section > .sidebar-item-container > .sidebar-item-text {
+    font-weight: 600;
+    font-size: 0.68rem;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: $muted;
+    margin-top: 1.1rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.25rem;
+    border-top: 1px solid $rule !important;
+    border-bottom: none !important;
+  }
+
+  /* Kill all heading inheritance in sidebar */
+  h1, h2, h3, h4, h5, h6,
+  .chapter-number, .chapter-title {
+    all: unset;
+    display: inline;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a, a:hover { text-decoration: none !important; }
+}
+
+/* Right TOC */
+#quarto-margin-sidebar {
+  font-size: 0.8rem;
+  .toc-actions { font-size: 0.75rem; }
+  nav[role="doc-toc"] a {
+    color: $secondary;
+    font-weight: 400;
+    &:hover { color: $accent; }
+    &.active { color: $accent; font-weight: 600; }
+  }
+}
+
+/* ── Headings — clear hierarchy ─────────────────────────────────────────── */
+
+/* Chapter title (h1 at page top: "7 Microclimate Engine") */
+h1.title {
+  color: $ink;
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid $accent;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+/* Section headings (h2: "7.3 The 12 Physics Models") */
+h2 {
+  color: $ink;
+  font-weight: 600;
+  font-size: $h2-font-size;
+  margin-top: 2.5rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0;
+  border-bottom: none;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+/* Subsection headings (h3: "7.4.1 Zone Temperature Computation") */
+h3 {
+  color: $secondary;
+  font-weight: 600;
+  font-size: $h3-font-size;
+  margin-top: 1.8rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+/* Sub-subsection headings */
+h4 {
+  color: $secondary;
+  font-weight: 600;
+  font-size: $h4-font-size;
+  margin-top: 1.4rem;
+  margin-bottom: 0.4rem;
+  font-style: italic;
+}
+
+h5 {
+  color: $muted;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-top: 1rem;
+}
+
+/* Section numbers — navy blue for navigation clarity */
+.header-section-number {
+  color: $accent;
+  font-weight: 500;
+  margin-right: 0.35em;
+}
+
+/* Chapter number inside h1 title */
+h1.title .chapter-number {
+  color: $accent;
+  font-weight: 600;
+}
+
+/* Part dividers in content */
+.quarto-part-title, .part-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $muted;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: none;
+  padding: 0.5rem 0;
+  margin: 1.5rem 0;
+}
+
+/* ── Links ──────────────────────────────────────────────────────────────── */
+
+a {
+  color: $accent;
+  text-decoration: none;
+  &:hover { color: $accent-dk; text-decoration: underline; }
+}
+
+a[href^="#sec-"], a[href^="#fig-"], a[href^="#tbl-"], a[href^="#eq-"] {
+  font-weight: 500;
+}
+
+/* ── Code ───────────────────────────────────────────────────────────────── */
+
+pre.sourceCode {
+  background: $bg-alt;
+  border: 1px solid $rule;
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+code {
+  color: $accent-dk;
+  background: $accent-lt;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.84em;
+}
+
+pre code {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+details.code-fold summary {
+  font-size: 0.75rem;
+  color: $muted;
+  &:hover { color: $accent; }
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────── */
+
+.table, table {
+  font-size: 0.85rem;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.8rem 0 1.2rem;
+
+  thead {
+    border-bottom: 2px solid $ink;
+    background: transparent;
+
+    th {
+      padding: 0.45rem 0.65rem;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: $secondary;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid $rule;
+      &:hover { background: $bg-alt; }
+    }
+    td {
+      padding: 0.45rem 0.65rem;
+      vertical-align: top;
+    }
+  }
+
+  td code {
+    font-size: 0.8em;
+    background: $accent-lt;
+  }
+}
+
+caption, .table-caption {
+  caption-side: top;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: $muted;
+  padding-bottom: 0.25rem;
+}
+
+/* ── Figures ────────────────────────────────────────────────────────────── */
+
+figure { margin: 1.2rem 0; text-align: center; }
+
+figcaption, .figure-caption {
+  font-size: 0.8rem;
+  color: $muted;
+  margin-top: 0.35rem;
+  line-height: 1.4;
+}
+
+/* ── Mermaid ────────────────────────────────────────────────────────────── */
+
+.mermaid {
+  background: $white !important;
+  padding: 1rem;
+  border: 1px solid $rule;
+  border-radius: 4px;
+  margin: 0.8rem 0;
+
+  .node rect, .node polygon, .node circle {
+    fill: $accent-lt !important;
+    stroke: $accent-mid !important;
+    stroke-width: 1px !important;
+  }
+  .nodeLabel {
+    color: $ink !important;
+    font-size: 0.75rem !important;
+    font-family: "Inter", sans-serif !important;
+  }
+  .cluster rect {
+    fill: $bg-alt !important;
+    stroke: $rule !important;
+    stroke-width: 1px !important;
+    rx: 4px; ry: 4px;
+  }
+  .cluster span, .cluster text {
+    color: $secondary !important;
+    fill: $secondary !important;
+    font-weight: 600 !important;
+    font-size: 0.72rem !important;
+  }
+  .edgePath .path { stroke: $subtle !important; stroke-width: 1px !important; }
+  .edgeLabel { background: $white !important; color: $muted !important; font-size: 0.7rem !important; }
+  marker { fill: $subtle !important; }
+}
+
+/* ── Equations ──────────────────────────────────────────────────────────── */
+
+.math.display { margin: 1rem 0; overflow-x: auto; }
+
+/* ── Callouts ───────────────────────────────────────────────────────────── */
+
+.callout {
+  border-radius: 4px;
+  margin: 1rem 0;
+  box-shadow: none;
+  border: 1px solid $rule;
+}
+.callout-note      { border-left: 3px solid $accent !important; background: $accent-lt; }
+.callout-warning   { border-left: 3px solid #d97706 !important; background: #fffbeb; }
+.callout-tip       { border-left: 3px solid #16a34a !important; background: #f0fdf4; }
+.callout-important { border-left: 3px solid #dc2626 !important; background: #fef2f2; }
+.callout-header    { font-weight: 600; font-size: 0.85rem; }
+
+/* ── Abstract ───────────────────────────────────────────────────────────── */
+
+.quarto-title-block .abstract {
+  border-left: 3px solid $accent;
+  padding: 0.8rem 1.2rem;
+  color: $secondary;
+  font-size: 0.9rem;
+  background: $accent-lt;
+  margin: 1.2rem 0;
+}
+
+/* ── Title block (front page) ───────────────────────────────────────────── */
+
+.quarto-title-block {
+  margin-bottom: 1.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $rule;
+}
+
+.quarto-title .title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: $ink;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.quarto-title .subtitle {
+  font-size: 0.85rem;
+  color: $accent;
+  font-weight: 500;
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.quarto-title-meta {
+  font-size: 0.85rem;
+  color: $muted;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+
+.nav-footer {
+  border-top: 1px solid $rule;
+  background: $bg-alt;
+  font-size: 0.75rem;
+  color: $muted;
+}
+
+/* Prev/Next nav */
+.page-navigation {
+  font-size: 0.85rem;
+  .nav-page-text { font-weight: 500; }
+}
+
+/* ── Print ──────────────────────────────────────────────────────────────── */
+
+@media print {
+  .navbar, #quarto-sidebar, .nav-footer,
+  .quarto-back-to-top, .quarto-title-tools { display: none !important; }
+  body { font-size: 10pt; line-height: 1.5; color: #000; }
+  a { color: #000; text-decoration: underline; }
+  pre.sourceCode { border: 1px solid #ccc; }
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: $subtle; }
+

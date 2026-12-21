@@ -1,0 +1,7 @@
+J'applique le domaine **Process System Engineering** (diagrammes de propriétés thermodynamiques) : le diagramme T–s de l'ammoniac NH₃ a été généré dans l'artefact **`diagramme-ts-ammoniac-nh3`** (Quarto + chunk Python/matplotlib).
+
+Contenu du diagramme :
+- **dôme de saturation** de NH₃ de −60 °C à +132 °C, avec le **point critique** (132,4 °C, 113,3 bar) ;
+- **isobare 3 bar** (évaporation, T_sat ≈ −9 °C) et **isobare 12 bar** (condensation, T_sat ≈ +31 °C) — pressions usuelles d'un cycle frigorifique industriel : horizontales dans le dôme, courbes montantes en vapeur surchauffée jusqu'à 150 °C ;
+- **isothermes** −9 °C et +31 °C en pointillés (dans le dôme, isobare = isotherme), plus étiquetage des trois zones (liquide comprimé, mélange, vapeur surchauffée) et tableau de repères.
+
