@@ -5,6 +5,15 @@
   "license": "MIT",
   "skills": [
     {
+      "name": "blog-communication",
+      "description": "Load this skill when a technical report (Quarto) is ready and the user wants to disseminate it: blog post, social media plan, podcast script, with strategic communication options and rhetoric strategies for policy-related subjects.",
+      "contributors": "",
+      "path": "skills/blog-communication/SKILL.md",
+      "files": [
+        "skills/blog-communication/SKILL.md"
+      ]
+    },
+    {
       "name": "agent-dialogue-protocol",
       "description": "Load when two or more skills/agents must engage a structured dialogue, exchange inputs and outputs, debate or review each other's contributions, or when a task requires the shared dialogue DSL (roles, turns, message format, termination).",
       "contributors": "",

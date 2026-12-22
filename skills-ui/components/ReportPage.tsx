@@ -324,6 +324,43 @@ export function ReportPage({
                     {hidden.includes(b) ? "🚫" : "👁"}
                   </button>
                   <button
+                    onClick={async () => {
+                      const category = prompt(
+                        `Publish "${b}" to the blog. Category? (energy | opinions | system)`,
+                        "energy",
+                      );
+                      if (!category) return;
+                      const t = prompt("Blog post title?", meta.title || b);
+                      if (!t) return;
+                      const desc = prompt("Short description (for the listing and social media)?");
+                      const res = await fetch("/api/disseminate", {
+                        method: "POST",
+                        headers: { "content-type": "application/json" },
+                        body: JSON.stringify({
+                          chatId,
+                          block: b,
+                          category: category.trim().toLowerCase(),
+                          title: t,
+                          description: desc ?? undefined,
+                          hashtags: ["#" + category.trim().toLowerCase(), "#EnergyTransition"],
+                          draft: true,
+                          vars,
+                        }),
+                      });
+                      const d = (await res.json()) as { ok?: boolean; path?: string; error?: string };
+                      alert(
+                        d.ok
+                          ? `Published as draft in:\n${d.path}\n(render + push from the my-website repo to go live)`
+                          : `Publication failed: ${d.error}`,
+                      );
+                    }}
+                    className="rounded border px-2 py-0.5 text-xs text-blue-600 hover:bg-blue-50"
+                    title="Disseminate: publish this block as a blog post in my-website"
+                  >
+                    📣
+                  </button>
+                  </button>
+                  <button
                     onClick={() => moveBlock(chatId, i, -1)}
                     disabled={i === 0}
                     className="rounded border px-2 py-0.5 text-xs hover:bg-neutral-50 disabled:opacity-30"

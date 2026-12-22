@@ -4,6 +4,7 @@ import { streamText, tool, stepCountIs, convertToModelMessages, type UIMessage }
 import { mistral } from "@ai-sdk/mistral";
 import { z } from "zod";
 import { saveArtifact } from "@/lib/artifacts";
+import { publishBlogPost } from "@/lib/blog";
 
 // Path to the agentic-skills repo root (this app lives in skills-ui/)
 const REPO_ROOT = path.join(process.cwd(), "..");
@@ -63,6 +64,19 @@ You follow the personal-assistant routing method:
    summary). Otherwise process the file as asked: analyze it, summarize it,
    extract data from it, use it as input for a deliverable (report, artifact,
    example). For CSV/JSON, quote the actual values.
+   PROJECT LIFECYCLE: a conversation usually matures from curiosity to a
+   technical report (the Quarto report built from the conversation blocks).
+   When a technical report is ready and the user wants to disseminate it
+   (blog post, social media, podcast), load the blog-communication skill:
+   it requires proposing 2-3 communication options (tone, audience, framing)
+   BEFORE writing, and for policy-related subjects it applies rhetoric
+   strategies (ethos/pathos/logos, framing, preemptive counter-arguments)
+   with facts, values and recommendations clearly distinguished. Always
+   suggest the blog-communication skill as the next step when a report
+   reaches maturity. Once the user approves a communication option, the
+   publish_blog_post tool sends the post directly into the my-website blog
+   (draft by default); the user can also use the Disseminate button of the
+   report page.
    SKILL QUALITY LOOP (mandatory after any skill change): immediately
    call validate_skill on the changed skill, show the pass/fail report,
    and ALWAYS include "Validate the skill <name>" in the next commands
@@ -333,7 +347,20 @@ export async function POST(req: Request) {
             };
           },
         }),
-        add_skill_data: tool({
+        publish_blog_post: tool({
+          description:
+            "Publish a blog post directly into the user's Quarto blog (my-website, folder blog/<NN.category>). Use after the blog-communication skill produced the post and the user chose an option. Always publish with draft: true unless the user explicitly asks to go live.",
+          inputSchema: z.object({
+            category: z.enum(["energy", "opinions", "system"]),
+            title: z.string().describe("Blog post title"),
+            content: z.string().describe("Full Markdown body of the post"),
+            description: z.string().describe("One-sentence description for the listing and social media"),
+            hashtags: z.array(z.string()).optional().describe("e.g. ['#energy', '#EnergyTransition']"),
+            draft: z.boolean().optional().describe("Default true"),
+          }),
+          execute: async ({ category, title, content, description, hashtags, draft }) =>
+            publishBlogPost({ category, title, content, description, hashtags, draft }),
+        }),
           description:
             "Add a document or data file to a skill (skills/<skill>/data/<filename>), e.g. reference tables, JSON datasets, BibTeX references.",
           inputSchema: z.object({

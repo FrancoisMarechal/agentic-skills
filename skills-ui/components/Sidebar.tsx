@@ -1,6 +1,6 @@
 "use client";
 
-import { useStore } from "./Store";
+import { useStore, loadMsgs } from "./Store";
 
 /** Left sidebar: projects, chat history, new chat, per-chat report button. */
 export function Sidebar({
@@ -79,6 +79,77 @@ export function Sidebar({
                       }
                     >
                       ⎇
+                    </button>
+                    <button
+                      onClick={async () => {
+                        const project =
+                          store.projects.find((p) => p.id === c.projectId)?.name ??
+                          "General";
+                        // ensure the project org file exists
+                        const ens = await fetch("/api/org-journal", {
+                          method: "POST",
+                          headers: { "content-type": "application/json" },
+                          body: JSON.stringify({ action: "ensure", project }),
+                        });
+                        const e = (await ens.json()) as { ok?: boolean; created?: boolean };
+                        // first time: integrate into the personal journal by include
+                        if (e.ok && e.created) {
+                          const topic = prompt(
+                            `New org file for project "${project}". Topic number for the journal include (e.g. 04)?`,
+                            "04",
+                          );
+                          if (topic) {
+                            await fetch("/api/org-journal", {
+                              method: "POST",
+                              headers: { "content-type": "application/json" },
+                              body: JSON.stringify({
+                                action: "integrate",
+                                project,
+                                topic: topic.trim(),
+                              }),
+                            });
+                          }
+                        }
+                        // summarize the conversation into the project journal
+                        const raw = loadMsgs(c.id) as {
+                          role?: string;
+                          parts?: { type?: string; text?: string }[];
+                        }[];
+                        const messages = raw
+                          .filter((m) => m.role === "user" || m.role === "assistant")
+                          .map((m) => ({
+                            role: m.role ?? "",
+                            content: (m.parts ?? [])
+                              .filter((p) => p.type === "text")
+                              .map((p) => p.text ?? "")
+                              .join(" "),
+                          }));
+                        if (messages.length === 0) {
+                          alert("Nothing to journal in this conversation yet.");
+                          return;
+                        }
+                        const res = await fetch("/api/org-journal", {
+                          method: "POST",
+                          headers: { "content-type": "application/json" },
+                          body: JSON.stringify({
+                            action: "summary",
+                            project,
+                            title: c.title,
+                            messages,
+                          }),
+                        });
+                        const d = (await res.json()) as { ok?: boolean; path?: string; error?: string };
+                        alert(
+                          d.ok
+                            ? `Conversation summarized into:\n${d.path}\n(TODOs and tasks live in the same org file)`
+                            : `Journaling failed: ${d.error}`,
+                        );
+                      }}
+                      className="rounded px-1.5 py-0.5 text-xs text-neutral-400 opacity-0 group-hover:opacity-100 hover:bg-neutral-200"
+                      title="Journal: summarize this conversation into the project org file"
+                    >
+                      📓
+                    </button>
                     </button>
                   </div>
                 );
