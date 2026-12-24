@@ -39,6 +39,8 @@ Conventions:
 | co-2-emission-factors | 3 | 01 Energy & Climate Transition | shared | active | 2026-11 | master-energy-climate |
 | perry-heat-exchangers | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-24 | master-process-engineering |
 | perry-distillation | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-24 | master-process-engineering, perry-heat-exchangers (condenser/reboiler duties) |
+| perry-gas-absorption | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-24 | master-process-engineering, perry-distillation (solvent regeneration) |
+| perry-drying | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-24 | master-process-engineering, perry-heat-exchangers (air heaters and duties) |
 | letter-writer | 3 | 14 Activities A1 | shared | active | 2026-11 | master-activities-lab |
 | technical-report-publisher | 3 | 03 Publishing | shared | active | 2026-11 | org-quarto, org-journal |
 | phd-thesis-evaluation | 3 | 14 Activities A4 | shared | active | 2026-11 | master-activities-lab |

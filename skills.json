@@ -303,6 +303,36 @@
       ]
     },
     {
+      "name": "perry-gas-absorption",
+      "description": "Load when the user wants to design, rate or analyze a gas absorber or stripper (packed or plate tower): gas solubility and Henry's law, liquid-to-gas ratio and minimum solvent rate, number of transfer units (Colburn), packed height from HTU data, HETP, number of theoretical plates (Souders-Brown, Colburn, Edmister), VOC air stripping, absorber-stripper systems, or when teaching or studying gas absorption and gas-liquid system design. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 14 with an AGIR workflow, Python modules validated against Perry's worked examples, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-gas-absorption/SKILL.md",
+      "files": [
+        "skills/perry-gas-absorption/SKILL.md",
+        "skills/perry-gas-absorption/examples/2026-12-24-tce-air-stripping.md",
+        "skills/perry-gas-absorption/scripts/henry.py",
+        "skills/perry-gas-absorption/scripts/packed_tower.py",
+        "skills/perry-gas-absorption/scripts/plate_tower.py",
+        "skills/perry-gas-absorption/teaching/questions.md",
+        "skills/perry-gas-absorption/tests/test_perry_abs.py"
+      ]
+    },
+    {
+      "name": "perry-drying",
+      "description": "Load when the user wants to compute moist-air properties (humidity, wet-bulb, adiabatic-saturation temperature, dew point, humid heat, enthalpy), design or rate a solids dryer (constant-rate and falling-rate periods, critical and equilibrium moisture contents, drying times for diffusion or capillary-controlled materials), size drying air flows and heat duties, or when teaching or studying psychrometry and solids drying. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 12 with an AGIR workflow, Python modules validated against Perry's worked examples, a digitized critical-moisture table, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-drying/SKILL.md",
+      "files": [
+        "skills/perry-drying/SKILL.md",
+        "skills/perry-drying/data/critical_moisture_contents.json",
+        "skills/perry-drying/examples/2026-12-24-tray-drying-schedule.md",
+        "skills/perry-drying/scripts/drying.py",
+        "skills/perry-drying/scripts/psychrometry.py",
+        "skills/perry-drying/teaching/questions.md",
+        "skills/perry-drying/tests/test_perry_drying.py"
+      ]
+    },
+    {
       "name": "\"skill-creator\"",
       "description": "\"Load this skill before creating, updating, or deleting Skills, or whenever you plan to modify your own Skill files under skills/. It explains Skill frontmatter, editable files, and validation proposals.\"",
       "contributors": "",

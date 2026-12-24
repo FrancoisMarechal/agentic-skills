@@ -1,0 +1,66 @@
+---
+title: "perry-gas-absorption"
+---
+
+# perry-gas-absorption
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's own worked examples; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-gas-absorption) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, rate or analyze a gas absorber or stripper (packed or plate tower): gas solubility and Henry's law, liquid-to-gas ratio and minimum solvent rate, number of transfer units (Colburn), packed height from HTU data, HETP, number of theoretical plates (Souders-Brown, Colburn, Edmister), VOC air stripping, absorber-stripper systems, and teaching of gas absorption. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 14**, executed with an AGIR workflow and literate-programming Python modules **validated against Perry's worked examples**.
+
+## Domain language
+
+- **Absorption / stripping factors**: A = L/mG for absorption, S = mG/L = 1/A for stripping; S ~ 1.4 is Perry's rule of thumb for physical desorption (p. 14-6).
+- **Minimum solvent rate**: rate leaving in equilibrium with the entering gas (rich-end pinch, p. 14-5); design uses 1.2-1.5 x this minimum (p. 14-6).
+- **Transfer units (N_OG, N_OL)**: integrals of the composition change over the driving force along the tower (Eqs. 14-17/14-18/14-25).
+- **HTU / HETP**: height of a transfer unit (rate-based, packed towers) vs height equivalent to a theoretical plate; related by Eq. (14-29).
+- **Design diagram**: equilibrium and operating curves on a y-x plot (Fig. 14-2), Perry's recommended guard against silent pinch and heat-effect errors (pp. 14-6/14-8).
+- **AGIR**: the four-phase execution contract (Analyse, Generate, Interpret, Report).
+
+## Execution contract (AGIR)
+
+1. **Analyalyse**: streams, equilibrium data source (Henry/K/vapor pressure), recovery spec, packed vs plate choice (p. 14-6 criteria).
+2. **Generate**: solubility -> minimum L -> design L/G -> N_OG (Colburn Eq. 14-23) or plates (Colburn Eq. 14-33) -> height from HTU or HETP; stripping via Eq. (14-28).
+3. **Interpret**: mG/L < 1 (absorption) or S ~ 1.4 (stripping) checks, flooding design point 60-80%, dilute-equation validity from the design diagram.
+4. **Report**: sizes, Perry citations per number, absorber-stripper system implications.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (Henry pp. 14-4/14-5, packed tower pp. 14-8..14-10, plate tower pp. 14-11/14-12).
+- **Apply**: absorber sizing, stripper rating, plate counts with Edmister factors for concentrated gases.
+- **Program**: three SI Python modules (`henry.py`, `packed_tower.py`, `plate_tower.py`), each docstring carrying the Perry equation number and page; 7 tests passing, including Perry Example 1 (H2 solubility, 0.43 ppmw) and Example 3 (TCE air stripping, 1.5 ppb).
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: henry.py, packed_tower.py, plate_tower.py
+- `tests/test_perry_abs.py`: 7 tests, run with `python3 tests/test_perry_abs.py`
+- `examples/2026-12-24-tce-air-stripping.md`: validated rating example (Perry Example 3: TCE stripping, 38 ppmw -> 1.5 ppb)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Henry coefficients and HTU/HETP data are inputs (Perry Sec. 2/Sec. 5, pilot data): use chemical-compound-properties or ask the user; never fabricate them.
+- Scope is physical absorption/stripping; chemical reaction absorption, heat effects and contacting hardware (flooding, packings) are future sibling skills.
+
+## Rules
+
+- Never invent equilibrium or mass-transfer data; every number carries its Perry citation.
+- Every answer passes the consistency checks (feasibility factors, L/G band, design-diagram validity).
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-distillation](perry-distillation.qmd) - solvent regeneration by stripping/distillation; Kremser cross-reference
+- [chemical-compound-properties](https://github.com/FrancoisMarechal/workspace/blob/main/skills/chemical-compound-properties/SKILL.md) - Henry constants and solubilities at Analyse
+- Future siblings: perry-absorption-reaction, perry-gas-liquid-contacting (Sec. 14 hardware subsections)

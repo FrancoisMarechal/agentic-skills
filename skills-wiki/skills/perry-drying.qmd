@@ -1,0 +1,68 @@
+---
+title: "perry-drying"
+---
+
+# perry-drying
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's own worked examples; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-drying) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Compute moist-air properties (humidity, wet-bulb, adiabatic-saturation temperature, dew point, humid heat, enthalpy), design or rate a solids dryer (constant-rate and falling-rate periods, critical and equilibrium moisture contents, drying times for diffusion or capillary-controlled materials), size drying air flows and heat duties, and teach psychrometry and solids drying. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 12**, executed with an AGIR workflow and literate-programming Python modules **validated against Perry's worked examples**, plus a digitized critical-moisture table.
+
+## Domain language
+
+- **Dry basis moisture W**: kg water per kg dry solid; all drying equations use it (Perry p. 12-26, Definitions).
+- **Psychrometric ratio** h/(k' c_s): ~ 1 for air-water, so wet-bulb and adiabatic-saturation temperatures coincide; for other systems use Chilton-Colburn, Eq. (12-3), or Bedingfield-Drew, Eq. (12-4) (p. 12-4).
+- **Constant-rate period**: saturated surface at the wet-bulb temperature, external heat transfer controls (pp. 12-31/12-32).
+- **Critical moisture content W_c**: where the surface begins to desaturate; approximate, history- and thickness-dependent (Table 12-7, p. 12-34).
+- **Falling-rate period**: first (unsaturated surface), second (internal movement controls); modeled by liquid diffusion, Eq. (12-34), or capillary flow, Eq. (12-36), chosen per Table 12-6 (p. 12-33).
+- **Equilibrium moisture content W_e**: the floor set by the air condition, not by kinetics (p. 12-34).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: gas state (two independent properties), solid moisture data, drying mode; material class per Table 12-6.
+2. **Generate**: air state via `psychrometry.py`; drying rates and times via `drying.py`.
+3. **Interpret**: temperature and moisture orderings; surface at t_w for convective drying; recommend drying tests where the models diverge.
+4. **Report**: drying times per period, air duties, Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (terminology p. 12-3, wet-bulb Eq. 12-1b, adiabatic saturation Eq. 12-2, drying periods Fig. 12-41, rate equations 12-25 to 12-36).
+- **Apply**: moist-air state from any two properties; heating/cooling paths (Perry Examples 3-5 logic); dryer schedule estimation with period breakdown.
+- **Program**: `psychrometry.py` and `drying.py`, each docstring carrying the Perry equation number and page; 8 tests passing, including Perry Example 1 (85/72 F: H = 0.0140, t_as ~ 72 F) and Example 2 (80/67 F: H = 0.011, RH 51%, dew point 60.3 F); `data/critical_moisture_contents.json` digitizes Perry Table 12-7 (46 materials).
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: psychrometry.py, drying.py
+- `data/critical_moisture_contents.json`: Perry Table 12-7 digitized
+- `tests/test_perry_drying.py`: 8 tests, run with `python3 tests/test_perry_drying.py`
+- `examples/2026-12-24-tray-drying-schedule.md`: validated worked example (tray drying: 4.5 h constant-rate + capillary/diffusion falling-rate band)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Water saturation vapor pressure uses the Magnus/AL-B correlation (~0.5% approximation of Perry Table 12-1); Perry's psychrometric charts are not digitized.
+- Critical and equilibrium moisture contents must come from the table, the user, or a drying test (Perry p. 12-33); never invented.
+- Cooling towers, dryer equipment selection and solvent-vapor psychrometry are future sibling skills.
+
+## Rules
+
+- Every number carries its Perry citation; moisture contents on dry basis; orderings W_e < W < W_c < W_1 checked.
+- Drying tests recommended whenever the two falling-rate models diverge.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-heat-exchangers](perry-heat-exchangers.qmd) - air heaters and heat duties
+- [perry-gas-absorption](perry-gas-absorption.qmd) - gas-liquid mass transfer fundamentals
+- Future siblings: perry-cooling-towers, perry-dryer-selection (Sec. 12 equipment subsections)

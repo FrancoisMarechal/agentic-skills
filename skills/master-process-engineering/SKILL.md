@@ -29,6 +29,8 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 | Heat duty, enthalpy or equilibrium calculations | domain reasoning; data-analysis skill for computation |
 | Size, rate or analyze a heat exchanger (shell-and-tube, double-pipe), compute LMTD, F_T, overall U with fouling, shell-side or tube-side coefficients and pressure drops, or teach heat-exchanger design | perry-heat-exchangers |
 | Design, rate or analyze a distillation column (FUG shortcut, McCabe-Thiele binary, Kremser absorber/stripper), compute minimum stages or minimum reflux, or teach distillation-stage calculations | perry-distillation |
+| Design, rate or analyze a gas absorber or stripper (packed or plate tower): Henry's law, liquid-to-gas ratio, transfer units (Colburn), HTU/HETP, theoretical plates (Souders-Brown, Edmister), VOC air stripping, or teach gas absorption | perry-gas-absorption |
+| Compute moist-air properties (humidity, wet-bulb, dew point), design or rate a solids dryer (drying periods, critical moisture, drying times), or teach psychrometry and solids drying | perry-drying |
 | Write, draft or price a commercial offer for PinchSmall services (training, coaching, MAS diploma, report validation, project realisation) | pinchsmall-offer-writer |
 
 ## Related skills
@@ -37,6 +39,8 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 - [chemical-compound-properties](../chemical-compound-properties/SKILL.md) — define a compound (formula, identity) and assemble its thermodynamic property record by data lookup and estimation
 - [perry-heat-exchangers](../perry-heat-exchangers/SKILL.md) — heat-exchanger thermal design (Perry Sec. 11): LMTD/F_T, overall U with fouling, Delaware shell-side method, sizing and rating with AGIR workflow
 - [perry-distillation](../perry-distillation/SKILL.md) — distillation stage calculations (Perry Sec. 13): Fenske/Underwood/Gilliland shortcut, McCabe-Thiele binary, Kremser group method, validated on Perry Example 1
+- [perry-gas-absorption](../perry-gas-absorption/SKILL.md) — gas absorber and stripper design (Perry Sec. 14): Henry's law, transfer units, HTU/HETP, plate methods, validated on Perry Examples 1 and 3
+- [perry-drying](../perry-drying/SKILL.md) — psychrometry and solids drying (Perry Sec. 12): moist-air properties, drying periods and times, critical moisture table, validated on Perry Examples 1 and 2
 - [org-coding](../org-coding/SKILL.md)
 - [pinchsmall-offer-writer](../pinchsmall-offer-writer/SKILL.md) — commercial offer writing for PinchSmall services (PDF, EPFL technical report style)
 - [master-energy-climate](../master-energy-climate/SKILL.md) — neighbour subject (ETs, decarbonisation options)
