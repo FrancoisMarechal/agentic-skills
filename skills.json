@@ -265,6 +265,44 @@
       ]
     },
     {
+      "name": "perry-heat-exchangers",
+      "description": "Load when the user wants to size, rate, select or analyze a heat exchanger (shell-and-tube, double-pipe, 1-2 TEMA type), compute LMTD or F_T correction factors, overall heat-transfer coefficients with fouling, heat-transfer areas, shell-side (Delaware method) or tube-side film coefficients and pressure drops, or when teaching or studying heat-exchanger thermal design. Methods, data and formulas follow Perry's Chemical Engineers' Handbook Sec. 11 with an AGIR (Analyse-Generate-Interpret-Report) workflow, executable Python modules, digitized handbook tables, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-heat-exchangers/SKILL.md",
+      "files": [
+        "skills/perry-heat-exchangers/SKILL.md",
+        "skills/perry-heat-exchangers/data/tube_layouts.json",
+        "skills/perry-heat-exchangers/data/typical_overall_U.json",
+        "skills/perry-heat-exchangers/examples/2026-12-24-kerosene-cooler.md",
+        "skills/perry-heat-exchangers/scripts/design.py",
+        "skills/perry-heat-exchangers/scripts/mtd.py",
+        "skills/perry-heat-exchangers/scripts/overall_u.py",
+        "skills/perry-heat-exchangers/scripts/shell_geometry.py",
+        "skills/perry-heat-exchangers/scripts/shell_side.py",
+        "skills/perry-heat-exchangers/scripts/tube_side.py",
+        "skills/perry-heat-exchangers/teaching/questions.md",
+        "skills/perry-heat-exchangers/tests/test_perry_hx.py"
+      ]
+    },
+    {
+      "name": "perry-distillation",
+      "description": "Load when the user wants to design, rate or analyze a distillation column (binary or multicomponent): minimum stages and minimum reflux (Fenske, Underwood, Gilliland FUG shortcut), McCabe-Thiele binary stage construction, q-line and feed condition, Kremser group method for absorbers and strippers, product distributions at total reflux, or when teaching or studying distillation-stage calculations. Methods, equations and data follow Perry's Chemical Engineers' Handbook Sec. 13 with an AGIR workflow, executable Python modules validated against Perry's own worked examples, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-distillation/SKILL.md",
+      "files": [
+        "skills/perry-distillation/SKILL.md",
+        "skills/perry-distillation/examples/2026-12-24-butane-pentane-splitter-fug.md",
+        "skills/perry-distillation/scripts/fenske.py",
+        "skills/perry-distillation/scripts/fug.py",
+        "skills/perry-distillation/scripts/gilliland.py",
+        "skills/perry-distillation/scripts/kremser.py",
+        "skills/perry-distillation/scripts/mccabe_thiele.py",
+        "skills/perry-distillation/scripts/underwood.py",
+        "skills/perry-distillation/teaching/questions.md",
+        "skills/perry-distillation/tests/test_perry_dist.py"
+      ]
+    },
+    {
       "name": "\"skill-creator\"",
       "description": "\"Load this skill before creating, updating, or deleting Skills, or whenever you plan to modify your own Skill files under skills/. It explains Skill frontmatter, editable files, and validation proposals.\"",
       "contributors": "",
@@ -341,6 +379,10 @@
       "files": [
         "skills/update-in-my-field-of-research/SKILL.md"
       ]
+    },
+    {
+      "name": "chemical-compound-properties",
+      "description": "Load when the user needs to define a chemical compound and obtain its thermodynamic properties: start from the chemical formula, look up experimental data in literature and thermodynamic databases (DIPPR, NIST TDE/ThermoML, DETHERM, NIST WebBook), and when data are missing, estimate properties via group contribution (Joback, Benson, UNIFAC), SAFT-type equations of state (PC-SAFT, SAFT-gamma Mie) or molecular simulation (MD/MC). Produces a validated JSON compound record for OSMOSE ET modules. Leaf skill of topic 02 Process System Engineering."
     }
   ]
 }

@@ -4,7 +4,6 @@ name: |
 description: |
   Topic master skill for the Org journal topic 02 Process System Engineering - load when the user works on process systems, flowsheet modeling, OSMOSE ET platform development (unit/ET calculation modules, DSL, JSON execution), xymap plotting, energy/process integration calculations, or PinchSmall commercial offers. Shareable master coordinating the org-coding and pinchsmall-offer-writer leaf skills and anchoring the OSMOSE ET, xymap and PinchSmall projects.
 ---
-
 # Topic Master: Process System Engineering (journal topic 02)
 
 Tier 2 of the skill platform, shared with colleagues (workspace skill). It carries the domain language of the subject and coordinates its leaf skills.
@@ -23,15 +22,21 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 
 | Request | Leaf skill / anchor |
 |---|---|
+| Define a chemical compound and obtain its thermodynamic properties: chemical formula → literature/database lookup (DIPPR, NIST, DETHERM) → estimation if missing (group contribution, PC-SAFT, molecular simulation) → validated JSON compound record | chemical-compound-properties |
 | Define the DSL, choose the language stack, plan development steps of OSMOSE ET | org-coding |
 | Implement a unit/ET calculation module, validate against known solutions | org-coding + journal project P1 TODOs |
 | Plot consumption profiles (heat load curves) | xymap conventions (journal project P2) |
 | Heat duty, enthalpy or equilibrium calculations | domain reasoning; data-analysis skill for computation |
+| Size, rate or analyze a heat exchanger (shell-and-tube, double-pipe), compute LMTD, F_T, overall U with fouling, shell-side or tube-side coefficients and pressure drops, or teach heat-exchanger design | perry-heat-exchangers |
+| Design, rate or analyze a distillation column (FUG shortcut, McCabe-Thiele binary, Kremser absorber/stripper), compute minimum stages or minimum reflux, or teach distillation-stage calculations | perry-distillation |
 | Write, draft or price a commercial offer for PinchSmall services (training, coaching, MAS diploma, report validation, project realisation) | pinchsmall-offer-writer |
 
 ## Related skills
 
 - [personal-assistant](../personal-assistant/SKILL.md) — tier 1 router and meta-evolution
+- [chemical-compound-properties](../chemical-compound-properties/SKILL.md) — define a compound (formula, identity) and assemble its thermodynamic property record by data lookup and estimation
+- [perry-heat-exchangers](../perry-heat-exchangers/SKILL.md) — heat-exchanger thermal design (Perry Sec. 11): LMTD/F_T, overall U with fouling, Delaware shell-side method, sizing and rating with AGIR workflow
+- [perry-distillation](../perry-distillation/SKILL.md) — distillation stage calculations (Perry Sec. 13): Fenske/Underwood/Gilliland shortcut, McCabe-Thiele binary, Kremser group method, validated on Perry Example 1
 - [org-coding](../org-coding/SKILL.md)
 - [pinchsmall-offer-writer](../pinchsmall-offer-writer/SKILL.md) — commercial offer writing for PinchSmall services (PDF, EPFL technical report style)
 - [master-energy-climate](../master-energy-climate/SKILL.md) — neighbour subject (ETs, decarbonisation options)

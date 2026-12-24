@@ -37,6 +37,8 @@ Conventions:
 | org-creativity | 3 | cross-topics | shared | active | 2026-11 | org-explorer, org-journal |
 | update-in-my-field-of-research | 3 | 05 Research & Science Practice | shared | active | 2026-11 | master-ai-llm (04) |
 | co-2-emission-factors | 3 | 01 Energy & Climate Transition | shared | active | 2026-11 | master-energy-climate |
+| perry-heat-exchangers | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-24 | master-process-engineering |
+| perry-distillation | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-24 | master-process-engineering, perry-heat-exchangers (condenser/reboiler duties) |
 | letter-writer | 3 | 14 Activities A1 | shared | active | 2026-11 | master-activities-lab |
 | technical-report-publisher | 3 | 03 Publishing | shared | active | 2026-11 | org-quarto, org-journal |
 | phd-thesis-evaluation | 3 | 14 Activities A4 | shared | active | 2026-11 | master-activities-lab |

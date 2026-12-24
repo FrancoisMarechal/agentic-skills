@@ -1,0 +1,66 @@
+---
+title: "perry-heat-exchangers"
+---
+
+# perry-heat-exchangers
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (pilot of the Perry collection; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-heat-exchangers) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Size, rate, select or analyze a heat exchanger (shell-and-tube, double-pipe, 1-2 TEMA type): LMTD and F_T correction factors, overall heat-transfer coefficients with fouling, heat-transfer areas, shell-side (Delaware method) and tube-side film coefficients and pressure drops, and teaching of heat-exchanger thermal design. All methods, data and formulas follow **Perry's Chemical Engineers' Handbook, Sec. 11**, executed with an AGIR (Analyse-Generate-Interpret-Report) workflow, literate-programming Python modules, digitized handbook tables, and a student question bank.
+
+## Domain language
+
+- **Design vs rating**: design computes the area for a duty (steps 1-4 of the Perry procedure); rating evaluates a fully specified exchanger against the duty (steps 5-6).
+- **MTD / LMTD / F_T**: mean temperature difference, its logarithmic-mean form for pure counter/cocurrent flow, and the correction factor for 1-2 and multi-shell arrangements (Perry Fig. 11-4).
+- **Overall coefficient U**: resistance-in-series value including films, fouling (dirt) and wall, referred to a chosen area basis (Perry Eq. 11-2).
+- **Delaware method**: shell-side method of Perry pp. 11-7..11-10, ideal tube bank corrected by J_c, J_l, J_b, J_r for construction clearances.
+- **Dirt / fouling resistance**: TEMA fouling resistances, included in the typical U values of Table 11-3.
+- **AGIR**: the four-phase execution contract (Analyse, Generate, Interpret, Report) imposed on every problem.
+
+## Execution contract (AGIR)
+
+1. **Analyse**: process conditions, properties at the right temperatures, exchanger type, unknowns; state the five MTD assumptions.
+2. **Generate**: compute with the skill's Python modules (`mtd.py`, `overall_u.py`, `design.py`).
+3. **Interpret**: F_T >= 0.75, energy balance < 2%, plausibility vs Table 11-3, accuracy class (15-50% mean errors, Perry p. 11-7).
+4. **Report**: numbers with units and per-result Perry citations, assumptions, next design iteration (steps 7-8).
+
+## Functions
+
+- **Explain**: theory with Perry anchors (Eqs. 11-1 to 11-25, Table 11-3, fouling pp. 11-23/24).
+- **Apply**: sizing (steps 1-4) and rating (steps 5-6) workflows; refuses F_T < 0.75 with explanation.
+- **Program**: six SI Python modules in `scripts/`, each docstring carrying the formula, Perry equation number, page and validity range; 10 passing tests including a worked example; `data/typical_overall_U.json` digitizes Table 11-3 (54 fluid pairs, SI-converted, dirt included).
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers, Perry anchors and common mistakes.
+
+## Support files
+
+- `scripts/`: mtd.py, overall_u.py, shell_geometry.py, shell_side.py, tube_side.py, design.py
+- `data/`: typical_overall_U.json (Table 11-3), tube_layouts.json (Fig. 11-5, baffle spacing limits)
+- `tests/test_perry_hx.py`: 10 tests, run with `python3 tests/test_perry_hx.py`
+- `examples/2026-12-24-kerosene-cooler.md`: validated sizing example (210 kW, 23.7 m2, F_T 0.865)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- The Delaware J/R correction-factor charts (Perry Figs. 11-9 to 11-17) are not digitized: `shell_side.py` accepts user-read chart factors and otherwise uses documented conservative defaults, flagging `basis: default_factors` and treating results as +/-20-40%.
+- Scope is single-phase liquid/liquid and gas/liquid duty; condensers, reboilers and evaporators are future sibling skills.
+
+## Rules
+
+- Never invent a U, fouling resistance or correlation constant; every value carries its Perry citation or is added to `data/` with one first.
+- Every answer passes the consistency checks (energy balance, F_T, U plausibility, sane velocities).
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [chemical-compound-properties](https://github.com/FrancoisMarechal/workspace/blob/main/skills/chemical-compound-properties/SKILL.md) - physical properties at Analyse
+- Future Perry collection siblings: perry-distillation (Sec. 13), perry-gas-absorption (Sec. 14), perry-evaporators, perry-air-cooled, perry-compact-hx

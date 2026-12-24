@@ -107,6 +107,8 @@ flowchart TD
 | [pinchsmall-problem-definition](skills/pinchsmall-problem-definition.qmd) | 3 (sub-skill of pinchsmall-assistant) | 02 PinchSmall | active | 2026-12-11 |
 | [ipeseai-agent-creator](skills/ipeseai-agent-creator.qmd) | 3 | 04 AI & LLM | active | 2026-12-11 |
 | [energyscope-agent](skills/energyscope-agent.qmd) | 3 | 02 EnergyScope | active | 2026-12-11 |
+| [perry-heat-exchangers](skills/perry-heat-exchangers.qmd) | 3 (leaf) | 02 (collection: Perry chemical engineering) | shared | proposed | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-heat-exchangers) | master-process-engineering, chemical-compound-properties |
+| [perry-distillation](skills/perry-distillation.qmd) | 3 (leaf) | 02 (collection: Perry chemical engineering) | shared | proposed | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-distillation) | master-process-engineering, perry-heat-exchangers |
 | skill-example-validator | 3 (leaf) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/skill-example-validator) | skill-evolution, skill-wiki-publisher |
 | agent-dialogue-protocol | 3 (leaf) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/agent-dialogue-protocol) | task-coordination, skill-evolution |
 | task-coordination | 3 (leaf) | 04 AI & LLM | shared | active | [commits](https://github.com/FrancoisMarechal/workspace/commits/main/skills/task-coordination) | agent-dialogue-protocol, skill-evolution |

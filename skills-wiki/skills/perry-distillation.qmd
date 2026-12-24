@@ -1,0 +1,66 @@
+---
+title: "perry-distillation"
+---
+
+# perry-distillation
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's own worked examples; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-distillation) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, rate or analyze a distillation column (binary or multicomponent): minimum stages and minimum reflux (Fenske, Underwood, Gilliland FUG shortcut), McCabe-Thiele binary stage construction, q-line and feed condition, Kremser group method for absorbers and strippers, product distributions at total reflux, and teaching of distillation-stage calculations. All methods, equations and data follow **Perry's Chemical Engineers' Handbook, Sec. 13**, executed with an AGIR workflow and literate-programming Python modules **validated against Perry's own worked examples**.
+
+## Domain language
+
+- **Equilibrium stage**: ideal vapor-liquid contact leaving both phases in equilibrium (Perry p. 13-4); actual trays deviate by the stage efficiency (p. 13-34).
+- **Keys (LK/HK)**: the two adjacent components the separation is specified on; all FUG quantities are defined relative to them.
+- **FUG shortcut**: Fenske minimum stages at total reflux + Underwood minimum reflux + Gilliland relation between N, R, N_min, R_min (Perry pp. 13-35..13-37).
+- **theta (Underwood)**: common root of the minimum-reflux equations, lying between the relative volatilities of the two keys, solved to four decimals.
+- **q**: thermal condition of the feed (1 bubble point, 0 saturated vapor); fixes the q-line in the McCabe-Thiele diagram (p. 13-28).
+- **Kremser group method**: stage-group equations for simple absorbers/strippers, Eqs. (13-39)-(13-43).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: keys, feed (composition, q), product specs, pressure; K-values/relative volatilities from data or the user, never invented.
+2. **Generate**: FUG (`fug.fug_design`, `fug.fug_rating`), McCabe-Thiele (`mccabe_thiele`), or Kremser (`kremser`).
+3. **Interpret**: mass balance closure, R/R_min against the 1.1-1.5 economic band (p. 13-32), FUG validity (nearly ideal mixtures, constant molar overflow).
+4. **Report**: equilibrium vs actual stages (efficiency), Perry citations per number, next step (rigorous simulation, condenser/reboiler duties via perry-heat-exchangers).
+
+## Functions
+
+- **Explain**: theory with Perry anchors (McCabe-Thiele pp. 13-26..13-34, FUG pp. 13-35..13-37, Kremser pp. 13-37/13-38).
+- **Apply**: design (key splits -> N_min -> R_min -> N or R) and rating (N, V constraint, key split iterated to self-consistency exactly as Perry Example 1).
+- **Program**: six SI Python modules in `scripts/` (fenske, underwood, gilliland, fug, mccabe_thiele, kremser), each docstring carrying the Perry equation number and page; 7 tests passing, including a full replication of Perry Example 1 (theta = 1.3647, R_m = 0.9426, N_m iteration 6.0 -> 6.95 -> 6.85, D = 49.8).
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: fenske.py, underwood.py, gilliland.py, fug.py, mccabe_thiele.py, kremser.py
+- `tests/test_perry_dist.py`: 7 tests, run with `python3 tests/test_perry_dist.py`
+- `examples/2026-12-24-butane-pentane-splitter-fug.md`: validated rating example (Perry Example 1: butane-pentane splitter)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- K-values and relative volatilities are inputs (DePriester nomographs are charts, not digitized): use chemical-compound-properties or ask the user.
+- Scope is equilibrium-stage shortcut methods; rigorous (Thiele-Geddes, BP/SR/SC, inside-out, rate-based), enhanced (azeotropic, extractive, residue curves) and batch distillation are future sibling skills.
+
+## Rules
+
+- Never invent K-values or relative volatilities; every number carries its Perry citation.
+- Every answer passes the consistency checks (mass balance, N > N_min, R/R_min band, distribution sense).
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-heat-exchangers](perry-heat-exchangers.qmd) - condenser/reboiler duties and column heat balance
+- [chemical-compound-properties](https://github.com/FrancoisMarechal/workspace/blob/main/skills/chemical-compound-properties/SKILL.md) - K-values and VLE data at Analyse
+- Future siblings: perry-gas-absorption (Sec. 14), perry-enhanced-distillation (Sec. 13 enhanced subsections)

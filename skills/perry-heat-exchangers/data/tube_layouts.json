@@ -1,0 +1,27 @@
+{
+  "source": "Perry's Chemical Engineers' Handbook, 7th ed., Fig. 11-5, p. 11-7 (values in inches; multiply by 0.0254 for meters)",
+  "note": "Tube pitch p' parallel (p_p) and normal (p_n) to flow for common tube layouts. rotated square = 45 deg, square = 90 deg in-line, triangular = 30 deg/60 deg staggered.",
+  "layouts": [
+    {"d_out_in": 0.625, "pitch_prime_in": 0.812, "layout": "rotated_square", "p_p_in": 0.704, "p_n_in": 0.406},
+    {"d_out_in": 0.750, "pitch_prime_in": 0.938, "layout": "rotated_square", "p_p_in": 0.814, "p_n_in": 0.469},
+    {"d_out_in": 0.750, "pitch_prime_in": 1.000, "layout": "square", "p_p_in": 1.000, "p_n_in": 1.000},
+    {"d_out_in": 0.750, "pitch_prime_in": 1.000, "layout": "rotated_square", "p_p_in": 0.707, "p_n_in": 0.707},
+    {"d_out_in": 0.750, "pitch_prime_in": 1.000, "layout": "triangular", "p_p_in": 0.866, "p_n_in": 0.500},
+    {"d_out_in": 1.000, "pitch_prime_in": 1.250, "layout": "square", "p_p_in": 1.250, "p_n_in": 1.250},
+    {"d_out_in": 1.000, "pitch_prime_in": 1.250, "layout": "rotated_square", "p_p_in": 0.884, "p_n_in": 0.884},
+    {"d_out_in": 1.000, "pitch_prime_in": 1.250, "layout": "triangular", "p_p_in": 1.082, "p_n_in": 0.625}
+  ],
+  "common_tubes_SI": {
+    "note": "Widely used 19 mm (3/4 in) OD tubes: 25 mm (1 in) triangular pitch is the most common layout; 23.7 mm ID corresponds to 14 BWG wall (Perry Sec. 11, Tube-Side Construction, p. 11-40).",
+    "d_out_m": 0.01905,
+    "pitch_m_triangular": 0.02381,
+    "d_in_typical_14BWG_m": 0.01576,
+    "d_in_typical_16BWG_m": 0.01656
+  },
+  "baffle_spacing_limits": {
+    "source": "Perry p. 11-42, Baffles and Tube Bundles",
+    "min_fraction_of_Ds": 0.2,
+    "min_m": 0.0508,
+    "max_unsupported_span_in_per_d_in": "74 * d_out_in^0.75 (reduce ~12% for aluminium, copper and their alloys)"
+  }
+}
