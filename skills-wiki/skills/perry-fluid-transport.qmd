@@ -1,0 +1,64 @@
+---
+title: "perry-fluid-transport"
+---
+
+# perry-fluid-transport
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's worked example; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-fluid-transport) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Specify, size or check a pump or compressor: total dynamic head, suction and discharge heads, pump power and efficiency, available NPSH and cavitation checking, NPSH corrections for hydrocarbons and hot water, centrifugal pump selection logic, and adiabatic/polytropic gas compression (head, power, discharge temperature). All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 10**, executed with an AGIR workflow and literate-programming Python modules **validated against Perry's worked example**.
+
+## Domain language
+
+- **Total dynamic head H**: total discharge head minus total suction head, as a column of liquid (density-independent machine quantity, Perry p. 10-22).
+- **NPSH_A vs NPSH_R**: available net positive suction head from the installation (Eq. 10-54) vs required from the vendor curve; NPSH_A < NPSH_R means cavitation (metal removal, vibration, efficiency loss, p. 10-23).
+- **Hydrocarbon NPSH reduction**: Hydraulic Institute chart (Fig. 10-25) with the one-half cap rule; Perry Example 1: 16 ft cold water -> 8 ft for propane at 55 F.
+- **Power output vs brake power**: hydraulic/handle power vs motor power, related by the efficiency Eq. (10-53).
+- **Polytropic path pV^n**: n = 1 isothermal (minimum work), n = k adiabatic; real machines approach the adiabatic (p. 10-37).
+- **Adiabatic head H_ad**: energy per unit mass from Eq. (10-64a); discharge temperature from Eq. (10-67).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: liquid properties (density, vapor pressure), capacity, static/friction heads; gas inlet T, p, MW, k, pressure ratio.
+2. **Generate**: heads, power, efficiency, NPSH_A; or adiabatic head/power/discharge temperature.
+3. **Interpret**: NPSH margin, operating range (Fig. 10-26), compressor staging from the temperature rise.
+4. **Report**: duties with Perry citations per number and selection advice.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (heads Eqs. 10-41..10-44, power 10-49..10-52, efficiency 10-53, NPSH 10-54/10-55, compression 10-59..10-67).
+- **Apply**: pump duty sizing, NPSH checking and hydrocarbon corrections, compressor head/power/T2.
+- **Program**: `pumps.py` and `compression.py`, each docstring carrying the Perry equation number and page; 7 tests passing, including Perry Example 1 (propane NPSH: 16 -> 8 ft) and SI/US power-equation consistency checks.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: pumps.py, compression.py
+- `tests/test_perry_transport.py`: 7 tests, run with `python3 tests/test_perry_transport.py`
+- `examples/2026-12-24-pump-and-compressor-duty.md`: validated worked example (pump 13.4/19.1 kW; air compressor 146 kJ/kg, 146 kW, T2 = 446 K)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Pump curves and the Fig. 10-25 NPSH-reduction chart are vendor/HI data, not digitized: ask the user or vendor; never invent NPSH_R or chart reductions.
+- Flow measurement, pipe-line hydraulics (friction is Perry Sec. 6), ejectors, seals and piping codes are future sibling skills.
+
+## Rules
+
+- Every number carries its Perry citation; absolute pressures throughout; NPSH margin always stated.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-heat-exchangers](perry-heat-exchangers.qmd) - circuit duties and pressure-drop context
+- Future siblings: perry-flow-measurement, perry-ejectors-vacuum, perry-piping-systems

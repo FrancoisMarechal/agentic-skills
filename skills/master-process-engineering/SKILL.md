@@ -31,6 +31,8 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 | Design, rate or analyze a distillation column (FUG shortcut, McCabe-Thiele binary, Kremser absorber/stripper), compute minimum stages or minimum reflux, or teach distillation-stage calculations | perry-distillation |
 | Design, rate or analyze a gas absorber or stripper (packed or plate tower): Henry's law, liquid-to-gas ratio, transfer units (Colburn), HTU/HETP, theoretical plates (Souders-Brown, Edmister), VOC air stripping, or teach gas absorption | perry-gas-absorption |
 | Compute moist-air properties (humidity, wet-bulb, dew point), design or rate a solids dryer (drying periods, critical moisture, drying times), or teach psychrometry and solids drying | perry-drying |
+| Specify, size or check a pump or compressor (total dynamic head, power, efficiency, NPSH and cavitation, hydrocarbon NPSH corrections, adiabatic compression head and discharge temperature), or teach the pumping of liquids and gases | perry-fluid-transport |
+| Design, size, compare or analyze ideal chemical reactors (batch, CSTR cascades, plug flow), compute batch times, space times and volumes, consecutive-reaction profiles, or teach chemical reaction engineering | perry-reactors |
 | Write, draft or price a commercial offer for PinchSmall services (training, coaching, MAS diploma, report validation, project realisation) | pinchsmall-offer-writer |
 
 ## Related skills
@@ -41,6 +43,8 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 - [perry-distillation](../perry-distillation/SKILL.md) — distillation stage calculations (Perry Sec. 13): Fenske/Underwood/Gilliland shortcut, McCabe-Thiele binary, Kremser group method, validated on Perry Example 1
 - [perry-gas-absorption](../perry-gas-absorption/SKILL.md) — gas absorber and stripper design (Perry Sec. 14): Henry's law, transfer units, HTU/HETP, plate methods, validated on Perry Examples 1 and 3
 - [perry-drying](../perry-drying/SKILL.md) — psychrometry and solids drying (Perry Sec. 12): moist-air properties, drying periods and times, critical moisture table, validated on Perry Examples 1 and 2
+- [perry-fluid-transport](../perry-fluid-transport/SKILL.md) — pump and compressor specification (Perry Sec. 10): heads, power, efficiency, NPSH and cavitation, adiabatic compression, validated on Perry Example 1
+- [perry-reactors](../perry-reactors/SKILL.md) — ideal reactor design (Perry Sec. 7): batch, CSTR cascades, PFR, volume comparisons and consecutive reactions, validated on Perry Example 9
 - [org-coding](../org-coding/SKILL.md)
 - [pinchsmall-offer-writer](../pinchsmall-offer-writer/SKILL.md) — commercial offer writing for PinchSmall services (PDF, EPFL technical report style)
 - [master-energy-climate](../master-energy-climate/SKILL.md) — neighbour subject (ETs, decarbonisation options)

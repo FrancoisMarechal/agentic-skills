@@ -14,6 +14,42 @@
       ]
     },
     {
+      "name": "scientific-paper-publisher",
+      "description": "Load this skill when a technical report is mature and the user wants to turn it into a scientific publication: IMRaD structure, two output formats depending on the target journal (Quarto journal template from my-website extensions, or generic Typst preprint), literature positioning, figures and references from the report blocks.",
+      "contributors": "",
+      "path": "skills/scientific-paper-publisher/SKILL.md",
+      "files": [
+        "skills/scientific-paper-publisher/SKILL.md"
+      ]
+    },
+    {
+      "name": "slide-deck-publisher",
+      "description": "Load this skill when the user wants a slide deck presenting the results of a problem or project: Quarto reveal.js (markdown, same chain as the blog) or native PPTX (presentation-builder), one message per slide, figures reused from the report, and a closing take-away slide.",
+      "contributors": "",
+      "path": "skills/slide-deck-publisher/SKILL.md",
+      "files": [
+        "skills/slide-deck-publisher/SKILL.md"
+      ]
+    },
+    {
+      "name": "screencast-podcast-publisher",
+      "description": "Load this skill when the user wants a screencast-style podcast presenting a solved problem as a research project story: videoscribe-style animated presentation, narrated voice-over, built on the slide-deck rendering chain (reveal.js/Quarto).",
+      "contributors": "",
+      "path": "skills/screencast-podcast-publisher/SKILL.md",
+      "files": [
+        "skills/screencast-podcast-publisher/SKILL.md"
+      ]
+    },
+    {
+      "name": "social-summary-publisher",
+      "description": "Load this skill when the user wants an appealing short-form summary of a solved problem for TikTok/Snapchat style audiences: 60-second script, storyboard with b-roll and captions, and an assemblable video draft built on the reveal.js/Quarto chain.",
+      "contributors": "",
+      "path": "skills/social-summary-publisher/SKILL.md",
+      "files": [
+        "skills/social-summary-publisher/SKILL.md"
+      ]
+    },
+    {
       "name": "agent-dialogue-protocol",
       "description": "Load when two or more skills/agents must engage a structured dialogue, exchange inputs and outputs, debate or review each other's contributions, or when a task requires the shared dialogue DSL (roles, turns, message format, termination).",
       "contributors": "",
@@ -330,6 +366,34 @@
         "skills/perry-drying/scripts/psychrometry.py",
         "skills/perry-drying/teaching/questions.md",
         "skills/perry-drying/tests/test_perry_drying.py"
+      ]
+    },
+    {
+      "name": "perry-fluid-transport",
+      "description": "Load when the user wants to specify, size or check a pump or compressor: total dynamic head, suction and discharge heads, pump power and efficiency, available NPSH and cavitation checking, NPSH corrections for hydrocarbons and hot water, centrifugal pump selection logic, or adiabatic/polytropic gas compression (head, power, discharge temperature). Also for teaching or studying the pumping of liquids and gases. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 10 with an AGIR workflow, Python modules validated against Perry's worked example, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-fluid-transport/SKILL.md",
+      "files": [
+        "skills/perry-fluid-transport/SKILL.md",
+        "skills/perry-fluid-transport/examples/2026-12-24-pump-and-compressor-duty.md",
+        "skills/perry-fluid-transport/scripts/compression.py",
+        "skills/perry-fluid-transport/scripts/pumps.py",
+        "skills/perry-fluid-transport/teaching/questions.md",
+        "skills/perry-fluid-transport/tests/test_perry_transport.py"
+      ]
+    },
+    {
+      "name": "perry-reactors",
+      "description": "Load when the user wants to design, size, compare or analyze ideal chemical reactors: batch, semibatch, single and multi-stage CSTRs in series, and plug-flow (tubular) reactors; reaction-rate equations, Arrhenius/Perry temperature dependence, power-law kinetics, batch times, space times and volumes, reactor selection and volume comparisons, consecutive reactions and intermediate maxima in PFRs, or when teaching or studying chemical reaction engineering. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 7 with an AGIR workflow, Python modules validated against Perry's worked examples, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-reactors/SKILL.md",
+      "files": [
+        "skills/perry-reactors/SKILL.md",
+        "skills/perry-reactors/examples/2026-12-24-reactor-selection-first-order.md",
+        "skills/perry-reactors/scripts/ideal_reactors.py",
+        "skills/perry-reactors/scripts/rate.py",
+        "skills/perry-reactors/teaching/questions.md",
+        "skills/perry-reactors/tests/test_perry_reactors.py"
       ]
     },
     {

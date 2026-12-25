@@ -1,0 +1,65 @@
+---
+title: "perry-reactors"
+---
+
+# perry-reactors
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's worked example; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-reactors) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, size, compare or analyze ideal chemical reactors: batch, semibatch, single and multi-stage CSTRs in series, and plug-flow (tubular) reactors; reaction-rate equations, Arrhenius/Perry temperature dependence, power-law kinetics, batch times, space times and volumes, reactor selection and volume comparisons, and consecutive reactions with intermediate maxima in PFRs. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 7 (Reaction Kinetics, ed. S. M. Walas)**, executed with an AGIR workflow and literate-programming Python modules **validated against Perry's worked examples**.
+
+## Domain language
+
+- **Ideal reactors**: batch (uniform in time), CSTR (uniform in space, effluent = tank conditions), PFR (no axial mixing, identical residence times); standards of comparison (Perry pp. 7-15/7-16, Fig. 7-3).
+- **Space time** t = V_r/V' (Eq. 7-75): the flow-reactor analogue of batch time; equal to batch time at constant density.
+- **Volume ratio** (Perry Example 9): Ratio = n[(C0/C)^(1/n) - 1]/ln(C0/C) - n-stage CSTR battery vs batch; the PFR is the n -> inf limit (Eqs. 7-81/7-83).
+- **Rate from measurements** (Eq. 7-76): r_a = (C_a0 - C_a)/t - CSTR data give rates without integration.
+- **Intermediate maximum**: for A -> B -> C in a PFR, t* = ln(k2/k1)/(k2-k1); the selectivity sweet spot for intermediate recovery.
+- **AGIR**: the four-phase execution contract (Analyse, Generate, Interpret, Report).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: kinetics (order, k, temperature dependence - data, never invented), density assumption, target conversion, reactor family.
+2. **Generate**: batch times, CSTR space times and cascades, PFR space times via `ideal_reactors.py` and `rate.py`.
+3. **Interpret**: volume comparisons (PFR floor, CSTR ceiling, 3-6 stage economics, two-stage optimum), selectivity for consecutive systems, ideal-behavior validity.
+4. **Report**: times, volumes, concentrations with Perry citations per number and a recommended configuration.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (Tables 7-5/7-6/7-7, Eqs. 7-74 to 7-83, Example 9, two-stage optimum, optimum temperature program Eq. 7-72).
+- **Apply**: batch sizing, CSTR cascades both directions of Eq. (7-81), PFR sizing, consecutive-reaction profiles.
+- **Program**: `rate.py` (k = exp(a' - b'/T), Arrhenius conversion, power-law rates) and `ideal_reactors.py` (batch/CSTR/PFR times, Example 9 ratio, two-stage optimum, Eq. 7-83 with intermediate maximum); 8 tests passing, including the Perry Example 9 table (one handbook typo entry documented), the cascade -> PFR limit, and closed-form/numeric cross-checks.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: rate.py, ideal_reactors.py
+- `tests/test_perry_reactors.py`: 8 tests, run with `python3 tests/test_perry_reactors.py`
+- `examples/2026-12-24-reactor-selection-first-order.md`: validated worked example (PFR 11.5 s vs one CSTR 45 s vs 5 stages 14.6 s - Perry's 3.91 and 1.27 ratios)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Kinetics (k, order, activation energy) are inputs from data or literature, never invented.
+- Scope is homogeneous ideal reactors at constant density; heat effects, RTD/nonideal flow, heterogeneous, catalytic and biochemical reactors are future sibling skills.
+
+## Rules
+
+- Every number carries its Perry citation; kinetics never invented; CSTR >= PFR volume checked, not assumed.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [chemical-compound-properties](https://github.com/FrancoisMarechal/workspace/blob/main/skills/chemical-compound-properties/SKILL.md) - kinetics data and physical properties at Analyse
+- [perry-heat-exchangers](perry-heat-exchangers.qmd) - reactor thermal management duties
+- Future siblings: perry-reactor-thermal, perry-nonideal-reactors, perry-biochemical-reactors
