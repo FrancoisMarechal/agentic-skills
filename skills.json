@@ -397,6 +397,20 @@
       ]
     },
     {
+      "name": "perry-liquid-extraction",
+      "description": "Load when the user wants to design, rate or analyze a liquid-liquid extraction process: distribution coefficients and partition ratios, Bancroft coordinates, Hand equilibrium correlations, single-stage, crosscurrent and countercurrent theoretical-stage calculations, Kremser shortcut equations, extraction factor, solvent-to-feed ratio and minimum solvent, or when teaching or studying liquid-liquid extraction. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 15 with an AGIR workflow, Python modules validated against Perry's worked examples, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-liquid-extraction/SKILL.md",
+      "files": [
+        "skills/perry-liquid-extraction/SKILL.md",
+        "skills/perry-liquid-extraction/examples/2026-12-25-acetic-acid-extraction-shortcut.md",
+        "skills/perry-liquid-extraction/scripts/equilibrium.py",
+        "skills/perry-liquid-extraction/scripts/stages.py",
+        "skills/perry-liquid-extraction/teaching/questions.md",
+        "skills/perry-liquid-extraction/tests/test_perry_lle.py"
+      ]
+    },
+    {
       "name": "\"skill-creator\"",
       "description": "\"Load this skill before creating, updating, or deleting Skills, or whenever you plan to modify your own Skill files under skills/. It explains Skill frontmatter, editable files, and validation proposals.\"",
       "contributors": "",

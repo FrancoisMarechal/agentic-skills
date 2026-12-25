@@ -33,6 +33,7 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 | Compute moist-air properties (humidity, wet-bulb, dew point), design or rate a solids dryer (drying periods, critical moisture, drying times), or teach psychrometry and solids drying | perry-drying |
 | Specify, size or check a pump or compressor (total dynamic head, power, efficiency, NPSH and cavitation, hydrocarbon NPSH corrections, adiabatic compression head and discharge temperature), or teach the pumping of liquids and gases | perry-fluid-transport |
 | Design, size, compare or analyze ideal chemical reactors (batch, CSTR cascades, plug flow), compute batch times, space times and volumes, consecutive-reaction profiles, or teach chemical reaction engineering | perry-reactors |
+| Design, rate or analyze liquid-liquid extraction (distribution coefficients, Bancroft coordinates, Hand correlations, single-stage, crosscurrent and countercurrent Kremser stage calculations, extraction factor, solvent-to-feed ratio), or teach liquid-liquid extraction | perry-liquid-extraction |
 | Write, draft or price a commercial offer for PinchSmall services (training, coaching, MAS diploma, report validation, project realisation) | pinchsmall-offer-writer |
 
 ## Related skills
@@ -45,6 +46,7 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 - [perry-drying](../perry-drying/SKILL.md) — psychrometry and solids drying (Perry Sec. 12): moist-air properties, drying periods and times, critical moisture table, validated on Perry Examples 1 and 2
 - [perry-fluid-transport](../perry-fluid-transport/SKILL.md) — pump and compressor specification (Perry Sec. 10): heads, power, efficiency, NPSH and cavitation, adiabatic compression, validated on Perry Example 1
 - [perry-reactors](../perry-reactors/SKILL.md) — ideal reactor design (Perry Sec. 7): batch, CSTR cascades, PFR, volume comparisons and consecutive reactions, validated on Perry Example 9
+- [perry-liquid-extraction](../perry-liquid-extraction/SKILL.md) — liquid-liquid extraction stage calculations (Perry Sec. 15): distribution ratios, Bancroft coordinates, Kremser shortcuts, validated on Perry Examples 2 and 3
 - [org-coding](../org-coding/SKILL.md)
 - [pinchsmall-offer-writer](../pinchsmall-offer-writer/SKILL.md) — commercial offer writing for PinchSmall services (PDF, EPFL technical report style)
 - [master-energy-climate](../master-energy-climate/SKILL.md) — neighbour subject (ETs, decarbonisation options)

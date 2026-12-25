@@ -1,0 +1,65 @@
+---
+title: "perry-liquid-extraction"
+---
+
+# perry-liquid-extraction
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's worked examples; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-liquid-extraction) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, rate or analyze a liquid-liquid extraction process: distribution coefficients and partition ratios, Bancroft coordinates, Hand equilibrium correlations, single-stage, crosscurrent and countercurrent theoretical-stage calculations, Kremser shortcut equations, extraction factor, solvent-to-feed ratio and minimum solvent, and teaching of liquid-liquid extraction. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 15**, executed with an AGIR workflow and literate-programming Python modules **validated against Perry's worked examples**.
+
+## Domain language
+
+- **Extract / raffinate**: the solvent-rich and feed-rich outlet phases (Perry p. 15-5).
+- **Distribution coefficient**: K = y/x in weight fractions (Eq. 15-2), K' = Y/X in Bancroft (solute-free) coordinates (Eq. 15-3), p. 15-6.
+- **Bancroft coordinates**: X = kg solute per kg feed solvent, Y = kg solute per kg extraction solvent; they keep the carrier flows constant so the operating line is straight (p. 15-17).
+- **Hand correlation**: Y = A X^b, the log-log straight line for LLE equilibrium data (Fig. 15-9, Table 15-3), p. 15-9.
+- **Extraction factor**: E = m S'/F' (Eq. 15-16); E <= 1 means the solvent ratio is below the minimum (infeasible raffinate target), p. 15-18.
+- **Kremser equations**: Eqs. (15-14)/(15-15) for the countercurrent stage count, (15-17)/(15-18) for the raffinate, pp. 15-17/15-18.
+
+## Execution contract (AGIR)
+
+1. **Analyse**: ternary system, equilibrium data source, Bancroft conversion of flows and compositions, solvent case (A/B/C per Robbins), target raffinate.
+2. **Generate**: distribution ratios and Hand inversions (`equilibrium.py`); stage counts, extract and raffinate compositions (`stages.py`).
+3. **Interpret**: E > 1 feasibility, solvent-vs-stages economics (solvent recovery usually dominates, p. 15-16), stage count vs equipment reality (1-8, up to 12 stages), geometric-mean slope for curved equilibrium.
+4. **Report**: stages, compositions, solvent rates with Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (partition ratios p. 15-6, solvent properties pp. 15-9/15-16, single stage Eq. 15-8, crosscurrent Eq. 15-9, countercurrent Eqs. 15-11 to 15-18, right-triangular method and Example 2).
+- **Apply**: shortcut stage calculations both directions, crosscurrent lab procedures, mix-point support for graphical work.
+- **Program**: `equilibrium.py` (K, K', Bancroft conversions, Hand correlation/slope/inversion, geometric mean) and `stages.py` (Eqs. 15-8 to 15-18 with feasibility guards); 7 tests passing, reproducing Perry Example 3 end to end: Y_e = 0.097 -> X_1 = 0.128 -> m = 0.739 -> E = 1.85 -> N = 4.3 stages, consistent with the graphical Example 2.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: equilibrium.py, stages.py
+- `tests/test_perry_lle.py`: 7 tests, run with `python3 tests/test_perry_lle.py`
+- `examples/2026-12-25-acetic-acid-extraction-shortcut.md`: validated worked example (acetic acid water -> MIBK, Kremser shortcut)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Equilibrium data (tie lines, distribution ratios, Hand coefficients) are inputs from Perry tables, literature or lab data; never invented.
+- The right-triangular graphical method, fractionation stages, mass-transfer-unit calculations and extractor equipment selection are future sibling skills.
+
+## Rules
+
+- Every number carries its Perry citation; Bancroft coordinates throughout; E > 1 enforced with the reason stated on violation.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-distillation](perry-distillation.qmd) - solvent recovery by distillation; Kremser cross-reference
+- [perry-gas-absorption](perry-gas-absorption.qmd) - parallel countercurrent-contact mathematics
+- Future siblings: perry-extraction-equipment, perry-lle-diagrams
