@@ -1,0 +1,66 @@
+---
+title: "perry-adsorption"
+---
+
+# perry-adsorption
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (limit/consistency tested; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-adsorption) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Characterize or apply adsorption equilibria and design fixed-bed adsorbers or ion exchangers: Langmuir, Freundlich, Toth, Sips and BET isotherms, Polanyi potential theory and Dubinin-Radushkevich/Astakhov pore-filling correlations, partition ratio and stoichiometric breakthrough capacity, linear driving force rate coefficients, bed transfer units and breakthrough sharpness, and adsorbent selection. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 16 (Adsorption and Ion Exchange, eds. M. D. LeVan and G. Carta)**, executed with an AGIR workflow and literate-programming Python modules.
+
+## Domain language
+
+- **Isotherm**: equilibrium loading n vs concentration or partial pressure; classified by shape and categorized as flat-surface vs pore-filling (pp. 16-11 to 16-13).
+- **Henry's-law limit**: the linear region every isotherm must approach at small loading (thermodynamic requirement, p. 16-13); Freundlich violates it.
+- **Polanyi potential** (Eq. 16-21): epsilon = R T ln(P_s/p); the temperature-invariant adsorption potential behind the DR/DA characteristic curves (p. 16-13).
+- **Partition ratio** Lambda = rho_b n*/c* (Eq. 16-125): volumetric bed capacity over feed concentration; the stoichiometric capacity is Lambda + eps_b empty bed volumes (p. 16-30).
+- **LDF approximation** (Glueckauf, p. 16-22): intraparticle diffusion collapsed into a rate coefficient k_a, combined solid/pore form Eq. (16-84).
+- **Bed transfer units** NT = k_a Lambda L/u: the scale-free front-sharpness quantity of the constant-pattern regime.
+
+## Execution contract (AGIR)
+
+1. **Analyse**: adsorbate-adsorbent pair, equilibrium data source, phase basis, fixed-bed parameters (rho_b, n*, c*, u, L, porosities); isotherm parameters are data, never invented.
+2. **Generate**: loadings via `isotherms.py`; capacity, breakthrough time, LDF coefficient and NT via `fixed_bed.py`.
+3. **Interpret**: Henry-limit consistency, Lambda magnitude, front sharpness, Perry's practical warnings (aging, humidity, MTZ non-transferability, p. 16-7).
+4. **Report**: loadings, capacities, time scales with Perry citations per number and a pilot-data recommendation.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (isotherm catalog Eqs. 16-13 to 16-19, Polanyi/DR/DA Eqs. 16-21 to 16-23, fixed-bed dimensionless analysis Eq. 16-125 and the stoichiometric-capacity discussion p. 16-30, LDF Eq. 16-84, practical aspects p. 16-7).
+- **Apply**: loading evaluation, bed capacity and breakthrough scales, Polanyi-based temperature shifts.
+- **Program**: `isotherms.py` (Langmuir, BET, Freundlich, Toth, Sips/LRC, Polanyi, DR, DA, Henry limits) and `fixed_bed.py` (partition ratio, stoichiometric volumes/time, LDF coefficient, bed transfer units); 7 tests passing. Perry Sec. 16 has no fully numerical worked example, so validation is by limit/consistency checks anchored on the handbook's own statements (Henry limit, Toth -> Langmuir for m = 1, DA -> DR for n = 2, additive LDF resistances, stoichiometric capacity).
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: isotherms.py, fixed_bed.py
+- `tests/test_perry_adsorption.py`: 7 tests, run with `python3 tests/test_perry_adsorption.py`
+- `examples/2026-12-25-activated-carbon-bed-scales.md`: validated worked example (Lambda = 10,000, t_st = 13.9 h, NT = 1500)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Isotherm parameters, diffusivities and capacity data are inputs from measurements or literature; never invented.
+- Ion exchange equilibria, multicomponent theories, batch adsorption, cycles and equipment are future sibling skills.
+- The psi correction factors of Perry Table 16-12 default to 1 (flagged).
+
+## Rules
+
+- Every number carries its Perry citation; Henry-limit check on the chosen isotherm; MTZ lengths never transferred between systems (p. 16-7).
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-gas-absorption](perry-gas-absorption.qmd) - solvent vs sorbent separation routes
+- [perry-drying](perry-drying.qmd) - entering-stream humidity impacts adsorption
+- Future siblings: perry-ion-exchange, perry-adsorption-cycles

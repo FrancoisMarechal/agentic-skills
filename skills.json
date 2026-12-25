@@ -411,6 +411,20 @@
       ]
     },
     {
+      "name": "perry-adsorption",
+      "description": "Load when the user wants to characterize or apply adsorption equilibria or design fixed-bed adsorbers or ion exchangers: Langmuir, Freundlich, Toth, Sips and BET isotherms, Polanyi potential theory and Dubinin-Radushkevich/Astakhov pore-filling correlations, partition ratio and stoichiometric breakthrough capacity, linear driving force rate coefficients, bed transfer units and breakthrough sharpness, adsorbent selection, or when teaching or studying adsorption and ion exchange. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 16 with an AGIR workflow, tested Python modules, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-adsorption/SKILL.md",
+      "files": [
+        "skills/perry-adsorption/SKILL.md",
+        "skills/perry-adsorption/examples/2026-12-25-activated-carbon-bed-scales.md",
+        "skills/perry-adsorption/scripts/fixed_bed.py",
+        "skills/perry-adsorption/scripts/isotherms.py",
+        "skills/perry-adsorption/teaching/questions.md",
+        "skills/perry-adsorption/tests/test_perry_adsorption.py"
+      ]
+    },
+    {
       "name": "\"skill-creator\"",
       "description": "\"Load this skill before creating, updating, or deleting Skills, or whenever you plan to modify your own Skill files under skills/. It explains Skill frontmatter, editable files, and validation proposals.\"",
       "contributors": "",
