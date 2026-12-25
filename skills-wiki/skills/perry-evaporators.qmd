@@ -1,0 +1,67 @@
+---
+title: "perry-evaporators"
+---
+
+# perry-evaporators
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (balance/plausibility tested; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-evaporators) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, rate or analyze evaporator systems: single-effect heat requirements and steam economy, multiple-effect forward-feed calculations, effect count economics, boiling-point-rise handling, flash evaporators, thermocompression, barometric condenser water requirements, and teaching of evaporation and concentration. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 11 evaporator subsection (pp. 11-107 to 11-118)**, executed with an AGIR workflow and literate-programming Python modules including a forward-feed multi-effect solver.
+
+## Domain language
+
+- **Steam economy**: kg of solvent evaporated per kg of steam used (Perry p. 11-107); the rating metric of every evaporator.
+- **Effects**: vessels in series, each boiling at a lower pressure so its vapor condenses in the next (p. 11-113); economy < N always.
+- **Boiling-point rise (BPE)**: the liquor boils above its vapor temperature; it consumes available Delta T and costs heating surface, not economy (p. 11-116 step 1).
+- **Equal-area distribution**: temperature drops inversely proportional to the effect heat-transfer coefficients (p. 11-116).
+- **Latent heat at the vapor-head pressure**: Perry's partial compensation for heat of solution (p. 11-115).
+- **Flash evaporator**: brine flashes through N stages without boiling surfaces; economy Eq. (11-124), mean Delta T Eq. (11-125).
+- **Barometric condenser**: direct-contact countercurrent condenser; water ratio Eq. (11-126).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: feed/product spec, steam and vacuum levels, BPE, effect coefficients (experience/vendor data, stated as assumptions).
+2. **Generate**: single-effect duty/economy/area; multi-effect profiles via the forward-feed solver; flash economics; condenser water.
+3. **Interpret**: economy vs effect count, Delta T after BPE, equal-area distribution, Perry's seven-effect economic rule and its limits (p. 11-116).
+4. **Report**: duties, areas, steam rates, economies, temperature profiles with Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (primary design problems p. 11-107, types and selection pp. 11-107/11-108, multiple-effect procedure p. 11-116, flash Eqs. 11-124/11-125, condenser Eq. 11-126, venting p. 11-117).
+- **Apply**: single-effect sizing; forward-feed N-effect rating with steam-rate iteration (Perry steps 1-4); flash evaporator economy; condenser water ratio.
+- **Program**: `single_effect.py` (solids balance, duty, steam, economy, area, flagged water-latent-heat fit) and `multiple_effect.py` (forward-feed solver, flash equations, condenser equation); 7 tests passing - hand-reproduced balances, steam-table anchors and handbook plausibility bands (economy < N, BPE costs area, more effects -> higher economy).
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: single_effect.py, multiple_effect.py
+- `tests/test_perry_evap.py`: 7 tests, run with `python3 tests/test_perry_evap.py`
+- `examples/2026-12-25-triple-effect-concentration.md`: validated worked example (3 effects: economy 2.66, steam 0.30 kg/s; 5 effects: economy 4.10)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Effect heat-transfer coefficients and BPEs are inputs from experience/vendor data (Perry's coefficient figures are charts, not digitized); always stated as assumptions.
+- The evaporator subsection has no fully numerical worked example; validation is by balance/anchor/plausibility checks.
+- Water latent heat uses a flagged ~1% steam-table fit (0-200 C); use steam tables outside that range.
+
+## Rules
+
+- Every number carries its Perry citation; economy < N checked; available Delta T checked after BPE; latent heats at vapor-head pressures.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-heat-exchangers](perry-heat-exchangers.qmd) - heating surfaces and condenser duties
+- [perry-drying](perry-drying.qmd) - downstream solids drying of concentrated products
+- Future siblings: perry-crystallization, perry-evaporator-equipment

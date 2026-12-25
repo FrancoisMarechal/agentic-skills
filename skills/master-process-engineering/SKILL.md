@@ -35,6 +35,7 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 | Design, size, compare or analyze ideal chemical reactors (batch, CSTR cascades, plug flow), compute batch times, space times and volumes, consecutive-reaction profiles, or teach chemical reaction engineering | perry-reactors |
 | Design, rate or analyze liquid-liquid extraction (distribution coefficients, Bancroft coordinates, Hand correlations, single-stage, crosscurrent and countercurrent Kremser stage calculations, extraction factor, solvent-to-feed ratio), or teach liquid-liquid extraction | perry-liquid-extraction |
 | Characterize adsorption equilibria or design fixed-bed adsorbers (Langmuir, Freundlich, Toth, Sips, BET isotherms, Polanyi and Dubinin pore-filling, partition ratio, stoichiometric breakthrough capacity, LDF kinetics, bed transfer units), or teach adsorption and ion exchange | perry-adsorption |
+| Design, rate or analyze evaporator systems (single or multiple effect, steam economy, effect-count economics, boiling-point rise, flash evaporators, barometric condensers), or teach evaporation and concentration | perry-evaporators |
 | Write, draft or price a commercial offer for PinchSmall services (training, coaching, MAS diploma, report validation, project realisation) | pinchsmall-offer-writer |
 
 ## Related skills
@@ -49,6 +50,7 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 - [perry-reactors](../perry-reactors/SKILL.md) — ideal reactor design (Perry Sec. 7): batch, CSTR cascades, PFR, volume comparisons and consecutive reactions, validated on Perry Example 9
 - [perry-liquid-extraction](../perry-liquid-extraction/SKILL.md) — liquid-liquid extraction stage calculations (Perry Sec. 15): distribution ratios, Bancroft coordinates, Kremser shortcuts, validated on Perry Examples 2 and 3
 - [perry-adsorption](../perry-adsorption/SKILL.md) — adsorption equilibria and fixed-bed design (Perry Sec. 16): isotherm catalog, Polanyi theory, breakthrough capacity, LDF kinetics
+- [perry-evaporators](../perry-evaporators/SKILL.md) — evaporation and concentration (Perry Sec. 11 evaporator subsection): single and multiple effect, steam economy, flash evaporators, forward-feed solver
 - [org-coding](../org-coding/SKILL.md)
 - [pinchsmall-offer-writer](../pinchsmall-offer-writer/SKILL.md) — commercial offer writing for PinchSmall services (PDF, EPFL technical report style)
 - [master-energy-climate](../master-energy-climate/SKILL.md) — neighbour subject (ETs, decarbonisation options)
