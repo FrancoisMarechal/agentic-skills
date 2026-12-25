@@ -1,0 +1,67 @@
+---
+title: "perry-membranes"
+---
+
+# perry-membranes
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (table/limit/anchor tested; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-membranes) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, rate or analyze membrane separations: reverse osmosis, nanofiltration, ultrafiltration, microfiltration and gas-separation membranes; solution-diffusion flux and permeance, separation factor, rejection and retention, flux unit conversions (gfd, lmh, um/s), concentration polarization and wall concentrations, Leveque mass-transfer coefficients, gel-limited flux, and osmotic pressure. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 22 membrane subsection (pp. 22-37 to 22-60, ed. W. Eykamp)**, executed with an AGIR workflow and literate-programming Python modules.
+
+## Domain language
+
+- **Solution-diffusion** (Eq. 22-62): nonporous transport; flux = permeance x partial-pressure difference; permeability P = S D_bar (p. 22-39).
+- **Rejection / retention** (Eq. 22-64): R = 1 - C_p/C_f on the bulk-feed convention (p. 22-39); **separation factor** (Eq. 22-63) compares composition ratios, alpha > 1.
+- **Flux units**: gfd, lmh, um/s per Table 22-15 (1 gfd = 1.6976 lmh = 0.4715 um/s).
+- **Concentration polarization** (Eq. 22-91): C_wall - C_perm = (C_bulk - C_perm) exp(J/k); J/k near 1 is the characterization condition (p. 22-53).
+- **Gel-limited flux**: pressure-independent UF regime; J = k ln(C_wall/C_bulk), with Leveque k = 1.62 (V D^2/(l d))^0.33 in laminar channels (Eqs. 22-86..22-89, p. 22-54).
+- **Osmotic pressure** (RO/NF): van't Hoff with Perry's anchor 0.5 N -> Pi ~ 2.5 MPa, ~5 MPa at 50% conversion (p. 22-50).
+- **Fouling**: irreversible (to conditions, not to cleaning) flux decline; compaction is creep (p. 22-40).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: operation type, membrane performance data (vendor/measured, never invented), feed, osmotic pressure, cross-flow geometry.
+2. **Generate**: flux/rejection (`transport.py`); polarization, k, gel flux, osmotic pressure (`polarization.py`).
+3. **Interpret**: J/k position, pressure-limited vs mass-transfer-limited regime, osmotic margin, fouling flags.
+4. **Report**: fluxes, rejections, wall concentrations, margins with Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (transport mechanisms Fig. 22-48, solution-diffusion Eq. 22-62, rejection/separation factor, flux units Table 22-15, RO osmotic rule p. 22-50, polarization and Leveque pp. 22-53/22-54, fouling p. 22-40).
+- **Apply**: unit conversions, flux from permeance, polarization and gel-flux calculations, osmotic checks for RO.
+- **Program**: `transport.py` and `polarization.py`; 6 tests passing - exact Table 22-15 factors, J/k limit checks (e-fold at J/k = 1), Leveque scaling laws, and Perry's osmotic anchor reproduced by van't Hoff within 2%.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: transport.py, polarization.py
+- `tests/test_perry_membrane.py`: 6 tests, run with `python3 tests/test_perry_membrane.py`
+- `examples/2026-12-25-uf-gel-limited-flux.md`: validated worked example (Leveque k, gel-limited flux, polarization multiplier 10)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Membrane permeances, rejections and MWCO are vendor/measured data; never invented.
+- A-priori diffusivities/viscosities are usually unknown (Perry p. 22-54: interpolate operating curves instead).
+- Electrodialysis, pervaporation, gas-membrane process design, module selection and economics are future sibling skills.
+
+## Rules
+
+- Every number carries its Perry citation; rejection conventions enforced (bulk feed); J/k always reported with polarization results.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-gas-absorption](perry-gas-absorption.qmd) - alternative separation routes
+- [perry-liquid-extraction](perry-liquid-extraction.qmd) - liquid separation comparisons
+- Future siblings: perry-electrodialysis, perry-gas-membranes, perry-pervaporation

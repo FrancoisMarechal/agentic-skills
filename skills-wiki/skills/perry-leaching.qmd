@@ -1,0 +1,65 @@
+---
+title: "perry-leaching"
+---
+
+# perry-leaching
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (cross-validated models; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-leaching) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, rate or analyze a leaching or solid-liquid extraction process (countercurrent washing batteries, percolation or dispersed-solids extractors): underflow and overflow stream balances, constant-underflow ideal stage calculations, the modified McCabe-Thiele method, stage counts from Perry Eq. (18-42), solvent-to-underflow ratio effects, and recovery of soluble material from solids. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 18 leaching subsection (pp. 18-55 to 18-59, ed. S. A. Miller)**, executed with an AGIR workflow and literate-programming Python modules with two independent cross-validated implementations.
+
+## Domain language
+
+- **Underflow / overflow**: solids plus retained solution (pulp, marc) vs the liquid extract (miscella, leachate) - p. 18-55.
+- **Practical equilibrium**: both liquids leaving a stage have the same composition - the equilibrium line is y = x, slope unity (p. 18-55).
+- **Retention** a: kg of solution retained per kg of inert in the underflow; with the overflow O it sets the washing factor E = O/a.
+- **Composition diagrams**: right-triangular, modified Ponchon-Savarit and modified McCabe-Thiele (Fig. 18-81); tie lines vertical at equilibrium, displaced by insufficient contact or adsorption (p. 18-59).
+- **Eq. (18-42)**: constant-underflow direct stage count, with the first-stage caveat (feed not premixed, p. 18-59).
+- **AGIR**: the four-phase execution contract (Analyse, Generate, Interpret, Report).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: ternary system, feed solution content and composition, solvent rate, retention (experimental data, never invented).
+2. **Generate**: terminal balances, stage profiles and stage counts via `stages.py`.
+3. **Interpret**: washing factor, equilibrium validity, stage efficiency allowances, first-stage caveat.
+4. **Report**: compositions, recovery, stage counts with Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (definition and mechanism p. 18-55, equipment pp. 18-55..18-58, operating conditions p. 18-58, diagrams and tie lines p. 18-59, algebraic computation and Eq. 18-42 p. 18-59).
+- **Apply**: battery rating, stage-count searches, solvent and retention sensitivity.
+- **Program**: `stages.py` - terminal balance, the convergent marching recursion (Perry's algebraic computation), Eq. (18-42) with the verified terminal-pair orientation, and a stage-count search; 5 tests passing, cross-validating the two independent implementations (Eq. 18-42 vs recursion), the a = O halving limit and balance closure.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: stages.py
+- `tests/test_perry_leach.py`: 5 tests, run with `python3 tests/test_perry_leach.py`
+- `examples/2026-12-25-countercurrent-washing-battery.md`: validated worked example (5 stages: recovery 98.4%, raffinate 0.16%, extract 4.9%)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Retention, solubility and stage efficiencies are experimental inputs (Perry p. 18-55: small-scale tests are the norm); never invented.
+- Variable underflow, adsorption (practical tie lines) and equipment selection are explained and routed but not computed.
+
+## Rules
+
+- Every number carries its Perry citation; y = x equilibrium; raffinate < feed fraction; more stages/solvent strictly improve recovery; E = 1 degeneracy flagged.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-liquid-extraction](perry-liquid-extraction.qmd) - liquid-liquid counterpart; same cascade mathematics
+- [perry-gas-absorption](perry-gas-absorption.qmd) - countercurrent contacting analogies
+- Future siblings: perry-thickeners-sedimentation, perry-filtration

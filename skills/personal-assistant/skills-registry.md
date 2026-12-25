@@ -47,6 +47,8 @@ Conventions:
 | perry-adsorption | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-25 | master-process-engineering, perry-gas-absorption (solvent vs sorbent routes) |
 | perry-evaporators | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-25 | master-process-engineering, perry-heat-exchangers (heating surfaces) |
 | perry-crystallization | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-25 | master-process-engineering, perry-evaporators (evaporative crystallizers) |
+| perry-membranes | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-25 | master-process-engineering, perry-gas-absorption (alternative separation routes) |
+| perry-leaching | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-25 | master-process-engineering, perry-liquid-extraction (liquid-liquid counterpart) |
 | letter-writer | 3 | 14 Activities A1 | shared | active | 2026-11 | master-activities-lab |
 | technical-report-publisher | 3 | 03 Publishing | shared | active | 2026-11 | org-quarto, org-journal |
 | phd-thesis-evaluation | 3 | 14 Activities A4 | shared | active | 2026-11 | master-activities-lab |

@@ -453,6 +453,33 @@
       ]
     },
     {
+      "name": "perry-membranes",
+      "description": "Load when the user wants to design, rate or analyze membrane separations: reverse osmosis, nanofiltration, ultrafiltration, microfiltration, gas separation membranes; solution-diffusion flux and permeance, separation factor, rejection and retention, flux unit conversions (gfd, lmh, um/s), concentration polarization and wall concentrations, Leveque mass-transfer coefficients, gel-limited flux, osmotic pressure, or when teaching or studying membrane separation processes. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 22 membrane subsection with an AGIR workflow, tested Python modules, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-membranes/SKILL.md",
+      "files": [
+        "skills/perry-membranes/SKILL.md",
+        "skills/perry-membranes/examples/2026-12-25-uf-gel-limited-flux.md",
+        "skills/perry-membranes/scripts/polarization.py",
+        "skills/perry-membranes/scripts/transport.py",
+        "skills/perry-membranes/teaching/questions.md",
+        "skills/perry-membranes/tests/test_perry_membrane.py"
+      ]
+    },
+    {
+      "name": "perry-leaching",
+      "description": "Load when the user wants to design, rate or analyze a leaching or solid-liquid extraction process (countercurrent washing batteries, percolation or dispersed-solids extractors): underflow and overflow stream balances, constant-underflow ideal stage calculations, the modified McCabe-Thiele method, stage counts from Perry Eq. 18-42, solvent-to-underflow ratio effects, recovery of soluble material from solids, or when teaching or studying leaching, washing and lixiviation. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 18 leaching subsection with an AGIR workflow, tested Python modules with two independent cross-validated implementations, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-leaching/SKILL.md",
+      "files": [
+        "skills/perry-leaching/SKILL.md",
+        "skills/perry-leaching/examples/2026-12-25-countercurrent-washing-battery.md",
+        "skills/perry-leaching/scripts/stages.py",
+        "skills/perry-leaching/teaching/questions.md",
+        "skills/perry-leaching/tests/test_perry_leach.py"
+      ]
+    },
+    {
       "name": "\"skill-creator\"",
       "description": "\"Load this skill before creating, updating, or deleting Skills, or whenever you plan to modify your own Skill files under skills/. It explains Skill frontmatter, editable files, and validation proposals.\"",
       "contributors": "",
