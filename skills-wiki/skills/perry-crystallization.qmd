@@ -1,0 +1,65 @@
+---
+title: "perry-crystallization"
+---
+
+# perry-crystallization
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's worked Examples 1 and 3; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-crystallization) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Compute crystallization yields (cooling, evaporative cooling, hydrated or anhydrous salts, free-water method), and analyze and design MSMPR crystallizers: population densities from screen analyses, growth and nucleation rates, dominant crystal size, magma consistency checks, cumulative weight distributions, and coefficient of variation. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 18 crystallization subsection (pp. 18-35 to 18-44, ed. R. C. Bennett)**, executed with an AGIR workflow and literate-programming Python modules **validated against Perry's worked Examples 1 and 3**.
+
+## Domain language
+
+- **Free-water method**: for hydrated salts the yield balance is made on hydrate-equivalent fractions with the free water as the tie substance (Example 1, p. 18-36).
+- **MSMPR**: mixed-suspension, mixed-product-removal crystallizer; the perfectly mixed steady-state ideal whose product size distribution is mathematically predictable (pp. 18-38/18-43).
+- **Population density n**: number of crystals per unit length per slurry volume, from screen increments: n = M_T w/(k_v rho L^3 dL) (p. 18-43).
+- **Exponential distribution**: ln n = ln n0 - L/(G t); slope -1/(G t) gives the growth rate G at drawdown time t (p. 18-43).
+- **Nucleation rate** B0 = G n0; **dominant size** L_D = 3.67 G t; **magma consistency** M_T = 6 k_v rho n0 (G t)^4 (p. 18-43).
+- **Coefficient of variation**: CV from the log-probability plot, ~50% for MSMPR product (Eqs. 18-23, p. 18-38/18-39).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: solute identity and molecular weights, feed/final conditions, solubility at the final temperature (data, never invented); for kinetics, the screen analysis, densities, shape factor, drawdown time.
+2. **Generate**: free-water yield (`crystal_yield.py`); population densities, ln n regression, G/n0/B0/L_D, M_T check, W_f distribution (`msmpr.py`).
+3. **Interpret**: mass-balance closure, straight-line quality of ln n vs L, M_T consistency (Example 3: 455 vs 450 g/L), CV vs the 50% MSMPR band, fines-removal implications.
+4. **Report**: yield, kinetics, size distribution with Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (solubility and heat effects pp. 18-35/36, free-water yield Example 1, evaporative yield Example 2, habit and purity p. 18-38, CV Eq. 18-23, MSMPR population balance Example 3 and Table 18-6 kinetics, fines removal p. 18-43).
+- **Apply**: yield with hydrate conversion and optional evaporation; screen-analysis-to-kinetics workflow; distribution prediction from a known G.
+- **Program**: `crystal_yield.py` and `msmpr.py`, each docstring carrying the Perry page anchor; 7 tests passing, reproducing Perry Examples 1 (MgSO4.7H2O: ~2752 lb crystals) and 3 (urea MSMPR: G = 0.0324 mm/h, B0 ~ 12.6e6, L_D = 0.40 mm, M_T 455 g/L) end to end.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: crystal_yield.py, msmpr.py
+- `tests/test_perry_xtal.py`: 7 tests, run with `python3 tests/test_perry_xtal.py`
+- `examples/2026-12-25-urea-msmpr-kinetics.md`: validated worked example (Perry Example 3: urea crystallizer)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Solubility data, densities and kinetic equations are inputs from Perry tables (Table 18-6), literature or measurement; never invented.
+- Fractional crystallization, habit-modifier selection (Table 18-4), fines-removal design and crystallizer equipment are explained and routed but not computed.
+
+## Rules
+
+- Every number carries its Perry citation; hydrate conversions via MW ratios before any balance; ln n slope negative; M_T consistency stated.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-evaporators](perry-evaporators.qmd) - evaporative crystallizers (vessel sizing basis, p. 18-44)
+- [perry-drying](perry-drying.qmd) - drying of crystal products; habit, caking
+- Future siblings: perry-crystallizer-equipment, perry-melt-crystallization (Sec. 22)

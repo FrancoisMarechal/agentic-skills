@@ -36,6 +36,7 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 | Design, rate or analyze liquid-liquid extraction (distribution coefficients, Bancroft coordinates, Hand correlations, single-stage, crosscurrent and countercurrent Kremser stage calculations, extraction factor, solvent-to-feed ratio), or teach liquid-liquid extraction | perry-liquid-extraction |
 | Characterize adsorption equilibria or design fixed-bed adsorbers (Langmuir, Freundlich, Toth, Sips, BET isotherms, Polanyi and Dubinin pore-filling, partition ratio, stoichiometric breakthrough capacity, LDF kinetics, bed transfer units), or teach adsorption and ion exchange | perry-adsorption |
 | Design, rate or analyze evaporator systems (single or multiple effect, steam economy, effect-count economics, boiling-point rise, flash evaporators, barometric condensers), or teach evaporation and concentration | perry-evaporators |
+| Compute crystallization yields (free-water method, hydrates, evaporative cooling) or analyze MSMPR crystallizer kinetics (population densities, growth and nucleation rates, dominant size, size distributions), or teach crystallization from solution | perry-crystallization |
 | Write, draft or price a commercial offer for PinchSmall services (training, coaching, MAS diploma, report validation, project realisation) | pinchsmall-offer-writer |
 
 ## Related skills
@@ -51,6 +52,7 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 - [perry-liquid-extraction](../perry-liquid-extraction/SKILL.md) — liquid-liquid extraction stage calculations (Perry Sec. 15): distribution ratios, Bancroft coordinates, Kremser shortcuts, validated on Perry Examples 2 and 3
 - [perry-adsorption](../perry-adsorption/SKILL.md) — adsorption equilibria and fixed-bed design (Perry Sec. 16): isotherm catalog, Polanyi theory, breakthrough capacity, LDF kinetics
 - [perry-evaporators](../perry-evaporators/SKILL.md) — evaporation and concentration (Perry Sec. 11 evaporator subsection): single and multiple effect, steam economy, flash evaporators, forward-feed solver
+- [perry-crystallization](../perry-crystallization/SKILL.md) — crystallization from solution (Perry Sec. 18): free-water yields, MSMPR population balance, growth/nucleation kinetics, validated on Perry Examples 1 and 3
 - [org-coding](../org-coding/SKILL.md)
 - [pinchsmall-offer-writer](../pinchsmall-offer-writer/SKILL.md) — commercial offer writing for PinchSmall services (PDF, EPFL technical report style)
 - [master-energy-climate](../master-energy-climate/SKILL.md) — neighbour subject (ETs, decarbonisation options)
