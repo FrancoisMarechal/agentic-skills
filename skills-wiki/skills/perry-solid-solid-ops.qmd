@@ -1,0 +1,60 @@
+---
+title: "perry-solid-solid-ops"
+---
+
+# perry-solid-solid-ops
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on all seven printed Perry examples; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-solid-solid-ops) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Estimate minimum sample weights for solids and slurries (Gy fundamental sampling theory with mineral-factor scaling, the Gayle screen-size binomial model, surface-moisture sampling), calculate mechanical sampler cutter increments (linear traversing, rotary slurry, cross-belt), evaluate solids-mixing uniformity (Lacey random-mixture variances, F-test, multicomponent extension), and compute screen efficiency (Tyler undersize/oversize, Taggart) with mass-balance validation. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 19 (7th ed., 1999: sampling by Harrison Cooper, pp. 19-4 to 19-10; mixing statistics pp. 19-10 to 19-12; screening performance p. 19-23)**, executed with an AGIR workflow and Python modules **validated against all seven printed Perry examples of the sampling subsection**.
+
+## Domain language
+
+- **Gy equation** (p. 19-5): V = [1/W1 - 1/Wr][(1-F)/F ((1-F)Am + F Ag)] f g b d^3 - minimum sample weight for composition testing; the mineral factor scales with the cube of top size.
+- **W1 V1 = W2 V2** (p. 19-5): error vs sample size; doubling weight cuts the s.e. by sqrt(2) only.
+- **Gayle model** (p. 19-5): W = G(100-G) w/V for screen-size testing (binomial).
+- **Moisture sampling** (p. 19-6): V = [(1-F)/F] K d^3 / W2 with K about 5 lb/ft3 for mineral concentrates.
+- **Cutter increments** (p. 19-9): S = B D/V (linear), S = D B/(360 R) (rotary), S = B D 1.16/J (cross-belt, csc(30 deg) path correction).
+- **Lacey random mixture** (Eqs. 19-1 to 19-4, p. 19-11): sigma^2 = p(1-p)/n; F-test on S^2/sigma^2; multicomponent variance with mean particle mass.
+- **Screen efficiency** (p. 19-23): E = R d/b (undersize product, Eq. 19-5), E = O c/a (oversize product, Eq. 19-6), Taggart formula; screen splits validated by the undersize balance b = R d + (1-R) u.
+
+## Execution contract (AGIR)
+
+1. **Analyse**: lot size, top size, component densities, allowed standard errors, flow rates and sampler geometry (all experimental/specified).
+2. **Generate**: minimum sample weights, increment weights, mixing variances and F-ratios, screen efficiencies via `sampling.py` / `mixing_screening.py`.
+3. **Interpret**: sampling effort vs accuracy, cutter design criteria (10 mm minimum opening, 3x top size at 18 in/s optimum), two-level micro/macro homogeneity strategy.
+4. **Report**: sample weights, increments, efficiencies with Perry citations per number.
+
+## Functions
+
+- **Explain**: heterogeneity of solids vs liquids, Gy factors, through-stream extraction principle, Lacey statistics, efficiency-definition ambiguity.
+- **Apply**: all seven Perry example calculations reproduced (Example 1 bentonite 1000 t; Examples 5-7 increments 1.38 lb / 0.055 gal / 1.93 kg).
+- **Program**: `sampling.py` + `mixing_screening.py`; tests anchor every printed number and document two handbook rounding inconsistencies (Example 1 prints 110 kg, its equation evaluates to 119 kg; Example 6 prints 0.055 gal vs 0.0556).
+- **Teach**: 15-question Socratic bank (`teaching/questions.md`).
+
+## Support files
+
+- `scripts/`: sampling.py, mixing_screening.py
+- `tests/test_solid_solid_ops.py`: run with `python3 tests/test_solid_solid_ops.py`
+- `examples/2026-12-26-bentonite-sampling.md`: validated worked example (Perry Example 1 with the d^3 scaling argument)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Gravity concentration, jigging, tabling, spiral, dense-media, magnetic/electrostatic separation and flotation are qualitative/equipment-oriented in the 7th edition and are routed, not computed.
+- Handbook rounding inconsistencies are preserved and flagged, never silently corrected.
+
+## Rules
+
+- Every number carries its Perry citation; variances are squared standard errors; sampling inputs are measured, never invented.
+

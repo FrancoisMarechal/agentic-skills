@@ -1,0 +1,60 @@
+---
+title: "perry-size-reduction"
+---
+
+# perry-size-reduction
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (cross-validated models; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-size-reduction) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Characterize particle-size distributions (log-normal, Gates-Gaudin-Schuhmann, Rosin-Rammler, Gaudin-Meloy with least-squares fitting), estimate size-reduction energy (Walker general law, Kick, Rittinger, Bond work index with dry/open-circuit/fine-product corrections and the Eq. 20-14 crusher estimate, backed by the digitized Table 20-4 work indices), and simulate milling circuits (batch grinding population balance by the Euler/matrix method and Reid's analytical solution, classifier selectivity, closed-circuit recycle ratio). All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 20 (7th ed., 1999, ed. Richard H. Snow, pp. 20-5 to 20-21)**, executed with an AGIR workflow and Python modules **cross-validated against each other and round-trip tested on Perry Table 20-1 data**.
+
+## Domain language
+
+- **Distribution laws** (Eqs. 20-1 to 20-4, p. 20-5): Y = erf(ln(X/X')/sigma) (log-normal), Y = (X/k)^m (GGS), Y = 1 - exp(-(X/X')^n) (Rosin-Rammler), Gaudin-Meloy; Perry's double-log caution.
+- **Walker law** (Eq. 20-10, p. 20-13): dE = -C dX/X^n unifying Kick (n=1), Bond (n=1.5), Rittinger (n=2).
+- **Bond** (Eq. 20-13): E = 10 Ei(1/sqrt(X_P) - 1/sqrt(X_F)), sizes in micrometers; corrections 1.34 (dry), 1.34 (open circuit), (10.3 + X_P)/(1.145 X_P) below 70 um.
+- **Work index** (Table 20-4, p. 20-14): Allis-Chalmers averages over 2088 tests, digitized; unknown materials raise an error, never a guess.
+- **Population balance** (Eqs. 20-21 to 20-29, pp. 20-18): rate function S_u, breakage function dB_{k,u} (columns sum to 1), Euler/matrix w_L = (I + S'B - S')w_F and Reid's analytical solution with corrected rates Sbar_u = S_u(1 - dB_{u,u}).
+- **Classifier selectivity** (Eq. 20-19) and **recycle ratio** (Eq. 20-20): grade curves and the size-independent R as a survey validation tool.
+
+## Execution contract (AGIR)
+
+1. **Analyse**: size-analysis data, feed/product 80% passing sizes, work index (measured or Table 20-4), rate and breakage functions (fitted from grinding tests).
+2. **Generate**: distribution fits, Bond energies with corrections, batch grind predictions (both solutions), circuit recycle checks.
+3. **Interpret**: which energy law region the duty sits in, correction-chain cost implications, circulating-load behavior.
+4. **Report**: distributions, energies, size distributions vs time with Perry citations per number.
+
+## Functions
+
+- **Explain**: why straight-line distribution laws, what the Walker law assumes, why Perry calls the energy laws historical yet uses Bond for sizing, what S and B mean physically.
+- **Apply**: fitted models round-trip tested on Perry Table 20-1 (max residual a few points, consistent with Perry's own caution); Bond energy chain; Euler-vs-Reid cross-validation within 3% with exact mass conservation.
+- **Program**: `distributions.py`, `energy.py`, `mill_simulation.py`; documented OCR ambiguities (Bond constant prints "100", standard is 10; Eq. 20-27 index garbling resolved by consistency with Eq. 20-24 and verified by cross-validation).
+- **Teach**: 13-question Socratic bank (`teaching/questions.md`).
+
+## Support files
+
+- `scripts/`: distributions.py, energy.py, mill_simulation.py
+- `tests/test_size_reduction.py`: run with `python3 tests/test_size_reduction.py`
+- `examples/2026-12-26-limestone-grinding.md`: validated worked example (limestone Bond duty, corrections, batch simulation)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- No printed numeric example exists for the batch grinding equations; validation is by Euler-vs-Reid cross-validation and mass conservation only.
+- The size-enlargement half of Sec. 20 (agglomeration, granulation kinetics, Stokes numbers 20-47/48, compaction, tableting) is not implemented; it is chart-heavy and equipment-oriented.
+- Mill-scale-up (energy-based) and grinding-circuit control are routed, not computed.
+
+## Rules
+
+- Every number carries its Perry citation; work indices for unknown materials raise an error; the breakage matrix must be normalized (mass conservation enforced).
+

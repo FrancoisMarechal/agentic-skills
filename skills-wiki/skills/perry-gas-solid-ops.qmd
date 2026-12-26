@@ -1,0 +1,61 @@
+---
+title: "perry-gas-solid-ops"
+---
+
+# perry-gas-solid-ops
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's Example 1; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-gas-solid-ops) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design or analyze fluidized-bed systems and gas-solid separations: minimum fluidizing velocity, particulate fluidization, entrainment, gas distributor pressure drop, cyclone dip-leg seal height, gravity settling chambers, and cyclone cut diameter with the five-loss pressure drop. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 17 (7th ed., 1999: Fluidized-Bed Systems by Mel Pell, pp. 17-2 to 17-18; Gas-Solid Separations by James B. Dunson, pp. 17-19 to 17-55)**, executed with an AGIR workflow and literate-programming Python modules **validated on Perry's seal-leg Example 1 (pp. 17-12/13)**.
+
+## Domain language
+
+- **U_mf, Wen-Yu** (p. 17-4): Re_mf = (1135.7 + 0.0408 Ar)^0.5 - 33.7 - the minimum fluidizing velocity; harmonic (surface-volume) mean size d_p = 1/Sigma(x_i/d_pi) is the preferred averaging (p. 17-2).
+- **Geldart groups** (Fig. 17-1, p. 17-2): A (particulate range U_mf to U_mb), B/D (bubbling), C (cohesive) - chart not digitized, classes used qualitatively.
+- **Richardson-Zaki** (p. 17-4): U/U_t = eps^n for particulate fluidization of group A powders.
+- **Entrainment** (p. 17-6): E(i) = K*(i) x(i) with K* ~ 23.7 exp(-5.4 U_t/U) (Geldart); TDH from Fig. 17-8 (chart).
+- **Gas distributor** (p. 17-6): dP = u^2 rho_f/(0.64 x 2 g); design dP about half the bed weight; hole velocity < 70 m/s.
+- **Seal leg** (Example 1, pp. 17-12/13): P_total = bed submergence head + cyclone dP + 0.7 kPa outlet deficit; H = P_total/(rho_leg g).
+- **Cyclones** (pp. 17-27 to 17-29): D_ph = sqrt(9 mu B_c/(pi N_s v_max (rho_p - rho_g))); five-loss pressure drop (inlet contraction, particle acceleration, barrel friction, flow reversal, exit contraction); N_s and grade efficiency from Figs. 17-38/17-39 (charts).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: powder properties (harmonic mean size, densities, viscosity), regime question, dust loading and particle-size analysis (experimental, never invented).
+2. **Generate**: U_mf, bed expansion, entrainment, distributor dP, seal-leg height, settling chamber and cyclone sizing via `fluidization.py` / `cyclones.py`.
+3. **Interpret**: regime placement (bubbling/turbulent velocity bands of Fig. 17-6), entrainment controls, pressure-drop budget, cut-size adequacy.
+4. **Report**: velocities, heights, pressure drops with Perry citations per number.
+
+## Functions
+
+- **Explain**: fluidization regimes and phase diagrams (Figs. 17-2 to 17-5), Geldart classification, dust-collection mechanisms (Table 17-2).
+- **Apply**: Wen-Yu U_mf, Richardson-Zaki, distributor dP, seal leg (Perry Example 1), settling chamber (Eqs. 17-1/17-2), cyclone cut and five-loss dP.
+- **Program**: `fluidization.py` + `cyclones.py`; tests reproduce Perry Example 1 (11.8 kPa, 1.9 m, 3.4 m, 4.6 m allowance) and verify the Wen-Yu laminar asymptote, K-table interpolation (Table 17-3) and the individual printed loss formulas.
+- **Teach**: 15-question Socratic bank (`teaching/questions.md`).
+
+## Support files
+
+- `scripts/`: fluidization.py, cyclones.py
+- `tests/test_gas_solid_ops.py`: run with `python3 tests/test_gas_solid_ops.py`
+- `examples/2026-12-26-fluidized-bed-seal-leg.md`: validated worked example (U_mf, distributor, seal leg)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Figures 17-1 (Geldart), 17-8 (TDH), 17-38 (N_s), 17-39 (grade efficiency), 17-40/41 (loading effect), 17-42 (observed dP vs loading) are charts, not digitized: no numbers are invented for them; N_s and grade curves are inputs.
+- The printed Ar definition and K* prefactor carry OCR/typographical corruptions; the accepted physical forms are documented in the docstrings.
+- Scrubbers, fabric filters, electrical precipitators and the loading corrections (Figs. 17-40 to 17-42) are routed, not computed.
+
+## Rules
+
+- Every number carries its Perry citation; chart-read inputs are labeled as such; observed cyclone dP can be ~2.5x the calculated value when solids are absent (p. 17-29) and is reported with that warning.
+

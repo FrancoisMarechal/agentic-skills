@@ -43,6 +43,10 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 | Size a gravity thickener or clarifier from settling tests (Coe-Clevenger unit areas, Talmage-Fitch analysis, design maximum, tank area and diameter, overflow checks), or teach sedimentation and thickening | perry-sedimentation |
 | Design, rate or analyze cake filtration (constant-pressure test analysis, specific cake resistance alpha and medium resistance r, compressible cakes, rotary vacuum filter formation and wash cycle calculations, filtrate flux), or teach liquid-solid filtration | perry-filtration |
 | Design, rate or analyze centrifugal separation (G-levels, Stokes settling in centrifugal fields, Ekman layers, transient batch centrifugation theory, cake yield stress from spin-tube tests), or teach centrifugation | perry-centrifuges |
+| Design, rate or analyze fluidized-bed systems or gas-solid separations (minimum fluidizing velocity, particulate fluidization, entrainment, gas distributor pressure drop, cyclone dip-leg seal height, gravity settling chambers, cyclone cut diameter and pressure drop), or teach fluidization and dust collection | perry-gas-solid-ops |
+| Estimate minimum sample weights for solids or slurries (Gy sampling theory, Gayle screen-size model, moisture sampling), calculate sampler cutter increments, evaluate solids-mixing uniformity, or compute screen efficiency, or teach sampling, mixing and screening | perry-solid-solid-ops |
+| Characterize particle-size distributions, estimate size-reduction energy (Kick, Rittinger, Bond work index with corrections), or simulate batch and closed-circuit milling (population balance, classifier selectivity, recycle ratio), or teach comminution | perry-size-reduction |
+| Select or size bulk-solids handling equipment (screw conveyors, belt lump-size limits, pneumatic conveying air velocity, Jenike bin and hopper flow criteria, multiwall bag sizing), or teach bulk-solids handling and packaging | perry-bulk-solids-handling |
 | Write, draft or price a commercial offer for PinchSmall services (training, coaching, MAS diploma, report validation, project realisation) | pinchsmall-offer-writer |
 
 ## Related skills
@@ -65,6 +69,10 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 - [perry-sedimentation](../perry-sedimentation/SKILL.md) — thickeners and clarifiers (Perry Sec. 18): Coe-Clevenger and Talmage-Fitch unit areas, design maximization, tank sizing
 - [perry-filtration](../perry-filtration/SKILL.md) — cake filtration (Perry Sec. 18): rate equation 18-51, constant-pressure test analysis, rotary vacuum filter cycle design, compressible cakes
 - [perry-centrifuges](../perry-centrifuges/SKILL.md) — centrifugation (Perry Sec. 18): G-levels, Stokes settling in centrifugal fields, transient sedimentation theory, validated on Perry's CaCO3 example
+- [perry-gas-solid-ops](../perry-gas-solid-ops/SKILL.md) — fluidization and gas-solid separations (Perry Sec. 17): Wen-Yu U_mf, Richardson-Zaki expansion, distributor dP, cyclone seal legs, settling chambers, cyclone cut and five-loss dP, validated on Perry Example 1
+- [perry-solid-solid-ops](../perry-solid-solid-ops/SKILL.md) — sampling, mixing statistics and screening (Perry Sec. 19): Gy minimum sample weight, cutter increments, Lacey variance, Tyler/Taggart screen efficiencies, validated on all seven printed Perry examples
+- [perry-size-reduction](../perry-size-reduction/SKILL.md) — comminution (Perry Sec. 20): size-distribution laws, Kick/Rittinger/Bond energy with work-index table, batch grinding population balance (Euler vs Reid cross-validated), classifier selectivity, recycle ratio
+- [perry-bulk-solids-handling](../perry-bulk-solids-handling/SKILL.md) — conveying, storage and packaging of solids (Perry Sec. 21): screw conveyor tables 21-5/21-6, pneumatic air velocities, Jenike flow criteria, pasted-valve bag sizing, validated on Perry Example 1
 - [org-coding](../org-coding/SKILL.md)
 - [pinchsmall-offer-writer](../pinchsmall-offer-writer/SKILL.md) — commercial offer writing for PinchSmall services (PDF, EPFL technical report style)
 - [master-energy-climate](../master-energy-climate/SKILL.md) — neighbour subject (ETs, decarbonisation options)

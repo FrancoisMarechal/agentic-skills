@@ -541,6 +541,63 @@
       ]
     },
     {
+      "name": "perry-gas-solid-ops",
+      "description": "Load when the user wants to design or analyze fluidized-bed systems (Wen-Yu minimum fluidizing velocity, Geldart classification context, Richardson-Zaki particulate fluidization, entrainment estimation, gas distributor pressure drop, cyclone dip-leg seal height) or gas-solid separations (gravity settling chambers, cyclone cut diameter and five-loss pressure drop), or when teaching or studying gas-solid operations and dust collection. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 17 with an AGIR workflow, Python modules validated on Perry's seal-leg Example 1, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-gas-solid-ops/SKILL.md",
+      "files": [
+        "skills/perry-gas-solid-ops/SKILL.md",
+        "skills/perry-gas-solid-ops/examples/2026-12-26-fluidized-bed-seal-leg.md",
+        "skills/perry-gas-solid-ops/scripts/cyclones.py",
+        "skills/perry-gas-solid-ops/scripts/fluidization.py",
+        "skills/perry-gas-solid-ops/teaching/questions.md",
+        "skills/perry-gas-solid-ops/tests/test_gas_solid_ops.py"
+      ]
+    },
+    {
+      "name": "perry-solid-solid-ops",
+      "description": "Load when the user wants to estimate minimum sample weights for solids or slurries (Gy fundamental sampling theory, Gayle screen-size model, moisture sampling), calculate mechanical sampler cutter increments (linear traversing, rotary, cross-belt), evaluate solids-mixing uniformity (random-mixture variance, F-test homogeneity), or compute screen efficiency (Tyler undersize/oversize, Taggart), or when teaching or studying sampling, mixing and screening. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 19 with an AGIR workflow, Python modules validated on all seven printed Perry examples, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-solid-solid-ops/SKILL.md",
+      "files": [
+        "skills/perry-solid-solid-ops/SKILL.md",
+        "skills/perry-solid-solid-ops/examples/2026-12-26-bentonite-sampling.md",
+        "skills/perry-solid-solid-ops/scripts/mixing_screening.py",
+        "skills/perry-solid-solid-ops/scripts/sampling.py",
+        "skills/perry-solid-solid-ops/teaching/questions.md",
+        "skills/perry-solid-solid-ops/tests/test_solid_solid_ops.py"
+      ]
+    },
+    {
+      "name": "perry-size-reduction",
+      "description": "Load when the user wants to characterize particle-size distributions (log-normal, Gates-Gaudin-Schuhmann, Rosin-Rammler, Gaudin-Meloy, with least-squares fitting), estimate size-reduction energy (Kick, Rittinger, Bond work index with dry/open-circuit/fine-product corrections, crusher work index, Table 20-4 work indices), or simulate milling circuits (batch grinding population balance by Euler/matrix and Reid analytical solution, classifier selectivity, closed-circuit recycle ratio), or when teaching or studying comminution. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 20 with an AGIR workflow, cross-validated Python modules, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-size-reduction/SKILL.md",
+      "files": [
+        "skills/perry-size-reduction/SKILL.md",
+        "skills/perry-size-reduction/examples/2026-12-26-limestone-grinding.md",
+        "skills/perry-size-reduction/scripts/distributions.py",
+        "skills/perry-size-reduction/scripts/energy.py",
+        "skills/perry-size-reduction/scripts/mill_simulation.py",
+        "skills/perry-size-reduction/teaching/questions.md",
+        "skills/perry-size-reduction/tests/test_size_reduction.py"
+      ]
+    },
+    {
+      "name": "perry-bulk-solids-handling",
+      "description": "Load when the user wants to select or size bulk-solids handling equipment: screw-conveyor capacity and motor sizing (Perry Tables 21-5/21-6), belt-conveyor lump-size rules, pneumatic-conveying air velocities (Table 21-13), Jenike bin and hopper flow criteria (mass vs funnel flow, arch strength vs induced stress, conical outlet approximation), or multiwall paper-bag sizing (bag volume, correction factors, pasted-valve tube dimensions), or when teaching or studying bulk-solids handling and packaging. Methods and tables follow Perry's Chemical Engineers' Handbook Sec. 21 with an AGIR workflow, Python modules validated on the printed tables and Perry Example 1, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-bulk-solids-handling/SKILL.md",
+      "files": [
+        "skills/perry-bulk-solids-handling/SKILL.md",
+        "skills/perry-bulk-solids-handling/examples/2026-12-26-screw-conveyor-and-bag-sizing.md",
+        "skills/perry-bulk-solids-handling/scripts/bins_packaging.py",
+        "skills/perry-bulk-solids-handling/scripts/conveyors.py",
+        "skills/perry-bulk-solids-handling/teaching/questions.md",
+        "skills/perry-bulk-solids-handling/tests/test_bulk_solids_handling.py"
+      ]
+    },
+    {
       "name": "\"skill-creator\"",
       "description": "\"Load this skill before creating, updating, or deleting Skills, or whenever you plan to modify your own Skill files under skills/. It explains Skill frontmatter, editable files, and validation proposals.\"",
       "contributors": "",

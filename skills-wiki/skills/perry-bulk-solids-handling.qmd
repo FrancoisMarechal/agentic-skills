@@ -1,0 +1,60 @@
+---
+title: "perry-bulk-solids-handling"
+---
+
+# perry-bulk-solids-handling
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on printed tables and Perry Example 1; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-bulk-solids-handling) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Select or size bulk-solids handling and packaging: screw-conveyor capacity and motor sizing (Perry Tables 21-5 and 21-6), belt-conveyor lump-size rules, pneumatic-conveying entry air velocities (Table 21-13), Jenike bin and hopper flow criteria (mass vs funnel flow, arch strength vs induced stress, the printed conical-outlet approximation), and multiwall pasted-valve bag sizing (bag volume, Table 21-24 correction factors, tube dimensions). All methods and tables follow **Perry's Chemical Engineers' Handbook, Sec. 21 (7th ed., 1999, Grantges J. Raymus, pp. 21-3 to 21-48)**, executed with an AGIR workflow and Python modules **validated on the printed table rows and Perry Example 1 (pp. 21-46 to 21-48)**.
+
+## Domain language
+
+- **Capacity definitions** (p. 21-3): instantaneous, hourly and shift rates - the vocabulary of vendor guarantees.
+- **Screw conveyor** (Tables 21-5/21-6, pp. 21-7/21-8): capacity at 1 rpm scales linearly to the economical maximum; three loading classes (45/30/15 percent of cross-section); motor hp tabulated vs length for a 50 lb/ft3 material.
+- **Belt lump-size rule** (p. 21-8): 4 in at 24-in belt width, +2 in per +6 in of width, +50 percent with 90 percent fines.
+- **Pneumatic conveying** (Table 21-13, p. 21-27): air velocity vs bulk density from 2900 fpm (10 lb/ft3) to 10500 fpm (120 lb/ft3); full design by the five nomographs (charts, not digitized).
+- **Jenike criteria** (pp. 21-27 to 21-30): mass flow vs funnel flow; flow occurs when the arch strength f is exceeded by the induced stress s (f < s); flow function FF from the shear tester vs hopper flow factor ff; printed conical approximation B = 22 f/alpha (units flagged).
+- **Bag sizing** (pp. 21-46 to 21-48): Vb = W x 1728/d (average of settled and aerated densities); Table 21-24 correction factors; pasted-valve relations L_c = L_f + (T_f + T_d)/2 + 1 and W_c = T_c/L_c with T_c read from Fig. 21-41 (chart).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: material conveyability class, bulk densities (as-conveyed), duty (rate, length, lift), shear-test data for bins, packaging pattern.
+2. **Generate**: conveyor capacities and motor sizes, lump-size checks, air velocities, flow criteria, bag dimensions via `conveyors.py` / `bins_packaging.py`.
+3. **Interpret**: capacity headroom vs peak loads, mass-flow vs funnel-flow trade-offs (Table 21-14), bag-vs-pallet fit.
+4. **Report**: sizes, powers, velocities, dimensions with Perry citations per number.
+
+## Functions
+
+- **Explain**: capacity definitions, conveyor selection factors (Tables 21-1 to 21-4), Jenike theory history (angle of repose replaced by flow factors).
+- **Apply**: screw capacity/motor interpolation, belt lump limits, air velocity interpolation, Jenike flow checks, full bag-sizing chain.
+- **Program**: `conveyors.py` + `bins_packaging.py`; tables digitized exactly (including the non-round implied maximum rpm of Table 21-5 and Perry Example 1 values 2470/1.07/2650/30/21.3 all reproduced).
+- **Teach**: 15-question Socratic bank (`teaching/questions.md`).
+
+## Support files
+
+- `scripts/`: conveyors.py, bins_packaging.py
+- `tests/test_bulk_solids_handling.py`: run with `python3 tests/test_bulk_solids_handling.py`
+- `examples/2026-12-26-screw-conveyor-and-bag-sizing.md`: validated worked example (25 t/h conveyor + Example 1 bag)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Belt-conveyor power, bucket elevators, vibrating/continuous-flow conveyors and the five pneumatic nomographs are manufacturer/chart data, not digitized; no formulas are invented for them.
+- Table 21-6 horsepowers are for a 50 lb/ft3 material of average conveyability; scaling outside that basis needs manufacturer data (Perry's own footnote).
+- The printed B = 22f/alpha approximation has inconsistent units and is reproduced as-is with a caution flag.
+
+## Rules
+
+- Every number carries its Perry citation; bulk densities are measured as-conveyed (never table defaults); flow properties come from shear tests, never invented.
+
