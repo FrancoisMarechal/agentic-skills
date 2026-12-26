@@ -1,0 +1,66 @@
+---
+title: "perry-filtration"
+---
+
+# perry-filtration
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (round-trip validated; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-filtration) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, rate or analyze cake filtration: constant-pressure or constant-rate filter analysis, specific cake resistance and medium resistance from test data, compressible-cake behavior, continuous rotary vacuum filter cycle calculations (cake formation and wash times), and filtrate flux from the Hagen-Poiseuille rate equation. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 18 filtration subsection (pp. 18-74 to 18-87)**, executed with an AGIR workflow and literate-programming Python modules validated by round-trip analysis.
+
+## Domain language
+
+- **Cake vs clarifying filtration**: solids stopped at the surface (cake grows) vs trapped in the medium (p. 18-74).
+- **Rate equation** (Eq. 18-51): (1/A) dV/dtheta = P/[mu(alpha w V/A + r)] - the Hagen-Poiseuille basis of all cake filtration.
+- **alpha**: specific cake resistance [m/kg]; **r**: medium + drainage resistance [1/m]; **w**: kg dry cake solids per m3 of filtrate.
+- **Constant-pressure analysis** (p. 18-87): theta/(V/A) vs V/A is straight with slope mu alpha w/(2P) and intercept mu r/P - the extraction construction, with the intercept-error caveat.
+- **Formation law** (Eq. 18-53): V_f/A = sqrt(2 P theta_f/(mu alpha w)) with negligible r - the square-root law of continuous filters.
+- **Wash relation** (Eq. 18-56): theta_w/theta_f = 2 V_w/V_f.
+- **Compressibility** (Eq. 18-74): alpha = alpha' P^s, s = 0 (rigid sand/diatomite) to 1 (highly compressible); industrial slurries 0.1-0.8 (p. 18-87).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: slurry basis (w, mu), driving force, cycle structure, test data (alpha/r are data, never invented).
+2. **Generate**: fluxes, formation volumes, wash times, alpha/r extraction, pressure corrections via `cake_filtration.py`.
+3. **Interpret**: medium-vs-cake dominance, compressibility, intercept reliability, Perry's test-first counsel.
+4. **Report**: alpha, r, formation/wash times, areas, cycle split with Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (classification p. 18-74, Eq. 18-51, continuous-filtration Eqs. 18-52..18-61, constant-pressure analysis and constant-rate forms Eqs. 18-71..18-73, compressibility Eq. 18-74, p. 18-87).
+- **Apply**: leaf-test analysis, rotary vacuum cycle sizing, pressure corrections, flux checks.
+- **Program**: `cake_filtration.py`; 5 tests passing - round-trip recovery of alpha and r from synthetic constant-pressure data through the p. 18-87 construction, Eq. (18-53) vs integration of Eq. (18-51), wash relation, clean-medium limit, compressibility fit recovery from three pressures.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: cake_filtration.py
+- `tests/test_perry_filtration.py`: 5 tests, run with `python3 tests/test_perry_filtration.py`
+- `examples/2026-12-25-rotary-vacuum-filter-cycle.md`: validated worked example (alpha = 1e11 m/kg, formation 0.145 m3/m2 and 2.9 kg/m2 cake, wash 0.8 of formation time)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- alpha, r and s are experimental inputs (Perry p. 18-74: tests are faster and more accurate than prediction); never invented.
+- Leaf/bomb test procedures, precoats, cloth blinding and equipment selection are routed, not computed.
+
+## Rules
+
+- Every number carries its Perry citation; medium-resistance dominance stated; s in [0,1] flagged; weak intercepts flagged per p. 18-87.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-sedimentation](perry-sedimentation.qmd) - upstream thickening reduces the filter load
+- [perry-leaching](perry-leaching.qmd) - cake washing in extraction flowsheets
+- Future siblings: perry-centrifuges, perry-filter-media

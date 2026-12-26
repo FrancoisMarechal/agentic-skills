@@ -1,0 +1,65 @@
+---
+title: "perry-sedimentation"
+---
+
+# perry-sedimentation
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (units/structure tested; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-sedimentation) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Size a gravity thickener or clarifier from settling tests: Coe and Clevenger unit areas, Kynch/Talmage-Fitch analysis, design unit area maximization, thickener area and diameter from solids throughput, overflow-rate checks for clarification, and high-rate (flocculated) and high-density thickener concepts. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 18 sedimentation subsection (pp. 18-60 to 18-66)**, executed with an AGIR workflow and literate-programming Python modules.
+
+## Domain language
+
+- **Thickening vs clarification**: concentrating solids vs polishing a liquid; unit-area vs overflow-rate criteria (pp. 18-59/18-64).
+- **Unit area** (Eq. 18-45): UA = (1/C_s - 1/C_u)/v_s - the area per unit solids rate at a tested concentration; the design takes the series maximum (the pinch), p. 18-62.
+- **Kynch/Talmage-Fitch** (Eq. 18-46): UA = t_u/(C_0 H_0) from a single cylinder test at the feed concentration; the critical-point construction is empirical and imprecise (p. 18-62).
+- **Compression bed**: deeper beds reduce the unit area (p. 18-62).
+- **High-rate thickeners**: capacity gains from flocculant effectiveness (threshold then limit), not geometry (p. 18-64).
+- **High-density/paste**: very viscous underflows for dry stacking and paste fill (p. 18-64).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: duty (thickening/clarification), feed rate and concentration, target underflow, settling-test data (experimental, never invented).
+2. **Generate**: unit areas (Coe-Clevenger across the series or Talmage-Fitch), design maximum, tank area/diameter, clarifier checks via `thickener.py`.
+3. **Interpret**: method choice per Perry p. 18-62 (floc type), pinch location, compression-bed effect, flocculant upside.
+4. **Report**: unit area, area, diameter and basis with Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (settling tests p. 18-60, Eqs. 18-45/18-46 and the critical-point caveat p. 18-62, Wilhelm-Naide and direct variants, thickener types and high-rate/high-density concepts p. 18-64, clarifiers pp. 18-65/18-66).
+- **Apply**: Coe-Clevenger series sizing with maximum selection, Talmage-Fitch sizing, area/diameter from throughput, overflow checks.
+- **Program**: `thickener.py`; 5 tests passing - Eq. (18-45)/(18-46) units checks, the design maximum over the series, UA -> 0 at the underflow concentration, area/diameter duty, clarifier adequacy.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: thickener.py
+- `tests/test_perry_thickener.py`: 5 tests, run with `python3 tests/test_perry_thickener.py`
+- `examples/2026-12-25-thickener-sizing.md`: validated worked example (UA = 25 m2/(t/day), 500 t/day -> 12,500 m2, flocculant recommendation)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Settling velocities and concentrations are experimental inputs (Perry p. 18-62: test-based design, imprecise critical-point constructions); never invented.
+- Feedwell/rake design and flocculant optimization are routed, not computed.
+
+## Rules
+
+- Every number carries its Perry citation; design = series maximum with the governing C_s stated; Talmage-Fitch flagged approximate.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-leaching](perry-leaching.qmd) - washers and thickeners in extraction flowsheets
+- [perry-crystallization](perry-crystallization.qmd) - slurry density and classification context
+- Future siblings: perry-filtration, perry-centrifuges

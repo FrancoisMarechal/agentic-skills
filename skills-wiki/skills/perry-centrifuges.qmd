@@ -1,0 +1,66 @@
+---
+title: "perry-centrifuges"
+---
+
+# perry-centrifuges
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's worked example; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-centrifuges) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, rate or analyze centrifugal separation: G-levels from bowl speed and diameter, Stokes settling velocity in centrifugal fields, Ekman layers and viscosity effects, cake yield stress from spin-tube rod tests, and transient batch centrifugation theory (slurry and cake interface trajectories, completion time of sedimentation). All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 18 centrifuge subsection (pp. 18-106 to 18-112, ed. W. Leung)**, executed with an AGIR workflow and literate-programming Python modules **validated on Perry's worked calcium carbonate example**.
+
+## Domain language
+
+- **G-level** (Eqs. 18-78/18-79): G/g = Omega^2 r/g = 0.000559 rpm^2 D[m]; machine bands 100g (baskets) to 15,000g (disks), p. 18-107.
+- **Stokes in a centrifugal field** (Eq. 18-100): V_t = Omega^2 r (drho) d^2/(18 mu) - speed and particle size dominate, both squared (p. 18-110).
+- **Ekman layer** (Eq. 18-81): delta = sqrt(nu/Omega) - thin viscous layers carrying the angular momentum transfer; Ek and Ro numbers scale viscosity vs inertia (Eqs. 18-82/18-83).
+- **Transient theory** (pp. 18-111/18-112): three layers; the slurry layer DILUTES in place (unlike 1-g settling); liquid-slurry interface Eq. (18-102), cake-slurry interface Eq. (18-105), completion Eqs. (18-106)/(18-107).
+- **G-seconds**: the G x time invariant used to compare spin-tube tests and machines (Fig. 18-141).
+- **Cake yield stress** (Eq. 18-101): from rod penetration in the spin tube - a handleability metric.
+
+## Execution contract (AGIR)
+
+1. **Analyse**: machine class and G-band, slurry properties, test data (V_gs and concentrations are experimental, never invented).
+2. **Generate**: G-levels, velocities, interface trajectories, completion time via `centrifugation.py`.
+3. **Interpret**: settling sensitivities (squared speed/size levers), rotor stress ceilings, transient fit within the cycle.
+4. **Report**: G-levels, velocities, interface positions, completion time with Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (acceleration pp. 18-106/18-107, Coriolis and Ekman pp. 18-107, stress and critical speeds pp. 18-108..18-110, Stokes Eq. 18-100 and levers p. 18-110, spin-tube tests and yield stress Eq. 18-101, transient theory and the worked example pp. 18-111/18-112).
+- **Apply**: G-levels both forms, Stokes velocity, batch transient trajectories, completion concentration and time, cake yield stress.
+- **Program**: `centrifugation.py`; 7 tests passing - the Ekman anchor (0.056 vs printed 0.05 mm), G-machine bands, and Perry's CaCO3 example end to end (all four printed table rows, the three-layer solids balance closing to 1%, phi_s* = 0.04, t* = 7.65 s vs printed 7.6 s, meeting radius 91 mm).
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: centrifugation.py
+- `tests/test_perry_centrifuges.py`: 7 tests, run with `python3 tests/test_perry_centrifuges.py`
+- `examples/2026-12-26-calcium-carbonate-transient.md`: validated worked example (Perry's CaCO3 transient)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- V_gs, densities and concentrations are experimental inputs; never invented.
+- The exponent of the slurry-dilution relation Eq. (18-103) is OCR-ambiguous in the handbook scan; phi_s(t) is taken from flux-model data or measured points, while the interface and completion equations are exact and validated.
+- The sigma concept for continuous machines, disk/decanter design and filtering-centrifuge cycles are routed, not computed.
+
+## Rules
+
+- Every number carries its Perry citation; G/g stated with every velocity; interfaces ordered r_L < r_s < r_c < r_b; solids balance across layers checked.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-sedimentation](perry-sedimentation.qmd) - 1-g counterpart; thickener sizing
+- [perry-filtration](perry-filtration.qmd) - filtering centrifuges share the cake basis
+- [perry-agitation](perry-agitation.qmd) - upstream flocculation and resuspension

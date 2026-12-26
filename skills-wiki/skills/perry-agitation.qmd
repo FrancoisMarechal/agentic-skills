@@ -1,0 +1,64 @@
+---
+title: "perry-agitation"
+---
+
+# perry-agitation
+
+| | |
+|---|---|
+| Tier | 3 (leaf) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (anchored on Perry's stated laws; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-agitation) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+Design, size or scale up an agitated vessel: impeller Reynolds number, impeller power from power-number correlations (Rushton curves, baffled and unbaffled tanks), laminar versus turbulent power, baffle sizing, non-newtonian shear-rate estimation for viscosity lookup, and geometric scale-up rules. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 18 agitation subsection (pp. 18-5 to 18-16, ed. J. Y. Oldshue)**, executed with an AGIR workflow and literate-programming Python modules.
+
+## Domain language
+
+- **Impeller Reynolds number** (Eq. 18-1): N_Re = D_a^2 N rho/mu; laminar below 10, turbulent above ~10^4 (p. 18-10).
+- **Power number** N_p = P/(rho N^3 D_a^5): the Fig. 18-17 ordinate; plateaus per impeller curve in the turbulent regime.
+- **Laminar law** N_p = 1/N_Re, i.e. P = mu N^2 D_a^3 - density-independent power (p. 18-12).
+- **Baffles**: four strips of D_T/10..D_T/12; needed above N_Re ~ 2000; unbaffled turbine power ~ one-fifth of baffled in turbulence (p. 18-10/18-12).
+- **Shear rate** for non-newtonian viscosity lookup: gamma = 10 N (pseudoplastic/Bingham) or 13 N (D_a/D_T)^0.5 (dilatant), Eqs. (18-6)/(18-7), p. 18-12.
+- **Scale-up rules**: constant P/V -> N ~ D^(-2/3); constant tip speed -> N ~ D^(-1) (Perry scale-up guidance, p. 18-6).
+
+## Execution contract (AGIR)
+
+1. **Analyse**: vessel and impeller geometry, liquid properties (or rheology), process objective setting the impeller family.
+2. **Generate**: regime, power, shear-rate viscosity, scale-up speed via `impeller.py`.
+3. **Interpret**: regime and baffling checks, motor frame, impeller-family trade-offs (Perry p. 18-12), transition-regime chart needs.
+4. **Report**: N_Re, N_p, power, tip speed, baffle spec with Perry citations per number.
+
+## Functions
+
+- **Explain**: theory with Perry anchors (Eq. 18-1, flow patterns and baffling pp. 18-10..18-12, Fig. 18-17 curves and the laminar law, shear rates Eqs. 18-6/18-7, scale-up p. 18-6).
+- **Apply**: power sizing in either regime, non-newtonian iteration, scale-up at constant P/V or tip speed, shear-vs-power trade in laminar flow.
+- **Program**: `impeller.py`; 5 tests passing - Eq. (18-1) definition, exact laminar law, Perry's one-fifth baffled/unbaffled anchor, shear-rate equations, both scale-up rules with a constant-P/V power check.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`) with expected answers and common mistakes.
+
+## Support files
+
+- `scripts/`: impeller.py
+- `tests/test_perry_agitation.py`: 5 tests, run with `python3 tests/test_perry_agitation.py`
+- `examples/2026-12-25-turbine-power-and-scaleup.md`: validated worked example (N_Re = 5e5, P = 1.4 kW baffled / 0.3 kW unbaffled, scale-up at constant P/V)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- The Fig. 18-17 power curves are not digitized: turbulent power uses the literature plateau N_p of the five named curves (flagged +/-10-20%); transition-regime N_p must be read from the chart by the user.
+
+## Rules
+
+- Every number carries its Perry citation; regime and baffling stated with every power; shear rate computed before any non-newtonian viscosity is used.
+
+## Related skills
+
+- [master-process-engineering](master-process-engineering.qmd) - topic master routing to this skill
+- [perry-reactors](perry-reactors.qmd) - agitated vessels as CSTRs
+- [perry-fluid-transport](perry-fluid-transport.qmd) - motor and power context
+- Future siblings: perry-gas-liquid-dispersion, perry-slurry-suspension

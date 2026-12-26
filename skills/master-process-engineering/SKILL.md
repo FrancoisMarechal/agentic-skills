@@ -39,6 +39,10 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 | Compute crystallization yields (free-water method, hydrates, evaporative cooling) or analyze MSMPR crystallizer kinetics (population densities, growth and nucleation rates, dominant size, size distributions), or teach crystallization from solution | perry-crystallization |
 | Design, rate or analyze membrane separations (RO, NF, UF, MF, gas membranes): solution-diffusion flux, rejection and separation factor, concentration polarization, Leveque mass transfer, gel-limited flux, osmotic pressure, or teach membrane separations | perry-membranes |
 | Design, rate or analyze leaching or solid-liquid extraction (countercurrent washing batteries, underflow/overflow balances, ideal stage counts, Eq. 18-42, solvent ratios, solute recovery from solids), or teach leaching and washing | perry-leaching |
+| Size or scale up an agitated vessel (impeller Reynolds number, power from power-number correlations, baffled/unbaffled power, non-newtonian shear rates, scale-up at constant power per volume or tip speed), or teach agitation of suspensions | perry-agitation |
+| Size a gravity thickener or clarifier from settling tests (Coe-Clevenger unit areas, Talmage-Fitch analysis, design maximum, tank area and diameter, overflow checks), or teach sedimentation and thickening | perry-sedimentation |
+| Design, rate or analyze cake filtration (constant-pressure test analysis, specific cake resistance alpha and medium resistance r, compressible cakes, rotary vacuum filter formation and wash cycle calculations, filtrate flux), or teach liquid-solid filtration | perry-filtration |
+| Design, rate or analyze centrifugal separation (G-levels, Stokes settling in centrifugal fields, Ekman layers, transient batch centrifugation theory, cake yield stress from spin-tube tests), or teach centrifugation | perry-centrifuges |
 | Write, draft or price a commercial offer for PinchSmall services (training, coaching, MAS diploma, report validation, project realisation) | pinchsmall-offer-writer |
 
 ## Related skills
@@ -57,6 +61,10 @@ Tier 2 of the skill platform, shared with colleagues (workspace skill). It carri
 - [perry-crystallization](../perry-crystallization/SKILL.md) — crystallization from solution (Perry Sec. 18): free-water yields, MSMPR population balance, growth/nucleation kinetics, validated on Perry Examples 1 and 3
 - [perry-membranes](../perry-membranes/SKILL.md) — membrane separations (Perry Sec. 22): solution-diffusion transport, rejection, concentration polarization, Leveque mass transfer, gel-limited flux
 - [perry-leaching](../perry-leaching/SKILL.md) — leaching and solid-liquid extraction (Perry Sec. 18): underflow/overflow balances, ideal stage counts, Eq. 18-42, cross-validated stage models
+- [perry-agitation](../perry-agitation/SKILL.md) — agitated vessels (Perry Sec. 18): impeller power and Reynolds number, laminar/turbulent regimes, non-newtonian shear rates, scale-up rules
+- [perry-sedimentation](../perry-sedimentation/SKILL.md) — thickeners and clarifiers (Perry Sec. 18): Coe-Clevenger and Talmage-Fitch unit areas, design maximization, tank sizing
+- [perry-filtration](../perry-filtration/SKILL.md) — cake filtration (Perry Sec. 18): rate equation 18-51, constant-pressure test analysis, rotary vacuum filter cycle design, compressible cakes
+- [perry-centrifuges](../perry-centrifuges/SKILL.md) — centrifugation (Perry Sec. 18): G-levels, Stokes settling in centrifugal fields, transient sedimentation theory, validated on Perry's CaCO3 example
 - [org-coding](../org-coding/SKILL.md)
 - [pinchsmall-offer-writer](../pinchsmall-offer-writer/SKILL.md) — commercial offer writing for PinchSmall services (PDF, EPFL technical report style)
 - [master-energy-climate](../master-energy-climate/SKILL.md) — neighbour subject (ETs, decarbonisation options)

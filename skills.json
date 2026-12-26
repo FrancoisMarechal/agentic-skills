@@ -5,6 +5,15 @@
   "license": "MIT",
   "skills": [
     {
+      "name": "skill-teacher",
+      "description": "Load this skill when a student wants to learn, exercise or validate a skill of the platform (Learn tab of skills-ui, or an explicit ask): it orchestrates the 5-stage Skill Acquisition Path (explain, learn, exercise, critique, validate) with PBL tutoring behaviors, graduated hints, concept-checks, teach-back and rubric validation, loading the teaching/ folder of the target skill.",
+      "contributors": "",
+      "path": "skills/skill-teacher/SKILL.md",
+      "files": [
+        "skills/skill-teacher/SKILL.md"
+      ]
+    },
+    {
       "name": "blog-communication",
       "description": "Load this skill when a technical report (Quarto) is ready and the user wants to disseminate it: blog post, social media plan, podcast script, with strategic communication options and rhetoric strategies for policy-related subjects.",
       "contributors": "",
@@ -477,6 +486,58 @@
         "skills/perry-leaching/scripts/stages.py",
         "skills/perry-leaching/teaching/questions.md",
         "skills/perry-leaching/tests/test_perry_leach.py"
+      ]
+    },
+    {
+      "name": "perry-agitation",
+      "description": "Load when the user wants to design, size or scale up an agitated vessel: impeller Reynolds number, impeller power from power-number correlations (Rushton curves, baffled and unbaffled tanks), laminar versus turbulent power, baffle sizing, non-newtonian shear-rate estimation for viscosity lookup, geometric scale-up rules (constant power per volume, constant tip speed), or when teaching or studying the agitation of low-viscosity particle suspensions and slurry blending. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 18 agitation subsection with an AGIR workflow, tested Python modules, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-agitation/SKILL.md",
+      "files": [
+        "skills/perry-agitation/SKILL.md",
+        "skills/perry-agitation/examples/2026-12-25-turbine-power-and-scaleup.md",
+        "skills/perry-agitation/scripts/impeller.py",
+        "skills/perry-agitation/teaching/questions.md",
+        "skills/perry-agitation/tests/test_perry_agitation.py"
+      ]
+    },
+    {
+      "name": "perry-sedimentation",
+      "description": "Load when the user wants to size a gravity thickener or clarifier from settling tests: Coe and Clevenger unit areas, Kynch/Talmage-Fitch analysis, design unit area maximization, thickener area and diameter from solids throughput, overflow-rate checks for clarification, high-rate (flocculated) and high-density thickener concepts, or when teaching or studying gravity sedimentation and thickening. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 18 sedimentation subsection with an AGIR workflow, tested Python modules, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-sedimentation/SKILL.md",
+      "files": [
+        "skills/perry-sedimentation/SKILL.md",
+        "skills/perry-sedimentation/examples/2026-12-25-thickener-sizing.md",
+        "skills/perry-sedimentation/scripts/thickener.py",
+        "skills/perry-sedimentation/teaching/questions.md",
+        "skills/perry-sedimentation/tests/test_perry_thickener.py"
+      ]
+    },
+    {
+      "name": "perry-filtration",
+      "description": "Load when the user wants to design, rate or analyze cake filtration: constant-pressure or constant-rate filter analysis, specific cake resistance and medium resistance from test data, compressible-cake behavior, continuous rotary vacuum filter cycle calculations (cake formation and wash times), filtrate flux from the Hagen-Poiseuille rate equation, or when teaching or studying liquid-solid filtration. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 18 filtration subsection with an AGIR workflow, tested Python modules validated by round-trip analysis, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-filtration/SKILL.md",
+      "files": [
+        "skills/perry-filtration/SKILL.md",
+        "skills/perry-filtration/examples/2026-12-25-rotary-vacuum-filter-cycle.md",
+        "skills/perry-filtration/scripts/cake_filtration.py",
+        "skills/perry-filtration/teaching/questions.md",
+        "skills/perry-filtration/tests/test_perry_filtration.py"
+      ]
+    },
+    {
+      "name": "perry-centrifuges",
+      "description": "Load when the user wants to design, rate or analyze centrifugal separation: G-levels from bowl speed and diameter, Stokes settling velocity in centrifugal fields, Ekman layers and viscosity effects, cake yield stress from spin-tube rod tests, transient batch centrifugation theory (slurry and cake interface trajectories, completion time of sedimentation), sedimenting versus filtering centrifuges, machine selection by G-level and duty, or when teaching or studying centrifugation. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 18 centrifuge subsection with an AGIR workflow, Python modules validated on Perry's worked example, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-centrifuges/SKILL.md",
+      "files": [
+        "skills/perry-centrifuges/SKILL.md",
+        "skills/perry-centrifuges/examples/2026-12-26-calcium-carbonate-transient.md",
+        "skills/perry-centrifuges/scripts/centrifugation.py",
+        "skills/perry-centrifuges/teaching/questions.md",
+        "skills/perry-centrifuges/tests/test_perry_centrifuges.py"
       ]
     },
     {
