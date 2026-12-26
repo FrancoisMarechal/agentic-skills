@@ -1,0 +1,60 @@
+---
+title: "perry-heat-mass-transfer"
+---
+
+# perry-heat-mass-transfer
+
+| | |
+|---|---|
+| Tier | 3 (leaf, GENERIC foundation layer) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's printed Examples 1 and 2; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-heat-mass-transfer) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+GENERIC skill: the transport fundamentals beneath the unit-operation skills. Conduction resistances in series and parallel, plane-wall heat generation, natural-convection coefficients from the Nusselt equation with the digitized Table 5-1, forced-convection film coefficients (Colburn j, Dittus-Boelter, Gnielinski, dimensional air/water/organic equations), annulus j factors, Fick's first law with equimolar and Stefan fluxes, and the Reynolds/Chilton-Colburn analogies. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 5 (7th ed., 1999, pp. 5-8 to 5-79)**, executed with an AGIR workflow and Python modules **validated on Perry's printed Examples 1 and 2**.
+
+## Domain language
+
+- **Film coefficient** (Eqs. 5-24 to 5-31, p. 5-12): Newton's law of cooling; its definition is arbitrary in the reference temperature - stated with every value.
+- **Colburn j factor** (Eqs. 5-37, 5-50c, pp. 5-13/16): j_H = N_St N_Pr^(2/3) = 0.023 Re^-0.2 in turbulent tubes; links heat transfer to friction.
+- **Natural convection** (Eq. 5-32 + Table 5-1, p. 5-13): N_Nu = a(Gr Pr)^m with the printed a/m pairs by configuration and Y-range.
+- **Transition/turbulent tube flow** (Eqs. 5-50, 5-51, pp. 5-16/17): Dittus-Boelter (Re > 10,000), Gnielinski (2300 < Re < 1e4) with the Filonenko friction factor.
+- **Annulus j factors** (Eqs. 5-61 to 5-63, p. 5-17/18): lambda_m is the SQUARED max-velocity position (m^2) - the printed equation is garbled, the Example 2 numbers fix the form.
+- **Film fluxes** (pp. 5-42/47): Fick's first law; equimolar counterdiffusion vs Stefan stagnant-film flux with the log-mean p_BM.
+- **Chilton-Colburn analogy** (Eqs. 5-306 to 5-308, p. 5-79): j_M = j_H <= f/2; converts heat-transfer data into mass-transfer estimates within its validity limits.
+
+## Execution contract (AGIR)
+
+1. **Analyse**: geometry, flow regime, physical properties at the correct reference temperature (film, bulk - Perry's rule stated per correlation).
+2. **Generate**: resistances, generation ratings, film coefficients, j factors, diffusional fluxes via `heat_transfer.py` / `mass_transfer.py`.
+3. **Interpret**: which correlation owns the regime; entrance and roughness effects; analogy-based transfer between heat and mass data.
+4. **Report**: coefficients and fluxes with Perry citations and validity ranges.
+
+## Functions
+
+- **Explain**: film concept, momentum-heat analogy, diffusivity vs coefficient distinction, analogy validity limits.
+- **Apply**: Example 1 (fuel element: q' = 2.53e9 J/(m3 s) printed, 2.565e9 exact, c2 = 724 C reproduced; the printed c1 exponent 10^9 is inconsistent with Perry's own arithmetic - flagged with the 10^5 authority) and Example 2 (annulus: lambda_m = 4.621e-4 m^2, Re2 = 3.74e4, f2 = 0.0055, j_H2 = 0.00275, f1 = 0.00754, j_H1 = 0.00377, inner wall ~40 percent higher - all reproduced).
+- **Program**: correlation validity ranges enforced with errors (Dittus-Boelter refuses Re < 10,000, Gnielinski its band, the tables their range).
+- **Teach**: 15-question Socratic bank (`teaching/questions.md`).
+
+## Support files
+
+- `scripts/`: heat_transfer.py, mass_transfer.py
+- `tests/test_heat_mass_transfer.py`: run with `python3 tests/test_heat_mass_transfer.py`
+- `examples/2026-12-26-fuel-element-and-annulus.md`: validated worked example
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Unsteady conduction charts (Figs. 5-2 to 5-5), the full radiation treatment (Examples 3-9), boiling/condensation charts, packed-tower H correlations (Fig. 5-30) and volumetric-coefficient data are chart-based and NOT digitized.
+- Physical properties are inputs; no property estimation is invented here (route to perry-physical-data or chemical-compound-properties).
+
+## Rules
+
+- Every number carries its Perry citation; each correlation states and enforces its printed validity range; the reference temperature for properties is stated.
+

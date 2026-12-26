@@ -1,0 +1,60 @@
+---
+title: "perry-thermodynamics"
+---
+
+# perry-thermodynamics
+
+| | |
+|---|---|
+| Tier | 3 (leaf, GENERIC foundation layer) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on Perry's printed Examples 1, 2 and 4; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-thermodynamics) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+GENERIC skill: thermodynamic property evaluation and equilibrium for every other Perry skill, not one unit operation. Compressibility factors and fugacity coefficients from the Pitzer generalized virial correlation, SRK and Peng-Robinson cubic equations of state, residual enthalpy and entropy, the phase rule, vapor/liquid equilibrium by the gamma/phi approach (Poynting factor, Margules activity coefficients, Gibbs/Duhem consistency), chemical-reaction equilibrium constants and extents, and ideal work, lost work and work analysis. All methods and equations follow **Perry's Chemical Engineers' Handbook, Sec. 4 (7th ed., 1999, Van Ness & Abbott, pp. 4-1 to 4-36)**, executed with an AGIR workflow and Python modules **validated on Perry's printed Examples 1, 2 and 4**.
+
+## Domain language
+
+- **Pitzer correlation** (Eqs. 4-203 to 4-211, p. 4-20): Z = 1 + (B0 + omega B1)Pr/Tr; ln phi, H^R and S^R from the same B0/B1 pair; "applicable to most chemical-processing conditions", least accurate for polar/associating molecules.
+- **Cubic EOS family** (Eq. 4-230, p. 4-21): SRK and PR with their printed alpha functions; three roots - the middle one meaningless, smallest liquid, largest vapor.
+- **Gamma/phi VLE** (Eqs. 4-276 to 4-291, pp. 4-25/26): y_i P Phi_i = x_i gamma_i P_i^sat; Phi_i carries the vapor nonideality ratio and the Poynting factor.
+- **Margules** (Eqs. 4-244 to 4-246, p. 4-22): ln gamma_i from the two-parameter excess-Gibbs expression; infinite-dilution values are the parameters.
+- **Reaction equilibrium** (Eqs. 4-342 to 4-349, pp. 4-32/33): K = exp(-delta G°/RT); ideal-gas equilibrium in y's; K moves only with temperature.
+- **Ideal and lost work** (Eqs. 4-360 to 4-376, pp. 4-35/36): W_ideal = Delta(Hm) - T0 Delta(Sm); W_lost = T0 Delta(Sm) - Q per unit; the work analysis table localizes irreversibility.
+
+## Execution contract (AGIR)
+
+1. **Analyse**: streams, states, critical constants and acentric factors (experimental inputs, never invented).
+2. **Generate**: Z, ln phi, residual properties, VLE K-values and reaction extents, ideal/lost work via `residual_properties.py` / `vle_reaction.py`.
+3. **Interpret**: which property formulation fits the pressure regime; correction-chain effects; where work is destroyed.
+4. **Report**: properties and compositions with Perry citations per number.
+
+## Functions
+
+- **Explain**: the five postulates, residual/excess property machinery, EOS hierarchy, second-law accounting.
+- **Apply**: Example 1 (phase rule, both printed cases), Example 2 (water-gas shift: K = 1.38, extent and printed y's), Example 4 (Linde: 589.6 J ideal work; lost works 5221.0/2063.4/7297.0 J; analysis 3.9/34.4/13.6/48.1 percent - all reproduced).
+- **Program**: cubic-EOS roots validated by polynomial residuals (the critical point is a triple root by construction and is flagged); the dB1/dTr exponent inconsistency of the printed Eq. 4-211 resolved by finite-difference consistency; Perry's Example 2 extent (printed 0.258 vs equation 0.2545) documented.
+- **Teach**: 15-question Socratic bank (`teaching/questions.md`).
+
+## Support files
+
+- `scripts/`: residual_properties.py, vle_reaction.py
+- `tests/test_thermodynamics.py`: run with `python3 tests/test_thermodynamics.py`
+- `examples/2026-12-26-water-gas-shift-and-linde.md`: validated worked example
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Interaction parameters (k_ij, Margules A12/A21) are experimental inputs; unknown materials raise errors.
+- The critical region is ill-conditioned for cubic EOS root finding (flagged; use polynomial residuals there).
+- BWR EOS, UNIFAC/ASOG group contributions and complex multi-reaction Gibbs minimization are routed, not computed.
+
+## Rules
+
+- Every number carries its Perry citation; standard state P° = 100 kPa stated with every K; sign conventions (heat into the unit) stated with every lost-work calculation.
+

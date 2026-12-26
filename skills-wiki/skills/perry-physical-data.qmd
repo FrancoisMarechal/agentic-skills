@@ -1,0 +1,57 @@
+---
+title: "perry-physical-data"
+---
+
+# perry-physical-data
+
+| | |
+|---|---|
+| Tier | 3 (leaf, GENERIC foundation layer) |
+| Journal topic | 02 Process System Engineering (collection: Perry chemical engineering) |
+| Status | proposed (validated on the printed table values; promote to active after a validated real execution) |
+| Contributors | Francois Marechal |
+| Git history | [git history](https://github.com/FrancoisMarechal/workspace/commits/main/skills/perry-physical-data) |
+
+## Full definition
+
+The complete `SKILL.md` of the skill, as versioned in the repository:
+
+GENERIC skill: printed data tables from Perry Section 2, the citable reference layer for every other skill needing property data. Water vapor pressure (Table 2-5, p. 2-49, mmHg, 0-100 C) and water density (Table 2-28, pp. 2-91/92, kg/m3, 0-100 C) digitized exactly as printed at integer degrees Celsius, with linear interpolation between printed points, refusal of extrapolation outside the printed range, and explicit routing rules for the rest of Section 2 (374 printed pages: solubilities, solution vapor pressures, critical constants, latent heats, heat capacities, thermodynamic property tables) and for the chemical-compound-properties estimation skill.
+
+## Domain language
+
+- **Table 2-5** (p. 2-49): vapor pressure of liquid water, mmHg, source Holborn/Scheel/Henning (1909) as printed by Perry; 4.579 mmHg at 0 C, 760.00 at 100 C.
+- **Table 2-28** (pp. 2-91/92): density of water, kg/m3; maximum 999.972 at exactly 4 C; 958.365 at 100 C.
+- **Interpolation policy**: linear between printed points only; outside 0-100 C an error is raised - no extrapolation.
+- **Routing policy**: the undigitized remainder of Sec. 2 is routed to the handbook or to chemical-compound-properties (DIPPR/NIST lookups, group-contribution estimation), never guessed.
+
+## Execution contract (AGIR)
+
+1. **Analyse**: what property, at what temperature, at what required precision; is a printed table the right source or is estimation routing needed?
+2. **Generate**: table lookups and interpolated values with citations via `water_properties.py`.
+3. **Interpret**: interpolation error for convex functions; when a correlation (e.g. the perry-drying vapor-pressure fit, documented ~0.5 percent deviation) may substitute for the table.
+4. **Report**: values with table and page citations.
+
+## Functions
+
+- **Explain**: why printed tables remain the citable reference; precision and interpolation policy.
+- **Apply**: vapor pressure (mmHg and Pa), density, the 4 C maximum-density anchor; half-degree interpolation checks.
+- **Program**: the tables are the anchor - every digitized value is checked against the handbook print in the tests; completeness (0..100 C), monotonicity (Psat increasing; rho decreasing above 4 C) and range refusal are enforced.
+- **Teach**: 10-question Socratic bank (`teaching/questions.md`).
+
+## Support files
+
+- `scripts/`: water_properties.py
+- `tests/test_physical_data.py`: run with `python3 tests/test_physical_data.py`
+- `examples/2026-12-26-water-table-anchors.md`: validated worked example (drying anchors)
+- `teaching/questions.md`: student question bank
+
+## Known limitations
+
+- Only Tables 2-5 and 2-28 are digitized; the remaining 374 pages of Section 2 are routed, with the criteria for further digitization documented in the teaching bank.
+- Integer-degree precision: sub-degree values are linear interpolations, flagged as such.
+
+## Rules
+
+- Every value carries its table and page citation; no fitted equation silently replaces a printed number; extrapolation is refused.
+

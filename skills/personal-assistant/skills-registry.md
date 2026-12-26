@@ -57,6 +57,9 @@ Conventions:
 | perry-solid-solid-ops | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-26 | master-process-engineering, perry-size-reduction (size analysis before grinding), perry-sedimentation (slurry sampling) |
 | perry-size-reduction | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-26 | master-process-engineering, perry-solid-solid-ops (screen analysis), perry-reactors (liberation before reaction) |
 | perry-bulk-solids-handling | 3 | 02 Process System Engineering (collection: Perry chemical engineering) | shared | proposed | 2026-12-26 | master-process-engineering, perry-drying (dried-solids packaging), perry-size-reduction (ground-product conveying) |
+| perry-thermodynamics | 3 | 02 Process System Engineering (collection: Perry chemical engineering; GENERIC foundation layer) | shared | proposed | 2026-12-26 | master-process-engineering, perry-distillation (VLE), perry-reactors (reaction equilibrium), perry-fluid-transport (residual properties) |
+| perry-heat-mass-transfer | 3 | 02 Process System Engineering (collection: Perry chemical engineering; GENERIC foundation layer) | shared | proposed | 2026-12-26 | master-process-engineering, perry-heat-exchangers (film coefficients), perry-gas-absorption (mass transfer), perry-drying (transport fundamentals) |
+| perry-physical-data | 3 | 02 Process System Engineering (collection: Perry chemical engineering; GENERIC foundation layer) | shared | proposed | 2026-12-26 | master-process-engineering, perry-drying (water anchors), chemical-compound-properties (estimation routing) |
 | letter-writer | 3 | 14 Activities A1 | shared | active | 2026-11 | master-activities-lab |
 | technical-report-publisher | 3 | 03 Publishing | shared | active | 2026-11 | org-quarto, org-journal |
 | phd-thesis-evaluation | 3 | 14 Activities A4 | shared | active | 2026-11 | master-activities-lab |

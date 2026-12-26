@@ -598,6 +598,47 @@
       ]
     },
     {
+      "name": "perry-thermodynamics",
+      "description": "GENERIC skill. Load when the user wants to evaluate thermodynamic properties or solve equilibrium problems: compressibility factors and fugacity coefficients (Pitzer generalized virial correlation, SRK and Peng-Robinson cubic equations of state), residual enthalpy and entropy, the phase rule, vapor/liquid equilibrium by the gamma/phi approach (Poynting factor, Margules activity coefficients, Gibbs/Duhem consistency), chemical-reaction equilibrium constants and extents, or ideal work, lost work and work analysis of processes, or when teaching or studying thermodynamics. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 4 (Van Ness and Abbott) with an AGIR workflow, Python modules validated on Perry's printed Examples 1, 2 and 4, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-thermodynamics/SKILL.md",
+      "files": [
+        "skills/perry-thermodynamics/SKILL.md",
+        "skills/perry-thermodynamics/examples/2026-12-26-water-gas-shift-and-linde.md",
+        "skills/perry-thermodynamics/scripts/residual_properties.py",
+        "skills/perry-thermodynamics/scripts/vle_reaction.py",
+        "skills/perry-thermodynamics/teaching/questions.md",
+        "skills/perry-thermodynamics/tests/test_thermodynamics.py"
+      ]
+    },
+    {
+      "name": "perry-heat-mass-transfer",
+      "description": "GENERIC skill. Load when the user wants heat or mass transfer fundamentals: conduction resistances in series and parallel, plane-wall heat generation, natural-convection coefficients (Nusselt equation with Table 5-1 constants), forced-convection film coefficients (Colburn j factor, Dittus-Boelter, Gnielinski, dimensional air/water/organic equations, annulus j factors), Fick's first law with equimolar or stagnant-film (Stefan) fluxes, or the Reynolds and Chilton-Colburn analogies, or when teaching transport fundamentals. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 5 with an AGIR workflow, Python modules validated on Perry's printed Examples 1 and 2, and a student question bank.",
+      "contributors": "",
+      "path": "skills/perry-heat-mass-transfer/SKILL.md",
+      "files": [
+        "skills/perry-heat-mass-transfer/SKILL.md",
+        "skills/perry-heat-mass-transfer/examples/2026-12-26-fuel-element-and-annulus.md",
+        "skills/perry-heat-mass-transfer/scripts/heat_transfer.py",
+        "skills/perry-heat-mass-transfer/scripts/mass_transfer.py",
+        "skills/perry-heat-mass-transfer/teaching/questions.md",
+        "skills/perry-heat-mass-transfer/tests/test_heat_mass_transfer.py"
+      ]
+    },
+    {
+      "name": "perry-physical-data",
+      "description": "GENERIC skill. Load when the user needs water properties or printed Perry data tables: vapor pressure of liquid water 0-100 C (Table 2-5, mmHg, with Pa conversion), density of water 0-100 C (Table 2-28, kg/m3), interpolation between printed points, the 4 C maximum-density anchor, or routing to the rest of Perry Section 2 (solubilities, critical constants, latent heats, heat capacities, thermodynamic property tables) and to the chemical-compound-properties skill. Data follow Perry's Chemical Engineers' Handbook Sec. 2, digitized exactly as printed and validated on the printed values.",
+      "contributors": "",
+      "path": "skills/perry-physical-data/SKILL.md",
+      "files": [
+        "skills/perry-physical-data/SKILL.md",
+        "skills/perry-physical-data/examples/2026-12-26-water-table-anchors.md",
+        "skills/perry-physical-data/scripts/water_properties.py",
+        "skills/perry-physical-data/teaching/questions.md",
+        "skills/perry-physical-data/tests/test_physical_data.py"
+      ]
+    },
+    {
       "name": "\"skill-creator\"",
       "description": "\"Load this skill before creating, updating, or deleting Skills, or whenever you plan to modify your own Skill files under skills/. It explains Skill frontmatter, editable files, and validation proposals.\"",
       "contributors": "",

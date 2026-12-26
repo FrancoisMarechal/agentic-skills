@@ -1,0 +1,38 @@
+---
+title: "Twenty Perry skills: a citable chemical engineering calculation layer for LLM agents"
+date: 2026-12-26
+author: Francois Marechal
+categories: [platform, perry-collection, chemical-engineering]
+---
+
+# Twenty Perry skills: a citable chemical engineering calculation layer for LLM agents
+
+## Why - the problem
+
+An LLM agent asked to size a cyclone, a thickener or a multi-effect evaporator can produce plausible-looking numbers, but nothing in the model guarantees they are the *handbook's* numbers. Chemical engineering design lives or dies on traceability: every value must trace back to an equation, a table, a chart - with page numbers. Perry's Chemical Engineers' Handbook is the canonical source, but as a stack of section PDFs it is invisible to an agent: the knowledge is locked in scans, half of the design information in charts, and the agent that guesses a K-value or a grade-efficiency curve is worse than no tool at all.
+
+## Why it matters
+
+The skill platform exists precisely to convert recurring, verifiable reasoning into versioned capability units. A "Perry collection" makes the handbook *operational*: each unit operation becomes a skill with executable, tested Python modules; every number carries its Perry equation number and printed page; every claim is anchored either on Perry's own worked examples or explicitly marked as chart-limited. That last part is the decisive design decision - the skills are built to refuse what the source cannot support rather than to fabricate it.
+
+## What was built
+
+Twenty leaf skills under the collection "Perry chemical engineering", one per unit operation, each with the same contract:
+
+- **Four functions** - explain theory, apply to problems, program literate code+data, teach via Socratic questions - executed as an AGIR workflow (Analyse, Generate, Interpret, Report).
+- **Literate modules**: every function docstring carries the Perry equation number, printed page, and validity range.
+- **Tests validated on Perry's own printed examples** wherever they exist: distillation (FUG on Perry Example 1), gas absorption (Examples 1 and 3), drying (Examples 1 and 2), liquid extraction (Examples 2 and 3), crystallization (Examples 1 and 3), fluid transport (propane NPSH), centrifuges (the CaCO3 transient, t* = 7.65 s vs printed 7.6), sampling (all seven printed examples of Sec. 19), seal legs (Sec. 17 Example 1), bag sizing (Sec. 21 Example 1).
+- **Platform wiring**: manifest, master routing, registry, wiki page and index row for each skill; the wiki deploys on push.
+
+The collection covers heat exchangers, distillation, gas absorption, drying, fluid transport, reactors, liquid extraction, adsorption, evaporators, crystallization (the core ten); membranes, leaching, agitation, sedimentation, filtration, centrifuges (the Sec. 18 liquid-solid chain); and this week's batch - gas-solid operations (fluidization and cyclones, Sec. 17), solid-solid operations (Gy sampling, mixing statistics, screening, Sec. 19), size reduction (Bond energy laws, population-balance milling, Sec. 20), and bulk-solids handling (conveyors, Jenike bins, bag sizing, Sec. 21). More than 130 tests pass.
+
+## How - the reasoning that shaped it
+
+1. **Anchor on printed numbers or say nothing.** The first skill (heat exchangers, pilot) set the honesty rules: digitize printed tables exactly, flag every chart as a boundary (N_s curves, TDH, grade efficiencies, flow-factor charts), never invent transport or equilibrium data. Handbook typos and OCR ambiguities are documented in the tests, not silently "fixed" - e.g. Sec. 19 Example 1, whose printed 110 kg is really 119 kg from its own equation, and the Bond constant that scans as "100 Ei" where the standard factor is 10.
+2. **Cross-validate when Perry gives no example.** Where the handbook prints equations without numbers (batch grinding), the two independent solutions - the Euler/matrix method and Reid's analytical solution - are implemented and required to agree, with mass conservation enforced. Getting the Reid recursion right forced re-deriving the eigen-structure of the grinding equation (the finest class carries the zero corrected-rate).
+3. **One skill per unit operation, one template for all.** The per-skill template (SKILL.md, scripts, tests, teaching questions, worked example) was fixed at the pilot and reused twenty times, so the marginal cost of a new skill is reading the section, not re-designing the skill.
+4. **The platform does the remembering.** Each skill is wired into the registry, master routing and wiki at creation time, so retrieval, citation and versioning are uniform across the collection.
+
+## Next
+
+The final batch is the fundamentals: thermodynamics (Sec. 4, Van Ness & Abbott), heat and mass transfer (Sec. 5), and physical-chemical data (Sec. 2). Unlike the unit-operation skills, these are **generic**: property relations, transport coefficients and data tables that every other Perry skill draws on. They will be marked as generic in the registry and routed from multiple leaf skills, turning the collection from a set of vertical calculators into a layered foundation.
