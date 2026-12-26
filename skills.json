@@ -599,15 +599,20 @@
     },
     {
       "name": "perry-thermodynamics",
-      "description": "GENERIC skill. Load when the user wants to evaluate thermodynamic properties or solve equilibrium problems: compressibility factors and fugacity coefficients (Pitzer generalized virial correlation, SRK and Peng-Robinson cubic equations of state), residual enthalpy and entropy, the phase rule, vapor/liquid equilibrium by the gamma/phi approach (Poynting factor, Margules activity coefficients, Gibbs/Duhem consistency), chemical-reaction equilibrium constants and extents, or ideal work, lost work and work analysis of processes, or when teaching or studying thermodynamics. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 4 (Van Ness and Abbott) with an AGIR workflow, Python modules validated on Perry's printed Examples 1, 2 and 4, and a student question bank.",
+      "description": "GENERIC skill. Load when the user wants to evaluate thermodynamic properties or solve equilibrium problems: compressibility factors and fugacity coefficients (Pitzer generalized virial correlation, SRK and Peng-Robinson cubic equations of state), residual enthalpy and entropy, the phase rule, vapor/liquid equilibrium by the gamma/phi approach (Poynting factor, Margules activity coefficients, Gibbs/Duhem consistency), chemical-reaction equilibrium constants and extents, or ideal work, lost work and work analysis of processes, or when teaching or studying thermodynamics. Extended with CoolProp (multiparameter Helmholtz EOS for pure fluids and mixtures, open-source) and PC-SAFT equation machinery (Gross and Sadowski 2001) for complex mixture states, plus the compound-property routing chain linking to perry-physical-data and chemical-compound-properties. Methods and equations follow Perry's Chemical Engineers' Handbook Sec. 4 (Van Ness and Abbott) with an AGIR workflow, Python modules validated on Perry's printed Examples 1, 2 and 4, and a student question bank.",
       "contributors": "",
       "path": "skills/perry-thermodynamics/SKILL.md",
       "files": [
         "skills/perry-thermodynamics/SKILL.md",
         "skills/perry-thermodynamics/examples/2026-12-26-water-gas-shift-and-linde.md",
+        "skills/perry-thermodynamics/examples/2026-12-26-natural-gas-mixture-state.md",
+        "skills/perry-thermodynamics/scripts/coolprop_bridge.py",
+        "skills/perry-thermodynamics/scripts/pcsaft.py",
+        "skills/perry-thermodynamics/scripts/property_routing.py",
         "skills/perry-thermodynamics/scripts/residual_properties.py",
         "skills/perry-thermodynamics/scripts/vle_reaction.py",
         "skills/perry-thermodynamics/teaching/questions.md",
+        "skills/perry-thermodynamics/tests/test_pcsaft_coolprop.py",
         "skills/perry-thermodynamics/tests/test_thermodynamics.py"
       ]
     },

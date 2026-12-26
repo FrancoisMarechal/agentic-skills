@@ -27,3 +27,13 @@ Use them in the REPORT phase of the AGIR workflow.
 ## Process analysis
 14. Ideal work is "hypothetical, devised solely" for comparison - why is it nevertheless the right yardstick for a Linde separation plant?
 15. In Perry Example 4 the rectifier destroys 48 percent of the work. What does a lost-work table tell you that an energy balance cannot?
+
+## Open-source engines and complex mixtures (CoolProp, PC-SAFT)
+16. Why does a multiparameter Helmholtz EOS (CoolProp HEOS) beat a cubic EOS for design work on pure fluids, and what does it cost in transparency and parameter availability?
+17. When does a complex mixture (polar, associating, high pressure) require PC-SAFT rather than any Helmholtz-form or cubic model, and what does the chain-like reference fluid buy physically?
+18. Why does PC-SAFT's segment diameter d(T) = sigma(1 - 0.12 exp(-3 epsilon/kT)) never exceed sigma, and how does that build soft repulsion into the reference?
+19. The k_ij binary parameter: what does k_ij = 0 actually assume, and why does the skill refuse to treat it as a default rather than an assumption?
+20. Why does the skill ship the PC-SAFT machinery validated but NOT the dispersion coefficient tables and fitted parameters, and what two verification routes does it offer (published tables; CoolProp cross-validation)?
+21. The Gibbs partial-molar identity sum_i x_i ln phi_i = a_res + Z - 1 - ln Z is used to validate the fugacity machinery. Why is this identity independent of which coefficient set the model uses?
+22. When CoolProp and the Perry-route cubic EOS disagree on a mixture Z, what does the disagreement tell you - and which engine is "right"?
+23. Which compound properties must come from outside the skill (critical constants, acentric factors, PC-SAFT parameters), and what is the retrieval chain and its citation discipline?
